@@ -1,0 +1,327 @@
+{
+  "evidence_rows": 172,
+  "counts": {
+    "unreachable": 1,
+    "verified": 171
+  },
+  "verified_percent": 99.4186046511628,
+  "verified_or_fuzzy_percent": 99.4186046511628,
+  "manual_check_rows": 1,
+  "sources": {
+    "https://www.estruxture.com/press-releases/estruxture-announces-coreweave-as-anchor-tenant-for-cal-3-its-landmark-ai-ready-facility-in-alberta": {
+      "metadata": {
+        "url": "https://www.estruxture.com/press-releases/estruxture-announces-coreweave-as-anchor-tenant-for-cal-3-its-landmark-ai-ready-facility-in-alberta",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:12:08.689121+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.estruxture.com/press-releases/estruxture-announces-coreweave-as-anchor-tenant-for-cal-3-its-landmark-ai-ready-facility-in-alberta",
+        "final_url": "https://www.estruxture.com/press-releases/estruxture-announces-coreweave-as-anchor-tenant-for-cal-3-its-landmark-ai-ready-facility-in-alberta"
+      },
+      "error": ""
+    },
+    "https://majorprojects.alberta.ca/details/eStruxture-CAL-3-Data-Centre/11416": {
+      "metadata": {
+        "url": "https://majorprojects.alberta.ca/details/eStruxture-CAL-3-Data-Centre/11416",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:17:17.412605+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://majorprojects.alberta.ca/details/eStruxture-CAL-3-Data-Centre/11416",
+        "final_url": "https://majorprojects.alberta.ca/details/eStruxture-CAL-3-Data-Centre/11416"
+      },
+      "error": ""
+    },
+    "https://www.estruxture.com/press-releases/estruxture-announces-albertas-largest-data-center-introducing-the-groundbreaking-cal-3-facility": {
+      "metadata": {
+        "url": "https://www.estruxture.com/press-releases/estruxture-announces-albertas-largest-data-center-introducing-the-groundbreaking-cal-3-facility",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:12:10.694814+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.estruxture.com/press-releases/estruxture-announces-albertas-largest-data-center-introducing-the-groundbreaking-cal-3-facility",
+        "final_url": "https://www.estruxture.com/press-releases/estruxture-announces-albertas-largest-data-center-introducing-the-groundbreaking-cal-3-facility"
+      },
+      "error": ""
+    },
+    "https://cologix.com/news/la-caisse-invests-cad-240-million-to-advance-cologixs-ai-ready-mtl8-data-centre-in-montreal/": {
+      "metadata": {
+        "url": "https://cologix.com/news/la-caisse-invests-cad-240-million-to-advance-cologixs-ai-ready-mtl8-data-centre-in-montreal/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:12:10.773866+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://cologix.com/news/la-caisse-invests-cad-240-million-to-advance-cologixs-ai-ready-mtl8-data-centre-in-montreal/",
+        "final_url": "https://cologix.com/news/la-caisse-invests-cad-240-million-to-advance-cologixs-ai-ready-mtl8-data-centre-in-montreal/"
+      },
+      "error": ""
+    },
+    "https://www.lacaisse.com/en/news/pressreleases/cdpq-supports-expansion-vantage-data-centers-quebec-city-campus": {
+      "metadata": {
+        "url": "https://www.lacaisse.com/en/news/pressreleases/cdpq-supports-expansion-vantage-data-centers-quebec-city-campus",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:14:48.343539+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.lacaisse.com/en/news/pressreleases/cdpq-supports-expansion-vantage-data-centers-quebec-city-campus",
+        "final_url": "https://www.lacaisse.com/en/news/pressreleases/cdpq-supports-expansion-vantage-data-centers-quebec-city-campus"
+      },
+      "error": ""
+    },
+    "https://cologix.com/news/cologix-expands-investment-in-toronto-with-acquisition-of-cim-groups-interest-in-tor4-and-strategic-facility-acquisition-of-cim-groups-105-clegg-data-center/": {
+      "metadata": {
+        "url": "https://cologix.com/news/cologix-expands-investment-in-toronto-with-acquisition-of-cim-groups-interest-in-tor4-and-strategic-facility-acquisition-of-cim-groups-105-clegg-data-center/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:12:14.919855+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://cologix.com/news/cologix-expands-investment-in-toronto-with-acquisition-of-cim-groups-interest-in-tor4-and-strategic-facility-acquisition-of-cim-groups-105-clegg-data-center/",
+        "final_url": "https://cologix.com/news/cologix-expands-investment-in-toronto-with-acquisition-of-cim-groups-interest-in-tor4-and-strategic-facility-acquisition-of-cim-groups-105-clegg-data-center/"
+      },
+      "error": ""
+    },
+    "https://www.globenewswire.com/news-release/2025/10/22/3171258/0/en/cologix-enters-new-canadian-market-with-strategic-calgary-carrier-hotel-acquisition.html": {
+      "metadata": {
+        "url": "https://www.globenewswire.com/news-release/2025/10/22/3171258/0/en/cologix-enters-new-canadian-market-with-strategic-calgary-carrier-hotel-acquisition.html",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:18:58.807927+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.globenewswire.com/news-release/2025/10/22/3171258/0/en/cologix-enters-new-canadian-market-with-strategic-calgary-carrier-hotel-acquisition.html",
+        "final_url": "https://www.globenewswire.com/news-release/2025/10/22/3171258/0/en/cologix-enters-new-canadian-market-with-strategic-calgary-carrier-hotel-acquisition.html"
+      },
+      "error": ""
+    },
+    "https://www.qscale.com/news/q01-building-b-60mw-ai-ready-infrastructure": {
+      "metadata": {
+        "url": "https://www.qscale.com/news/q01-building-b-60mw-ai-ready-infrastructure",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:14:46.236489+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.qscale.com/news/q01-building-b-60mw-ai-ready-infrastructure",
+        "final_url": "https://www.qscale.com/news/q01-building-b-60mw-ai-ready-infrastructure"
+      },
+      "error": ""
+    },
+    "https://www.telus.com/en/about/news-and-events/media-releases/TELUS-and-Government-of-Canada-advance-work-to-scale-Canadas-sovereign-AI-infrastructure": {
+      "metadata": {
+        "url": "https://www.telus.com/en/about/news-and-events/media-releases/TELUS-and-Government-of-Canada-advance-work-to-scale-Canadas-sovereign-AI-infrastructure",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:11:27.137324+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.telus.com/en/about/news-and-events/media-releases/TELUS-and-Government-of-Canada-advance-work-to-scale-Canadas-sovereign-AI-infrastructure",
+        "final_url": "https://www.telus.com/en/about/news-and-events/media-releases/TELUS-and-Government-of-Canada-advance-work-to-scale-Canadas-sovereign-AI-infrastructure"
+      },
+      "error": ""
+    },
+    "https://www.telehouse.com/2024/06/10/telehouse-canada-launches-its-first-three-data-centers-in-toronto/": {
+      "metadata": {
+        "url": "https://www.telehouse.com/2024/06/10/telehouse-canada-launches-its-first-three-data-centers-in-toronto/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:45:47.411687+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.telehouse.com/2024/06/10/telehouse-canada-launches-its-first-three-data-centers-in-toronto/",
+        "final_url": "https://www.telehouse.com/2024/06/10/telehouse-canada-launches-its-first-three-data-centers-in-toronto/"
+      },
+      "error": ""
+    },
+    "https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada": {
+      "metadata": {
+        "url": "https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:13:46.468033+00:00",
+        "status_code": 200,
+        "content_type": "text/html;charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada",
+        "final_url": "https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada"
+      },
+      "error": ""
+    },
+    "https://www.saskatchewan.ca/government/news-and-media/2026/october/01/bell-ai-fabric": {
+      "metadata": {
+        "url": "https://www.saskatchewan.ca/government/news-and-media/2026/october/01/bell-ai-fabric",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:14:15.128596+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.saskatchewan.ca/government/news-and-media/2026/october/01/bell-ai-fabric",
+        "final_url": "https://www.saskatchewan.ca/government/news-and-media/2026/october/01/bell-ai-fabric"
+      },
+      "error": ""
+    },
+    "https://www.saskatchewan.ca/government/news-and-media/2026/september/14/single-largest-private-sector-capital-investment-in-history-of-canada-through-bell-ais-saskatchewan": {
+      "metadata": {
+        "url": "https://www.saskatchewan.ca/government/news-and-media/2026/september/14/single-largest-private-sector-capital-investment-in-history-of-canada-through-bell-ais-saskatchewan",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:14:18.527395+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.saskatchewan.ca/government/news-and-media/2026/september/14/single-largest-private-sector-capital-investment-in-history-of-canada-through-bell-ais-saskatchewan",
+        "final_url": "https://www.saskatchewan.ca/government/news-and-media/2026/september/14/single-largest-private-sector-capital-investment-in-history-of-canada-through-bell-ais-saskatchewan"
+      },
+      "error": ""
+    },
+    "https://majorprojects.alberta.ca/details/Meta-Data-Center/12183": {
+      "metadata": {
+        "url": "https://majorprojects.alberta.ca/details/Meta-Data-Center/12183",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:16:26.155186+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://majorprojects.alberta.ca/details/Meta-Data-Center/12183",
+        "final_url": "https://majorprojects.alberta.ca/details/Meta-Data-Center/12183"
+      },
+      "error": ""
+    },
+    "https://www.alberta.ca/datacentres/numbers": {
+      "metadata": {
+        "url": "https://www.alberta.ca/datacentres/numbers",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:16:34.293903+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "encoding": "ISO-8859-1",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.alberta.ca/datacentres/numbers",
+        "final_url": "https://www.alberta.ca/datacentres/numbers"
+      },
+      "error": ""
+    },
+    "https://www.newswire.ca/news-releases/bell-canada-increases-sovereign-ai-capacity-with-bell-ai-fabric-875549746.html": {
+      "metadata": {
+        "url": "https://www.newswire.ca/news-releases/bell-canada-increases-sovereign-ai-capacity-with-bell-ai-fabric-875549746.html",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:19:45.106576+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "encoding": "ISO-8859-1",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.newswire.ca/news-releases/bell-canada-increases-sovereign-ai-capacity-with-bell-ai-fabric-875549746.html",
+        "final_url": "https://www.newswire.ca/news-releases/bell-canada-increases-sovereign-ai-capacity-with-bell-ai-fabric-875549746.html"
+      },
+      "error": ""
+    },
+    "https://toronto.citynews.ca/2026/05/07/bce-reports-first-quarter-profit-down-from-year-ago-revenue-up/": {
+      "metadata": {
+        "url": "https://toronto.citynews.ca/2026/05/07/bce-reports-first-quarter-profit-down-from-year-ago-revenue-up/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:32:55.404226+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://toronto.citynews.ca/2026/05/07/bce-reports-first-quarter-profit-down-from-year-ago-revenue-up/",
+        "final_url": "https://toronto.citynews.ca/2026/05/07/bce-reports-first-quarter-profit-down-from-year-ago-revenue-up/"
+      },
+      "error": ""
+    },
+    "https://www.newswire.ca/news-releases/bell-canada-and-buzz-hpc-partner-to-advance-sovereign-accelerated-gpu-infrastructure-at-bell-ai-fabric-facility-in-merritt-b-c--877274334.html": {
+      "metadata": {
+        "url": "https://www.newswire.ca/news-releases/bell-canada-and-buzz-hpc-partner-to-advance-sovereign-accelerated-gpu-infrastructure-at-bell-ai-fabric-facility-in-merritt-b-c--877274334.html",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:32:45.170790+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "encoding": "ISO-8859-1",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.newswire.ca/news-releases/bell-canada-and-buzz-hpc-partner-to-advance-sovereign-accelerated-gpu-infrastructure-at-bell-ai-fabric-facility-in-merritt-b-c--877274334.html",
+        "final_url": "https://www.newswire.ca/news-releases/bell-canada-and-buzz-hpc-partner-to-advance-sovereign-accelerated-gpu-infrastructure-at-bell-ai-fabric-facility-in-merritt-b-c--877274334.html"
+      },
+      "error": ""
+    },
+    "https://cologix.com/news/cologix-expands-aws-direct-connect-footprint-with-onramp-at-its-van3-data-center/": {
+      "metadata": {
+        "url": "https://cologix.com/news/cologix-expands-aws-direct-connect-footprint-with-onramp-at-its-van3-data-center/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:19:47.516115+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://cologix.com/news/cologix-expands-aws-direct-connect-footprint-with-onramp-at-its-van3-data-center/",
+        "final_url": "https://cologix.com/news/cologix-expands-aws-direct-connect-footprint-with-onramp-at-its-van3-data-center/"
+      },
+      "error": ""
+    },
+    "https://cologix.com/news/cologix-adds-new-5-mw-data-center-in-vancouver/": {
+      "metadata": {
+        "url": "https://cologix.com/news/cologix-adds-new-5-mw-data-center-in-vancouver/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:13:48.628559+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://cologix.com/news/cologix-adds-new-5-mw-data-center-in-vancouver/",
+        "final_url": "https://cologix.com/news/cologix-adds-new-5-mw-data-center-in-vancouver/"
+      },
+      "error": ""
+    },
+    "https://www.rbq.gouv.qc.ca/fileadmin/medias/pdf/equipements-petroliers/titulaires-permis-equipements-petroliers-region-06.pdf": {
+      "metadata": {
+        "url": "https://www.rbq.gouv.qc.ca/fileadmin/medias/pdf/equipements-petroliers/titulaires-permis-equipements-petroliers-region-06.pdf",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:30:14.044875+00:00",
+        "status_code": 200,
+        "content_type": "application/pdf",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.rbq.gouv.qc.ca/fileadmin/medias/pdf/equipements-petroliers/titulaires-permis-equipements-petroliers-region-06.pdf",
+        "final_url": "https://www.rbq.gouv.qc.ca/fileadmin/medias/pdf/equipements-petroliers/titulaires-permis-equipements-petroliers-region-06.pdf"
+      },
+      "error": "text extraction failed: cryptography>=3.1 is required for AES algorithm"
+    }
+  }
+}

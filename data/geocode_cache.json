@@ -1,0 +1,93 @@
+{
+  "Toronto, ON, Canada": {
+    "query": "Toronto, ON, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Toronto%2C+ON%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Rocky View County, AB, Canada": {
+    "query": "Rocky View County, AB, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Rocky+View+County%2C+AB%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Markham, ON, Canada": {
+    "query": "Markham, ON, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Markham%2C+ON%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Calgary, AB, Canada": {
+    "query": "Calgary, AB, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Calgary%2C+AB%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Lévis, QC, Canada": {
+    "query": "Lévis, QC, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=L%C3%A9vis%2C+QC%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Rimouski, QC, Canada": {
+    "query": "Rimouski, QC, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Rimouski%2C+QC%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Kamloops, BC, Canada": {
+    "query": "Kamloops, BC, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Kamloops%2C+BC%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Vancouver, BC, Canada": {
+    "query": "Vancouver, BC, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Vancouver%2C+BC%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Rural Municipality of Sherwood, SK, Canada": {
+    "query": "Rural Municipality of Sherwood, SK, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Rural+Municipality+of+Sherwood%2C+SK%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Québec City, QC, Canada": {
+    "query": "Québec City, QC, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Qu%C3%A9bec+City%2C+QC%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Sturgeon County, AB, Canada": {
+    "query": "Sturgeon County, AB, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Sturgeon+County%2C+AB%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Montréal, QC, Canada": {
+    "query": "Montréal, QC, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Montr%C3%A9al%2C+QC%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  },
+  "Merritt, BC, Canada": {
+    "query": "Merritt, BC, Canada",
+    "url": "https://nominatim.openstreetmap.org/search?q=Merritt%2C+BC%2C+Canada&format=jsonv2&addressdetails=1&countrycodes=ca&limit=5",
+    "accessed_date": "",
+    "status": "unresolved",
+    "reason": "robots.txt disallows this URL"
+  }
+}
