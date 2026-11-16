@@ -42,8 +42,9 @@ def generate_tags(project, deals, as_of):
     """Return a sorted, deterministic string; blanks never imply a fact."""
     tags = []
     backers = set(split_values(project.get("backer_types", "")))
+    company_types = backers | {project.get("developer_type", "")}
     uses = set(split_values(project.get("use_case", "")))
-    if backers & {"private_equity", "infrastructure_fund", "pension"}:
+    if company_types & {"private_equity", "infrastructure_fund", "pension"}:
         tags.append("pe_infra_pension_backed")
     if has_recent_deal(project.get("project_id", ""), deals, as_of):
         tags.append("recent_transaction")
@@ -59,7 +60,7 @@ def generate_tags(project, deals, as_of):
         tags.append("early_stage")
     if uses & {"ai_compute", "sovereign_ai", "crypto_to_ai"}:
         tags.append("ai_focused")
-    if "hyperscaler" in backers:
+    if "hyperscaler" in company_types:
         tags.append("hyperscaler_linked")
     return ";".join(sorted(tags))
 

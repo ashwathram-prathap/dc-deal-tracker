@@ -55,12 +55,13 @@ All data is UTF-8 CSV in `data/`. Dates are ISO `YYYY-MM-DD`. If only the month 
 | project_id | str | `P001`, `P002`, ... stable, never reused |
 | name | str | as the developer names it |
 | developer_operator | str | main company building or running it |
+| developer_type | str | one sourced value from the same enum as `backer_types`; blank if unknown (M2 user amendment) |
 | owners_backers | str | `;`-separated, as named in sources |
 | backer_types | str | `;`-separated from: hyperscaler, telco, colocation, private_equity, infrastructure_fund, pension, utility, government, energy_company, crypto_miner, other |
 | province | str | two-letter code (QC, ON, AB, BC, ...) |
 | city | str | municipality as reported |
-| lat, lon | float | from geocoding (section 5.4); blank if not resolved |
-| geo_precision | str | `city` or `site`; `city` unless the source gives the site |
+| lat, lon | float | from geocoding (section 5.4); unresolved blanks fail the M2 marker-coverage check |
+| geo_precision | str | `city`, `site`, or `province`; province-only records use a province reference point (M2 user amendment) |
 | capacity_mw | float | as reported; blank if not disclosed |
 | capacity_mw_type | str | `it_load`, `grid_power`, `unspecified` |
 | capacity_phase_note | str | e.g. "phase 1 of planned total"; free text from source |
@@ -103,7 +104,7 @@ All data is UTF-8 CSV in `data/`. Dates are ISO `YYYY-MM-DD`. If only the month 
 | value | the value as recorded in the data file |
 | source_url | the exact page (not a homepage) |
 | source_name | publisher |
-| source_type | press_release, government, regulator_utility, filing, news |
+| source_type | press_release, company_page, government, regulator_utility, filing, news; company_page labels an official facility page requested in the M2 quotation correction |
 | published_date | if shown |
 | quote | verbatim, 40 words or fewer, contains or clearly states the value |
 | accessed_date | date fetched |
@@ -135,7 +136,9 @@ For each evidence row: fetch the page (cached in `cache/` keyed by URL hash; 2-s
 Write results back to `check_status`. Print a summary (counts and %). Write `out/manual_check.md` listing every non-verified row with its URL so I can check it by hand. PDFs: extract text with pypdf. JavaScript-only pages will fail; that's expected, so list them.
 
 ### 5.4 `geocode.py`
-City-level coordinates from OpenStreetMap Nominatim (1 request/second, User-Agent as above, results cached in `data/geocode_cache.json`, committed). Query `"<city>, <province>, Canada"`. If it can't resolve, leave lat/lon blank and list the row. Never guess coordinates.
+M2 user amendment: use the public Nominatim API under its published usage policy, with the project User-Agent, one process on one machine, at most 1 request/second, cached responses, and about 40 lookups total. The implementation uses the existing stricter two-second spacing and a 40-new-query limit per invocation. Query `"<city>, <province>, Canada"`; province-only projects query the province and use `geo_precision = province`. This API authorization supersedes M1's crawler-robots restriction only for this endpoint. Ordinary source fetching still respects robots.txt.
+
+If a city cannot resolve, use the GeoNames Canada dump offline, then the project's own sourced address/map coordinates, with precision labelled honestly. Cache provenance in `data/geocode_cache.json` and raw responses in `cache/`. Leave anything still unresolved blank, list it in PROGRESS.md, and do not pass the all-project marker check. Policy links and alternatives are in DESIGN.md.
 
 ### 5.5 `tag.py`: rule-based deal tags (section 6)
 Writes `auto_tags` deterministically (sorted, `;`-separated).
@@ -165,12 +168,12 @@ Prints 10 random projects with all their evidence, so I can spot-check by hand.
 
 | tag | rule |
 |---|---|
-| `pe_infra_pension_backed` | backer_types contains private_equity, infrastructure_fund or pension |
+| `pe_infra_pension_backed` | backer_types contains private_equity, infrastructure_fund or pension, or developer_type equals any of these |
 | `recent_transaction` | the project appears in a deals row dated within 24 months of the as-of date |
 | `large_scale` | capacity_mw ≥ 100 (any type; the site shows the type next to it) |
 | `early_stage` | status is announced or permitting |
 | `ai_focused` | use_case contains ai_compute, sovereign_ai or crypto_to_ai |
-| `hyperscaler_linked` | backer_types contains hyperscaler |
+| `hyperscaler_linked` | backer_types contains hyperscaler or developer_type equals hyperscaler |
 
 Each tag has unit tests for true, false and blank-field cases.
 
@@ -187,7 +190,7 @@ dc-deal-tracker/
   tests/ test_validate.py test_tag.py test_check_sources.py test_build.py fixtures/
   cache/ (gitignored)
 ```
-`requirements.txt`: requests, beautifulsoup4, rapidfuzz, pypdf, openpyxl, pytest. (pandas is optional; the csv module is fine and easier to explain.)
+`requirements.txt`: requests, beautifulsoup4, rapidfuzz, pypdf, cryptography, openpyxl, pytest. The user authorized cryptography in M2 to extract public AES-encrypted PDFs. The csv module remains the chosen CSV reader.
 `.gitignore`: .venv/, cache/, __pycache__/, .DS_Store
 
 ## 8. Tests

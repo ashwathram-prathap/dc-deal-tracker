@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 
 PROJECT_COLUMNS = [
-    "project_id", "name", "developer_operator", "owners_backers",
+    "project_id", "name", "developer_operator", "developer_type", "owners_backers",
     "backer_types", "province", "city", "lat", "lon", "geo_precision",
     "capacity_mw", "capacity_mw_type", "capacity_phase_note", "power_source",
     "status", "announced_date", "expected_online", "investment_amount",
@@ -65,7 +65,8 @@ ENUMS = {
     "projects": {
         "province": PROVINCES,
         "backer_types": BACKER_TYPES,
-        "geo_precision": {"city", "site"},
+        "developer_type": BACKER_TYPES,
+        "geo_precision": {"city", "site", "province"},
         "capacity_mw_type": {"it_load", "grid_power", "unspecified"},
         "status": {"announced", "permitting", "under_construction", "operational", "paused", "cancelled"},
         "use_case": USE_CASES,
@@ -76,7 +77,7 @@ ENUMS = {
         "status": {"announced", "closed", "terminated"},
     },
     "evidence": {
-        "source_type": {"press_release", "government", "regulator_utility", "filing", "news"},
+        "source_type": {"press_release", "company_page", "government", "regulator_utility", "filing", "news"},
         "check_status": {"verified", "fuzzy", "not_found", "unreachable", "unchecked"},
     },
 }

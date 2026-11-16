@@ -1,27 +1,17 @@
 # Geocoding review
 
-Unresolved projects: 20
+Unresolved projects: 0
 
-Coordinates are municipality reference points, not data-centre sites.
+City/province coordinates are reference points, not precise facility addresses.
+City precision also covers approximate points copied from project-source maps.
 Data © OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/copyright
+GeoNames fallback (CC BY 4.0): https://www.geonames.org/
 
-- P001: robots.txt disallows this URL
-- P002: robots.txt disallows this URL
-- P003: robots.txt disallows this URL
-- P004: robots.txt disallows this URL
-- P005: robots.txt disallows this URL
-- P006: robots.txt disallows this URL
-- P007: robots.txt disallows this URL
-- P008: robots.txt disallows this URL
-- P009: robots.txt disallows this URL
-- P010: robots.txt disallows this URL
-- P011: robots.txt disallows this URL
-- P012: robots.txt disallows this URL
-- P013: Missing reported city or province.
-- P014: Missing reported city or province.
-- P015: robots.txt disallows this URL
-- P016: robots.txt disallows this URL
-- P017: robots.txt disallows this URL
-- P018: robots.txt disallows this URL
-- P019: robots.txt disallows this URL
-- P020: Missing reported city or province.
+API policy: https://operations.osmfoundation.org/policies/nominatim/
+
+
+## Project-source map fallbacks
+
+- P017: city precision; [source](https://iaac-aeic.gc.ca/050/evaluations/proj/90514/GeoJson). Approximate project-map reference point within the reported municipality; not a surveyed facility location.
+- P038: city precision; [source](https://majorprojects.alberta.ca/details/Beacon-Foothills-AI-Data-Center-Hub/11490). Approximate project-map reference point within the reported municipality; not a surveyed facility location.
+- P039: city precision; [source](https://majorprojects.alberta.ca/details/Wonder-Valley-AI-Data-Centre-Park-Phase-1/11477). Approximate project-map reference point within the reported municipality; not a surveyed facility location.

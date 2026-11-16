@@ -68,6 +68,8 @@ def check_types(row, table, number, errors):
 
 def check_coordinates(project, number, errors):
     """Allow negative longitudes, but reject incomplete or impossible pairs."""
+    if not project["lat"] and not project["lon"]:
+        add_error(errors, "projects", number, "lat/lon", "coordinates required for a map marker")
     if bool(project["lat"]) != bool(project["lon"]):
         add_error(errors, "projects", number, "lat/lon", "coordinates must be a pair")
     for field, limit in (("lat", 90), ("lon", 180)):
@@ -80,6 +82,8 @@ def check_coordinates(project, number, errors):
                 add_error(errors, "projects", number, field, "invalid coordinate")
     if project["lat"] and project["lon"] and not project["geo_precision"]:
         add_error(errors, "projects", number, "geo_precision", "required with coordinates")
+    if project["geo_precision"] == "province" and not project["province"]:
+        add_error(errors, "projects", number, "province", "required for province precision")
 
 
 def check_projects(projects, deals, as_of, errors):

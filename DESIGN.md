@@ -1,5 +1,129 @@
 # Design decisions
 
+## M2 — current amendments
+
+The user's M2 instructions supersede the historical M0/M1 dependency and
+geocoding decisions below. M2 stops at the dataset and pipeline; outputs remain M3.
+
+- **Quotation correction and source classification.** The follow-up audit restores
+  E0177's full PDF address, including the correct `H4S 0B9`. The committed M1
+  quotation had `H4S 2A1`; shortening the quotation in M2 did not make that
+  original transcription correct. The PDF is supplementary location evidence;
+  [Cologix's MTL8 facility page](https://cologix.com/data-centers/montreal/mtl8/)
+  now supplies the preferred city/province evidence. Add `company_page` to the
+  shared source-type enum rather than mislabel an undated facility page as a
+  press release. Leave its publication date blank.
+- **Word-for-word audit versus normalized matches.** The ordinary checker keeps
+  the specified lowercase/typography normalization. The follow-up audit instead
+  collapses whitespace only and compares quotations to freshly extracted cached
+  source bytes. It found and corrected E0201's `Interest` to the source's
+  `interest`, which the normal checker intentionally treats as equivalent.
+  The retained M1 report identifies E0177 as its only unreadable quotation;
+  all 172 committed M1 quotations and all 563 pre-correction M2 quotations were
+  checked as a broader safeguard. Results and limits are in `out/quote_audit.md`.
+- **Transactions before volume.** The dataset contains 16 acquisitions/equity/debt
+  transactions and one separately labelled land-development LOI partnership,
+  all announced since 2022 and linked to projects. An announcement and its
+  closing are one transaction. The two concurrent TOR4 and TOR5 acquisitions
+  are separate transactions expressly identified in the release, but their
+  shared campus is counted once. No JV was inferred from a general partnership.
+- **Campus consolidation and IDs.** P003 now covers TOR4 and TOR5 at 105 Clegg
+  Road. The operator's [location listing](https://cologix.com/data-centers/page/3/)
+  identifies TOR4 as Building B and TOR5 at the same address; the transaction
+  release supplies their combined 14 MW. Temporary P025 was merged into P003
+  and retired; it must never be reused. Its three temporary evidence rows were
+  removed. The older 15 MW TOR4-only claim remains in evidence with the scope
+  conflict explained. After the quotation correction, next IDs are P042, D018,
+  E0574; gaps are intentional.
+- **Transaction value is not cash drawn or project cost.** D004's USD130m is
+  the entire credit facility, including CDPQ's USD75m portion. D006's CAD1.35bn
+  is the announced ABS/DevCo package ceiling, including an accordion; D007's
+  CAD150m is a later increment, not cumulative debt. D010's bare-dollar facility
+  and uncommitted option have no confirmed currency, so value/currency stay
+  blank. Placement agents and advisors are not labelled investors. Announced
+  status is retained when closing is not directly established by a source.
+- **Links can describe platform association.** D005–D008 link eStruxture's
+  financing/recapitalization to its documented CAL-2 facility. These are
+  representative operator associations, not assertions of site collateral or
+  allocated proceeds. The deal source identifies the operator; project evidence
+  identifies the facility it operates. Notes make the join explicit. Reject
+  assigning the whole platform value to every site or claiming exhaustive links.
+- **Backers have different roles.** Parent companies, platform equity investors,
+  and named lenders can appear in `owners_backers`; notes identify their role.
+  They do not all hold legal title to land. Composite fields may have several
+  evidence rows that jointly support the named constituents. A source about
+  a parent or investor class supports classification, while the project/transaction
+  source establishes the relationship. No comprehensive capitalization table
+  or ownership percentage is inferred. Prospective MOU partners at Keephills
+  are not asserted to be committed equity investors.
+- **One developer category.** `developer_type` uses exactly `BACKER_TYPES` and
+  requires evidence. It describes the main developer/operator, so it is a single
+  value; multiple owners remain in `backer_types`. Explicit communications/telco
+  descriptions map to `telco`; colocation and digital-asset-mining descriptions
+  map to `colocation` and `crypto_miner`. Infrastructure investment funds map
+  to `infrastructure_fund`. AWS has direct hyperscaler wording in a public
+  Senate transcript. Blank is preferable to a guessed category. A hyperscale
+  building does not by itself make its operator a hyperscaler.
+- **Two tag rules now examine both roles.** `hyperscaler_linked` checks for
+  `hyperscaler` in either the developer category or backer categories.
+  `pe_infra_pension_backed` checks either for `private_equity`,
+  `infrastructure_fund`, or `pension`. Tags remain sorted and appear once, even
+  when both roles qualify. The other four rules are unchanged. Tests cover
+  true, false, blank, shared matches, invalid categories and missing evidence.
+- **Power scope stays explicit.** Gross power remains `unspecified`, not inferred
+  IT load or grid supply. Onsite generation at Foothills and Wonder Valley is
+  excluded from data-centre MW. Hut 8's individually reported facility capacities
+  are used without splitting a portfolio total; ownership there refers to
+  equipment at leased sites. New rows each have a sourced capacity, backer or
+  deal link. Former blank-capacity P010–P012 remain and now link to one portfolio
+  acquisition. The new TRU row uses its newer late-2027 completion guidance.
+- **Explicit Nominatim API choice.** The user deliberately authorized this API
+  under its [published usage policy](https://operations.osmfoundation.org/policies/nominatim/).
+  It permits small, one-time batches with one thread on one machine, an
+  identifying User-Agent, caching and attribution, at no more than one request
+  per second. Our shared fetcher uses two seconds and the project User-Agent.
+  Only the fixed `/search` API call uses `request_once`; ordinary page access
+  retains robots checks. There are no retries, autocomplete or scheduled jobs.
+  Each invocation allows at most 40 new queries; this M2 run made 25 requests
+  total, reusing shared-city results. HTTP 403/429 stops further API requests.
+  `--provider geonames` allows switching off the API without changing code.
+- **Location matching.** Require Canada, the reported province and a matching
+  municipality name. Prefer a unique administrative boundary over a duplicate
+  populated-place point; two different matching boundaries remain ambiguous.
+  Québec City/Québec is the explicit English/French name equivalence. A province
+  result cannot pass as a city. These fixes re-evaluated the saved Markham and
+  Québec responses without new network calls. Province-only AWS regions use
+  province points, never invented city locations. The validator requires a
+  coordinate pair for every project and accepts `province` precision.
+- **Offline fallback and actual outcome.** `scripts/geonames.py` can read the
+  [GeoNames Canada dump](https://download.geonames.org/export/dump/CA.zip)
+  locally, using the [published format and CC BY 4.0 license](https://download.geonames.org/export/dump/readme.txt).
+  It derives province codes from the dump's ADM1 records, then requires a unique
+  municipality/name match; it does not select the largest population. In this
+  run the download host's cached robots policy disallowed access, so the real
+  dump was not downloaded or used. Synthetic offline tests cover that path.
+  The final fallback uses each project's official map: P017's IAAC GeoJSON,
+  P038's provincial project map, and P039's provincial project map. Exact source
+  coordinates and URLs are in `data/geocode_cache.json`; these are conservatively
+  labelled `city`, meaning approximate reference points, not surveyed sites.
+  Project-specific cache keys prevent one facility's point being assigned to
+  every project in that municipality. All 40 rows are mapped; none claims site
+  precision. Reject guessed coordinates or an unrelated same-name suburb.
+- **Attribution and reproduction.** OSM/Nominatim data are attributed to
+  OpenStreetMap contributors under ODbL in the geocoding report. The committed
+  cache contains 25 query entries plus three project-source entries; raw bytes,
+  failed attempts, response dates and robots policies remain in `cache/`.
+  Re-running geocoding reuses these records and preserves the coarse precision.
+  M3's map must display the precision and attribution.
+- **`cryptography` is the seventh direct dependency.** The user requested it
+  because pypdf needs it for the public regulator PDF's AES encryption. The
+  PDF has no reading-password restriction; this adds extraction support, not
+  a login or access bypass. E0177 now verifies against the downloaded file.
+  The follow-up correction includes the full address and correct postal code;
+  the PDF's stated update date is 2026-11-09. An offline AES
+  PDF test protects this path. Retaining an avoidable manual exception was
+  rejected after the user explicitly authorized the dependency.
+
 ## M0
 
 - **Plain Python and CSV.** Use the standard `csv` module instead of pandas;

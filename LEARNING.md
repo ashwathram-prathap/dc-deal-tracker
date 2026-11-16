@@ -1,5 +1,8 @@
 # Learning notes
 
+M0 and M1 sections describe their historical snapshots. The M2 section below
+explains the current developer tags, geocoding and PDF extraction changes.
+
 ## M0: why the foundation matters
 
 CSV is a plain-text table. Reading it as strings preserves the difference between
@@ -116,3 +119,104 @@ prevents a future map from presenting invented precision.
    Every status except `verified`: fuzzy, not_found, unreachable, and unchecked.
    Fuzzy similarity may conceal a changed number or wording, so it cannot be
    treated as an exact quotation.
+
+## M2: transactions, classifications and location precision
+
+### Why transaction scope comes before totals
+
+An acquisition buys an asset or company; an equity raise contributes ownership
+capital; debt financing creates borrowing capacity. These are different events.
+A transaction announced and then closed is still one transaction. Buying three
+facilities in one portfolio is also one transaction. Conversely, the Cologix
+release explicitly identifies two concurrent transactions at one shared campus:
+the TOR4 partnership-interest purchase and the TOR5 asset acquisition. That is
+two deals linked to one project row, P003. A retired ID is never given to a new
+project, which keeps earlier references understandable.
+
+A loan commitment, a ceiling, and money already borrowed are different amounts.
+D006's CAD1.35bn package comprises CAD750m ABS and up to CAD600m development
+financing; that development portion includes a CAD300m accordion. An accordion
+is an option to increase a facility subject to its terms, not cash already paid.
+D007 records a later CAD150m issuance, not the entire program again. D010 leaves
+its amount blank because the cited dollar figures have no stated currency.
+These rows should not be summed as if they were all new construction spending.
+
+A platform transaction concerns a company with several sites. Linking it to an
+operated facility shows the company relationship, but does not establish that
+the money funded that particular building. That is why the eStruxture deal
+notes explain the representative CAL-2 link. The source checker finds words;
+it cannot decide whether you misunderstood the deal perimeter or financing terms.
+
+### Why developer and investor categories are separate
+
+A developer/operator runs or builds the project. A backer can be its parent,
+an equity fund, or a named lender. A tenant renting compute capacity is another
+role again. Knowing the operator does not disclose every shareholder or prove
+who owns the land. Some backer descriptions in this dataset refer to the parent
+platform; Hut 8's filing explicitly describes equipment at leased HPC sites.
+
+The new `developer_type` is one evidence-backed category for the main operator.
+`backer_types` can contain multiple categories because several backers can have
+different roles. Both use the same allowed vocabulary defined once in the
+schema. The two amended tags examine the union of those inputs. A Python set
+makes repeated categories count once; sorting the resulting tags makes output
+consistent. Neither a tenant's name nor the word “hyperscale” in a building
+advertisement automatically classifies its operator as a hyperscaler.
+
+Changing a factual classification requires evidence for the new exact value,
+then regenerating tags. Changing only a company name would not be enough.
+Synthetic test fixtures are the safe place to try made-up classifications;
+research CSVs only contain sourced claims.
+
+### Why a marker is not a street address
+
+Latitude and longitude locate a point. `geo_precision` tells the reader what
+that point represents. City points are approximate references; a province-only
+AWS region gets a province marker. None of this snapshot's 40 coordinates is
+claimed as a surveyed site location. Three city-precision points come from
+approximate maps in the projects' official records.
+
+Nominatim's public API permits the small one-time use that the user explicitly
+chose. We use one process, an identifying User-Agent, two-second spacing and
+cached results. A matching province and country protect against same-name
+places. Markham appeared twice as a municipal boundary and a place point;
+choosing the single boundary is different from arbitrarily choosing one of two
+municipalities. Québec City is the English name for Québec, but a Québec province
+result must still be rejected when a city is requested.
+
+The GeoNames fallback reads a country dump locally; its province identifiers
+are not assumed to be ISO codes. Its real download was blocked by that host's
+robots policy in this run, so the last three points came from official project
+maps. They have separate `project:P...` cache keys: a facility's map point must
+not become the answer for every future project in the same municipality.
+
+### Why adding one package fixed E0177
+
+PDF encryption can be present even when anybody can open the document without
+a password. pypdf delegates some AES operations to `cryptography`. Installing
+that user-authorized dependency let the downloaded government register be
+extracted and checked. It also revealed that the old quoted postal code did not
+match this snapshot. The quote was corrected to the actual short address excerpt
+that supports Québec; its generated status then became `verified`.
+
+All 563 evidence rows now verify automatically, but there are 252 distinct
+URL/quotation pairs. The same quote supports several fields. Neither number is
+a probability of correctness or a replacement for reading the sources.
+
+### M2 quiz answers
+
+1. **How can a dataset with 100% verified quotations still mislead when comparing
+   transaction values?** Text presence does not establish comparable scope. A
+   portfolio price, project loan, package ceiling, uncommitted accordion and
+   drawn cash differ. Read the transaction notes, currencies and source wording;
+   do not add them as interchangeable new investment.
+2. **What must change when a developer's classification changes from telco to
+   hyperscaler while its backer type is blank?** Obtain evidence for the new
+   `developer_type` value, update the field, then run `make tags`. The
+   `hyperscaler_linked` tag will appear because the developer qualifies; a blank
+   backer does not block it. The stable project ID stays the same.
+3. **Why store precision separately, and why not reuse one project-map point for
+   all projects in that city?** The same coordinate format can describe a city,
+   province or exact site, so the label prevents false precision. A project map
+   describes that particular project. Reusing it for another site would invent
+   a shared location; separate project cache keys prevent that mistake.

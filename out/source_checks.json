@@ -1,12 +1,11 @@
 {
-  "evidence_rows": 172,
+  "evidence_rows": 565,
   "counts": {
-    "unreachable": 1,
-    "verified": 171
+    "verified": 565
   },
-  "verified_percent": 99.4186046511628,
-  "verified_or_fuzzy_percent": 99.4186046511628,
-  "manual_check_rows": 1,
+  "verified_percent": 100.0,
+  "verified_or_fuzzy_percent": 100.0,
+  "manual_check_rows": 0,
   "sources": {
     "https://www.estruxture.com/press-releases/estruxture-announces-coreweave-as-anchor-tenant-for-cal-3-its-landmark-ai-ready-facility-in-alberta": {
       "metadata": {
@@ -321,7 +320,472 @@
         "original_url": "https://www.rbq.gouv.qc.ca/fileadmin/medias/pdf/equipements-petroliers/titulaires-permis-equipements-petroliers-region-06.pdf",
         "final_url": "https://www.rbq.gouv.qc.ca/fileadmin/medias/pdf/equipements-petroliers/titulaires-permis-equipements-petroliers-region-06.pdf"
       },
-      "error": "text extraction failed: cryptography>=3.1 is required for AES algorithm"
+      "error": ""
+    },
+    "https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada": {
+      "metadata": {
+        "url": "https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:11:25.041071+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada",
+        "final_url": "https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada"
+      },
+      "error": ""
+    },
+    "https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal": {
+      "metadata": {
+        "url": "https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:03:41.346615+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal",
+        "final_url": "https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal"
+      },
+      "error": ""
+    },
+    "https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure": {
+      "metadata": {
+        "url": "https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:03:13.819338+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure",
+        "final_url": "https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure"
+      },
+      "error": ""
+    },
+    "https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure": {
+      "metadata": {
+        "url": "https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:03:15.825227+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure",
+        "final_url": "https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure"
+      },
+      "error": ""
+    },
+    "https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans": {
+      "metadata": {
+        "url": "https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:04:25.506113+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans",
+        "final_url": "https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans"
+      },
+      "error": ""
+    },
+    "https://www.qscale.com/news/goldman-sachs-alternatives-to-acquire-qscale": {
+      "metadata": {
+        "url": "https://www.qscale.com/news/goldman-sachs-alternatives-to-acquire-qscale",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:03:41.432958+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.qscale.com/news/goldman-sachs-alternatives-to-acquire-qscale",
+        "final_url": "https://www.qscale.com/news/goldman-sachs-alternatives-to-acquire-qscale"
+      },
+      "error": ""
+    },
+    "https://www.qscale.com/news/320m-financing-growth": {
+      "metadata": {
+        "url": "https://www.qscale.com/news/320m-financing-growth",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:03:43.436531+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.qscale.com/news/320m-financing-growth",
+        "final_url": "https://www.qscale.com/news/320m-financing-growth"
+      },
+      "error": ""
+    },
+    "https://aligneddc.com/press-release/qscale-announces-major-financing-round-from-aligned-data-centers-bolstering-growth-with-ongoing-support-from-quebec-government-and-desjardins-capital/": {
+      "metadata": {
+        "url": "https://aligneddc.com/press-release/qscale-announces-major-financing-round-from-aligned-data-centers-bolstering-growth-with-ongoing-support-from-quebec-government-and-desjardins-capital/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:05:33.444454+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://aligneddc.com/press-release/qscale-announces-major-financing-round-from-aligned-data-centers-bolstering-growth-with-ongoing-support-from-quebec-government-and-desjardins-capital/",
+        "final_url": "https://aligneddc.com/press-release/qscale-announces-major-financing-round-from-aligned-data-centers-bolstering-growth-with-ongoing-support-from-quebec-government-and-desjardins-capital/"
+      },
+      "error": ""
+    },
+    "https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/": {
+      "metadata": {
+        "url": "https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T09:13:46.624791+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/",
+        "final_url": "https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/"
+      },
+      "error": ""
+    },
+    "https://www.sec.gov/Archives/edgar/data/1731805/000110465922035369/tm228214d4_ex99-4.htm": {
+      "metadata": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1731805/000110465922035369/tm228214d4_ex99-4.htm",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:04:27.993312+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "encoding": "ISO-8859-1",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.sec.gov/Archives/edgar/data/1731805/000110465922035369/tm228214d4_ex99-4.htm",
+        "final_url": "https://www.sec.gov/Archives/edgar/data/1731805/000110465922035369/tm228214d4_ex99-4.htm"
+      },
+      "error": ""
+    },
+    "https://www.prnewswire.com/news-releases/kddi-expands-data-center-presence-in-north-america-301856562.html": {
+      "metadata": {
+        "url": "https://www.prnewswire.com/news-releases/kddi-expands-data-center-presence-in-north-america-301856562.html",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:04:25.703775+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "encoding": "ISO-8859-1",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.prnewswire.com/news-releases/kddi-expands-data-center-presence-in-north-america-301856562.html",
+        "final_url": "https://www.prnewswire.com/news-releases/kddi-expands-data-center-presence-in-north-america-301856562.html"
+      },
+      "error": ""
+    },
+    "https://alliedreit.com/pressreleases/allied-to-sell-udc-portfolio-to-kddi-corporation-for-1-35-billion/": {
+      "metadata": {
+        "url": "https://alliedreit.com/pressreleases/allied-to-sell-udc-portfolio-to-kddi-corporation-for-1-35-billion/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:08:08.353211+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://alliedreit.com/pressreleases/allied-to-sell-udc-portfolio-to-kddi-corporation-for-1-35-billion/",
+        "final_url": "https://alliedreit.com/pressreleases/allied-to-sell-udc-portfolio-to-kddi-corporation-for-1-35-billion/"
+      },
+      "error": ""
+    },
+    "https://www.sec.gov/Archives/edgar/data/1710350/000121390026035544/ea0279621-10k_bitdigit.htm": {
+      "metadata": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1710350/000121390026035544/ea0279621-10k_bitdigit.htm",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:08:01.245345+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "encoding": "ISO-8859-1",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.sec.gov/Archives/edgar/data/1710350/000121390026035544/ea0279621-10k_bitdigit.htm",
+        "final_url": "https://www.sec.gov/Archives/edgar/data/1710350/000121390026035544/ea0279621-10k_bitdigit.htm"
+      },
+      "error": ""
+    },
+    "https://bit-digital.com/press-releases/bit-digital-inc-vertically-integrates-acquiring-tier-3-hpc-datacenter-company-280-mw-pipeline-in-major-metropolitan-areas/": {
+      "metadata": {
+        "url": "https://bit-digital.com/press-releases/bit-digital-inc-vertically-integrates-acquiring-tier-3-hpc-datacenter-company-280-mw-pipeline-in-major-metropolitan-areas/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:03:18.137167+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://bit-digital.com/press-releases/bit-digital-inc-vertically-integrates-acquiring-tier-3-hpc-datacenter-company-280-mw-pipeline-in-major-metropolitan-areas/",
+        "final_url": "https://bit-digital.com/press-releases/bit-digital-inc-vertically-integrates-acquiring-tier-3-hpc-datacenter-company-280-mw-pipeline-in-major-metropolitan-areas/"
+      },
+      "error": ""
+    },
+    "https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm": {
+      "metadata": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:07:59.238998+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "encoding": "ISO-8859-1",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm",
+        "final_url": "https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm"
+      },
+      "error": ""
+    },
+    "https://www.prnewswire.com/news-releases/hut-8-announces-acquisition-of-teragos-data-center-business-301464778.html": {
+      "metadata": {
+        "url": "https://www.prnewswire.com/news-releases/hut-8-announces-acquisition-of-teragos-data-center-business-301464778.html",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:03:45.536065+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "encoding": "ISO-8859-1",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.prnewswire.com/news-releases/hut-8-announces-acquisition-of-teragos-data-center-business-301464778.html",
+        "final_url": "https://www.prnewswire.com/news-releases/hut-8-announces-acquisition-of-teragos-data-center-business-301464778.html"
+      },
+      "error": ""
+    },
+    "https://www.newswire.ca/news-releases/terago-to-divest-cloud-and-colocation-business-lines-to-hut-8-mining-corp--865670825.html": {
+      "metadata": {
+        "url": "https://www.newswire.ca/news-releases/terago-to-divest-cloud-and-colocation-business-lines-to-hut-8-mining-corp--865670825.html",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:03:45.708384+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "encoding": "ISO-8859-1",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.newswire.ca/news-releases/terago-to-divest-cloud-and-colocation-business-lines-to-hut-8-mining-corp--865670825.html",
+        "final_url": "https://www.newswire.ca/news-releases/terago-to-divest-cloud-and-colocation-business-lines-to-hut-8-mining-corp--865670825.html"
+      },
+      "error": ""
+    },
+    "https://cologix.com/news/cologix-cim-group-complete-scalelogix-data-center-toronto/": {
+      "metadata": {
+        "url": "https://cologix.com/news/cologix-cim-group-complete-scalelogix-data-center-toronto/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:15:37.120087+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://cologix.com/news/cologix-cim-group-complete-scalelogix-data-center-toronto/",
+        "final_url": "https://cologix.com/news/cologix-cim-group-complete-scalelogix-data-center-toronto/"
+      },
+      "error": ""
+    },
+    "https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility": {
+      "metadata": {
+        "url": "https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:09:55.126071+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility",
+        "final_url": "https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility"
+      },
+      "error": ""
+    },
+    "https://cologix.com/news/stonepeak-successfully-completes-3-0-billion-equity-recapitalization-portfolio-company-cologix/": {
+      "metadata": {
+        "url": "https://cologix.com/news/stonepeak-successfully-completes-3-0-billion-equity-recapitalization-portfolio-company-cologix/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:04:25.909159+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://cologix.com/news/stonepeak-successfully-completes-3-0-billion-equity-recapitalization-portfolio-company-cologix/",
+        "final_url": "https://cologix.com/news/stonepeak-successfully-completes-3-0-billion-equity-recapitalization-portfolio-company-cologix/"
+      },
+      "error": ""
+    },
+    "https://sencanada.ca/en/content/sen/committee/451/soci/37ev-57676-e": {
+      "metadata": {
+        "url": "https://sencanada.ca/en/content/sen/committee/451/soci/37ev-57676-e",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:13:26.052404+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://sencanada.ca/en/content/sen/committee/451/soci/37ev-57676-e",
+        "final_url": "https://sencanada.ca/en/content/sen/committee/451/soci/37ev-57676-e"
+      },
+      "error": ""
+    },
+    "https://vantage-dc.com/news/vantage-data-centers-invests-cad900-million-to-expand-canadian-operations/": {
+      "metadata": {
+        "url": "https://vantage-dc.com/news/vantage-data-centers-invests-cad900-million-to-expand-canadian-operations/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:08:06.160572+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://vantage-dc.com/news/vantage-data-centers-invests-cad900-million-to-expand-canadian-operations/",
+        "final_url": "https://vantage-dc.com/news/vantage-data-centers-invests-cad900-million-to-expand-canadian-operations/"
+      },
+      "error": ""
+    },
+    "https://majorprojects.alberta.ca/details/Mihta-Askiy-Data-Centre/12097": {
+      "metadata": {
+        "url": "https://majorprojects.alberta.ca/details/Mihta-Askiy-Data-Centre/12097",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:09:33.167589+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://majorprojects.alberta.ca/details/Mihta-Askiy-Data-Centre/12097",
+        "final_url": "https://majorprojects.alberta.ca/details/Mihta-Askiy-Data-Centre/12097"
+      },
+      "error": ""
+    },
+    "https://majorprojects.alberta.ca/details/Beacon-Heartland-Artificial-Intelligence-Hub/11493": {
+      "metadata": {
+        "url": "https://majorprojects.alberta.ca/details/Beacon-Heartland-Artificial-Intelligence-Hub/11493",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:09:39.723408+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://majorprojects.alberta.ca/details/Beacon-Heartland-Artificial-Intelligence-Hub/11493",
+        "final_url": "https://majorprojects.alberta.ca/details/Beacon-Heartland-Artificial-Intelligence-Hub/11493"
+      },
+      "error": ""
+    },
+    "https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492": {
+      "metadata": {
+        "url": "https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:09:46.389194+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492",
+        "final_url": "https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492"
+      },
+      "error": ""
+    },
+    "https://majorprojects.alberta.ca/details/Beacon-Foothills-AI-Data-Center-Hub/11490": {
+      "metadata": {
+        "url": "https://majorprojects.alberta.ca/details/Beacon-Foothills-AI-Data-Center-Hub/11490",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:09:51.245326+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://majorprojects.alberta.ca/details/Beacon-Foothills-AI-Data-Center-Hub/11490",
+        "final_url": "https://majorprojects.alberta.ca/details/Beacon-Foothills-AI-Data-Center-Hub/11490"
+      },
+      "error": ""
+    },
+    "https://majorprojects.alberta.ca/details/Wonder-Valley-AI-Data-Centre-Park-Phase-1/11477": {
+      "metadata": {
+        "url": "https://majorprojects.alberta.ca/details/Wonder-Valley-AI-Data-Centre-Park-Phase-1/11477",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:09:26.680201+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://majorprojects.alberta.ca/details/Wonder-Valley-AI-Data-Centre-Park-Phase-1/11477",
+        "final_url": "https://majorprojects.alberta.ca/details/Wonder-Valley-AI-Data-Centre-Park-Phase-1/11477"
+      },
+      "error": ""
+    },
+    "https://mdgreenview.ab.ca/wp-content/uploads/2024/12/GIG-O-Leary-Release_2024.12.09-FINAL.pdf": {
+      "metadata": {
+        "url": "https://mdgreenview.ab.ca/wp-content/uploads/2024/12/GIG-O-Leary-Release_2024.12.09-FINAL.pdf",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:19:30.760782+00:00",
+        "status_code": 200,
+        "content_type": "application/pdf",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://mdgreenview.ab.ca/wp-content/uploads/2024/12/GIG-O-Leary-Release_2024.12.09-FINAL.pdf",
+        "final_url": "https://mdgreenview.ab.ca/wp-content/uploads/2024/12/GIG-O-Leary-Release_2024.12.09-FINAL.pdf"
+      },
+      "error": ""
+    },
+    "https://transalta.com/newsroom/transalta-enters-memorandum-of-understanding-for-data-centre-development-at-keephills-site-with-potential-to-scale-up-to-1-gw": {
+      "metadata": {
+        "url": "https://transalta.com/newsroom/transalta-enters-memorandum-of-understanding-for-data-centre-development-at-keephills-site-with-potential-to-scale-up-to-1-gw",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:08:51.839228+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "encoding": "ISO-8859-1",
+        "location": "",
+        "error": "",
+        "original_url": "https://transalta.com/newsroom/transalta-enters-memorandum-of-understanding-for-data-centre-development-at-keephills-site-with-potential-to-scale-up-to-1-gw",
+        "final_url": "https://transalta.com/newsroom/transalta-enters-memorandum-of-understanding-for-data-centre-development-at-keephills-site-with-potential-to-scale-up-to-1-gw"
+      },
+      "error": ""
+    },
+    "https://inside.tru.ca/2026/04/09/tru-community-trust-advances-data-centre-development/": {
+      "metadata": {
+        "url": "https://inside.tru.ca/2026/04/09/tru-community-trust-advances-data-centre-development/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T10:15:41.830124+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://inside.tru.ca/2026/04/09/tru-community-trust-advances-data-centre-development/",
+        "final_url": "https://inside.tru.ca/2026/04/09/tru-community-trust-advances-data-centre-development/"
+      },
+      "error": ""
+    },
+    "https://cologix.com/data-centers/montreal/mtl8/": {
+      "metadata": {
+        "url": "https://cologix.com/data-centers/montreal/mtl8/",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-16T14:30:59.705436+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "encoding": "UTF-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://cologix.com/data-centers/montreal/mtl8/",
+        "final_url": "https://cologix.com/data-centers/montreal/mtl8/"
+      },
+      "error": ""
     }
   }
 }

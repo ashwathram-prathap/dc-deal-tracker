@@ -1,6 +1,9 @@
 """Verify matching and exception accounting against saved text, offline."""
 
 from pathlib import Path
+from io import BytesIO
+
+from pypdf import PdfWriter
 
 from scripts.check_sources import (
     check_evidence, extract_text, load_source, match_quote, normalize,
@@ -9,6 +12,16 @@ from scripts.check_sources import (
 
 
 FIXTURE = Path(__file__).parent / "fixtures" / "source.html"
+
+
+def test_public_aes_pdf():
+    """Public PDFs can use AES with an empty reading password, like E0177."""
+    writer = PdfWriter()
+    writer.add_blank_page(width=100, height=100)
+    writer.encrypt(user_password="", owner_password="fixture-owner", algorithm="AES-256")
+    output = BytesIO()
+    writer.write(output)
+    assert extract_text(output.getvalue(), "application/pdf") == ""
 
 
 def test_normalization():

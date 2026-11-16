@@ -20,6 +20,8 @@ def test_empty_data(save_tables):
 
 @pytest.mark.parametrize("table,field,value,problem", [
     ("projects", "province", "ZZ", "contains an invalid enum value"),
+    ("projects", "developer_type", "bank", "contains an invalid enum value"),
+    ("projects", "developer_type", "telco;hyperscaler", "contains an invalid enum value"),
     ("projects", "use_case", "ai_compute;guess", "contains an invalid enum value"),
     ("projects", "backer_types", "telco;telco", "contains a repeated value"),
     ("projects", "announced_date", "2025-02-29", "invalid date or precision"),
@@ -162,4 +164,36 @@ def test_missing_cell(clean_tables, save_tables):
     path.write_text(",".join(COLUMNS["projects"]) + "\nP001\n", encoding="utf-8")
     assert validate_data(folder, AS_OF) == [
         "projects.csv: row 1, column header/file: row 2 has the wrong number of cells"
+    ]
+
+
+def test_developer_type_requires_evidence(clean_tables, save_tables):
+    """A developer category is a sourced fact, not an automatic inference."""
+    project = clean_tables["projects"][0]
+    project["developer_type"] = "hyperscaler"
+    project["auto_tags"] = generate_tags(project, clean_tables["deals"], AS_OF)
+    assert validate_data(save_tables(clean_tables), AS_OF) == [
+        "projects.csv: row 2, column developer_type: missing evidence for this exact value"
+    ]
+
+
+def test_missing_marker(clean_tables, save_tables):
+    """The M2 map coverage requirement must fail when a project is unmapped."""
+    project = clean_tables["projects"][0]
+    project.update(lat="", lon="", geo_precision="")
+    assert validate_data(save_tables(clean_tables), AS_OF) == [
+        "projects.csv: row 2, column lat/lon: coordinates required for a map marker"
+    ]
+
+
+def test_province_marker(clean_tables, save_tables):
+    """A province-only row can pass with an explicitly coarse point."""
+    project = clean_tables["projects"][0]
+    project.update(city="", geo_precision="province")
+    add_fixture_evidence(clean_tables)
+    assert validate_data(save_tables(clean_tables), AS_OF) == []
+    project["province"] = ""
+    add_fixture_evidence(clean_tables)
+    assert validate_data(save_tables(clean_tables), AS_OF) == [
+        "projects.csv: row 2, column province: required for province precision"
     ]

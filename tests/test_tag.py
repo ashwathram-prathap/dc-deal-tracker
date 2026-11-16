@@ -30,6 +30,12 @@ AS_OF = date(2026, 11, 16)
     ("use_case", "", ""),
     ("backer_types", "hyperscaler", "hyperscaler_linked"),
     ("backer_types", "colocation", ""),
+    ("developer_type", "hyperscaler", "hyperscaler_linked"),
+    ("developer_type", "private_equity", "pe_infra_pension_backed"),
+    ("developer_type", "infrastructure_fund", "pe_infra_pension_backed"),
+    ("developer_type", "pension", "pe_infra_pension_backed"),
+    ("developer_type", "colocation", ""),
+    ("developer_type", "", ""),
 ])
 def test_rules(field, value, expected):
     """Only explicit field values can activate a rule."""
@@ -70,6 +76,7 @@ def test_leap_year_window():
 def test_sorted_no_duplicates():
     """Multiple qualifying types produce each rule's tag just once."""
     project = {
+        "developer_type": "hyperscaler",
         "backer_types": "hyperscaler;pension;private_equity",
         "capacity_mw": "100", "status": "announced", "use_case": "ai_compute;sovereign_ai",
     }
