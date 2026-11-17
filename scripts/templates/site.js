@@ -15,15 +15,19 @@ const state = {
   expanded: new Set()
 };
 const statusColors = {
-  operational: "#26714f", under_construction: "#356b98", announced: "#ae781b",
-  permitting: "#7f67a1", paused: "#a45e3c", cancelled: "#a04343", unreported: "#7b8580"
+  operational: "#35485e", under_construction: "#667f9c", announced: "#a08a63",
+  permitting: "#817c93", paused: "#9b8074", cancelled: "#936e74", unreported: "#8b929c"
 };
 const tagLabels = {
   pe_infra_pension_backed: "PE / infra / pension",
   recent_transaction: "Recent transaction", large_scale: "Large scale",
   early_stage: "Early stage", ai_focused: "AI focused", hyperscaler_linked: "Hyperscaler linked"
 };
-const svgNamespace = "http://www.w3.org/2000/svg";
+let mapView = null;
+let markerGroup = null;
+let mapLoadPromise = null;
+let mapAssetsReady = false;
+const projectMarkers = new Map();
 
 /** Short DOM helper; source values always become text, never executable HTML. */
 function element(tag, text, className) {
@@ -404,90 +408,154 @@ function renderTable(table, records) {
   }
 }
 
-/** A simple equirectangular reference projection preserves the underlying coordinates. */
-function mapPoint(lon, lat) {
-  return [(Number(lon) + 142) * 10.8 + 12, (84 - Number(lat)) * 12.5 + 8];
-}
-
-/** Render the sourced polygon rings; no hand-drawn geography is introduced. */
-function drawOutline() {
-  const geometry = data.outline.geometry;
-  const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
-  const group = document.getElementById("map-outline");
-  for (const polygon of polygons) {
-    let pathText = "";
-    for (const ring of polygon) {
-      for (let index = 0; index < ring.length; index += 1) {
-        const point = mapPoint(ring[index][0], ring[index][1]);
-        pathText += (index === 0 ? "M" : "L") + point[0] + " " + point[1] + " ";
-      }
-      pathText += "Z ";
+/** Load a pinned asset only for Map, leaving the tables independent of the CDN. */
+function loadMapAsset(name, stylesheet) {
+  const asset = data.map_assets[name];
+  return new Promise(function (resolve, reject) {
+    const node = document.createElement(stylesheet ? "link" : "script");
+    node.integrity = asset.integrity;
+    node.crossOrigin = "anonymous";
+    if (stylesheet) {
+      node.rel = "stylesheet";
+      node.href = asset.url;
+    } else {
+      node.src = asset.url;
     }
-    const path = document.createElementNS(svgNamespace, "path");
-    path.setAttribute("d", pathText);
-    path.setAttribute("class", "country-outline");
-    path.setAttribute("fill-rule", "evenodd");
-    group.append(path);
-  }
-}
-
-/** Co-located projects share coordinates; listing them avoids invented position offsets. */
-function selectMapPoint(project) {
-  const selected = visibleProjects().filter(function (row) { return row.lat === project.lat && row.lon === project.lon; });
-  const panel = document.getElementById("map-selection");
-  panel.replaceChildren(element("h3", "Projects at this point"));
-  panel.append(element("p", coordinateText(project)));
-  for (const row of selected) {
-    const card = element("article");
-    card.append(element("strong", row.project_id + " · " + row.name));
-    card.append(element("p", locationText(row)));
-    card.append(element("p", row.developer_operator || "Operator unreported"));
-    card.append(element("p", "Backers: " + (values(row.owners_backers).join("; ") || "unreported")));
-    card.append(element("p", capacityText(row)), statusBadge(row.status), tagsNode(row), projectLink(row));
-    panel.append(card);
-  }
-}
-
-/** Each source project gets its own circle and accessible name, even at shared coordinates. */
-function mapMarker(project) {
-  const point = mapPoint(project.lon, project.lat);
-  const marker = document.createElementNS(svgNamespace, "circle");
-  const color = statusColors[project.status || "unreported"];
-  marker.setAttribute("cx", point[0]);
-  marker.setAttribute("cy", point[1]);
-  marker.setAttribute("r", project.geo_precision === "province" ? 9 : 6);
-  marker.setAttribute("fill", project.geo_precision === "province" ? "#ffffff" : color);
-  marker.setAttribute("class", "map-marker " + project.geo_precision);
-  if (project.geo_precision === "province") marker.style.stroke = color;
-  marker.setAttribute("tabindex", "0");
-  marker.setAttribute("role", "button");
-  marker.setAttribute("aria-label", project.project_id + " " + project.name + " · " + locationText(project));
-  marker.dataset.projectId = project.project_id;
-  const title = document.createElementNS(svgNamespace, "title");
-  title.textContent = project.name + " · " + capacityText(project) + " · " + locationText(project);
-  marker.append(title);
-  marker.addEventListener("click", function () { selectMapPoint(project); });
-  marker.addEventListener("keydown", function (event) {
-    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectMapPoint(project); }
+    const timeout = setTimeout(function () {
+      node.remove();
+      reject(new Error("Map asset timed out: " + name));
+    }, 15000);
+    node.onload = function () { clearTimeout(timeout); resolve(); };
+    node.onerror = function () {
+      clearTimeout(timeout);
+      node.remove();
+      reject(new Error("Map asset unavailable: " + name));
+    };
+    document.head.append(node);
   });
+}
+
+/** Load Leaflet before its plugin; CSS is needed before fitting the map viewport. */
+async function loadMapAssets() {
+  await Promise.all([loadMapAsset("leaflet_css", true), loadMapAsset("cluster_css", true)]);
+  await loadMapAsset("leaflet_js", false);
+  await loadMapAsset("cluster_js", false);
+}
+
+/** Cluster count is a display total, not a new project or a surveyed location. */
+function clusterIcon(cluster) {
+  const count = cluster.getChildCount();
+  const labelNode = element("span", String(count));
+  labelNode.setAttribute("aria-label", count + " projects; click to zoom or expand");
+  return L.divIcon({html: labelNode, className: "project-cluster", iconSize: [42, 42]});
+}
+
+/** Keep a geographic outline without sending street-tile requests from local files. */
+function createMap() {
+  mapView = L.map("canada-map", {minZoom: 2, maxZoom: 18, scrollWheelZoom: false});
+  mapView.setView([56, -96], 3);
+  L.geoJSON(data.outline.geometry, {
+    interactive: false,
+    style: {color: "#b7c0cd", weight: 1, fillColor: "#fafbfc", fillOpacity: 1}
+  }).addTo(mapView);
+  markerGroup = L.markerClusterGroup({
+    zoomToBoundsOnClick: true,
+    spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false,
+    spiderfyDistanceMultiplier: 1.5,
+    iconCreateFunction: clusterIcon
+  });
+  mapView.addLayer(markerGroup);
+}
+
+/** One project's exact values and qualifications travel together into its popup. */
+function mapProjectCard(project) {
+  const card = element("article", undefined, "map-popup");
+  card.append(element("strong", project.project_id + " · " + project.name));
+  card.append(element("p", locationText(project)), element("p", coordinateText(project)));
+  card.append(element("p", project.developer_operator || "Operator unreported"));
+  card.append(element("p", "Backers: " + (values(project.owners_backers).join("; ") || "unreported")));
+  card.append(element("p", capacityText(project)), statusBadge(project.status), tagsNode(project), projectLink(project));
+  return card;
+}
+
+/** The adjacent panel also works if the user cannot load the map libraries. */
+function showMapProject(project) {
+  const panel = document.getElementById("map-selection");
+  panel.replaceChildren(element("h3", "Selected project"), mapProjectCard(project));
+}
+
+/** Never offset stored coordinates to separate coincident projects. */
+function mapMarker(project) {
+  const dot = element("span", undefined, "project-dot " + project.geo_precision);
+  dot.style.setProperty("--marker-color", statusColors[project.status || "unreported"]);
+  const size = project.geo_precision === "province" ? 20 : 16;
+  const icon = L.divIcon({html: dot, className: "project-marker-icon", iconSize: [size, size], iconAnchor: [size / 2, size / 2]});
+  const title = project.project_id + " · " + project.name + " · " + locationText(project);
+  const marker = L.marker([Number(project.lat), Number(project.lon)], {icon: icon, title: title, alt: title, keyboard: true});
+  marker.bindPopup(mapProjectCard(project), {maxWidth: 330});
+  marker.on("click", function () { showMapProject(project); });
   return marker;
 }
 
-/** The adjacent list keeps every overlapping marker reachable without precise pointing. */
-function renderMap(projects) {
-  const markers = document.getElementById("map-markers");
-  const list = document.getElementById("map-project-list");
-  markers.replaceChildren();
-  list.replaceChildren();
+/** zoomToShowLayer expands or spiderfies a cluster before opening the chosen marker. */
+function selectMapProject(project) {
+  showMapProject(project);
+  const marker = projectMarkers.get(project.project_id);
+  if (markerGroup && marker) {
+    markerGroup.zoomToShowLayer(marker, function () { marker.openPopup(); });
+  }
+}
+
+/** Fit the visible set, including coarse province points, after the tab is visible. */
+function fitMap() {
+  mapView.invalidateSize();
+  const bounds = markerGroup.getBounds();
+  if (bounds.isValid()) mapView.fitBounds(bounds, {padding: [35, 35], maxZoom: 8});
+}
+
+/** Replace markers as a group so a filter never leaves hidden records in clusters. */
+function updateMapMarkers(projects) {
+  markerGroup.clearLayers();
+  projectMarkers.clear();
   for (const project of projects) {
     if (!project.lat || !project.lon) continue;
-    markers.append(mapMarker(project));
+    const marker = mapMarker(project);
+    projectMarkers.set(project.project_id, marker);
+    markerGroup.addLayer(marker);
+  }
+  fitMap();
+}
+
+/** A failed CDN request has a visible fallback and never stops local record review. */
+function startMapLoading() {
+  if (mapLoadPromise) return;
+  document.getElementById("map-status").textContent = "Loading map libraries… Project records remain available below.";
+  mapLoadPromise = loadMapAssets().then(function () {
+    mapAssetsReady = true;
+    if (state.tab === "map") renderMap(visibleProjects());
+  }).catch(function () {
+    document.getElementById("map-status").textContent = "Map unavailable: the CDN libraries could not load. Check internet access and reload this file. Every project and its evidence remain available in the list and Projects tab.";
+  });
+}
+
+/** The list is an individual route to every project, including coincident markers. */
+function renderMap(projects) {
+  const list = document.getElementById("map-project-list");
+  list.replaceChildren();
+  for (const project of projects) {
     const button = element("button");
     button.append(element("strong", project.project_id + " · " + project.name), element("span", locationText(project), "cell-sub"));
-    button.addEventListener("click", function () { selectMapPoint(project); });
+    button.addEventListener("click", function () { selectMapProject(project); });
     list.append(button);
   }
-  document.getElementById("map-selection").replaceChildren(element("h3", "Explore a location"), element("p", "Select a marker or a project below to see every project at its reference point."));
+  if (!projects.length) list.append(element("p", "No projects match these filters."));
+  document.getElementById("map-selection").replaceChildren(element("h3", "Explore a location"), element("p", "Select a marker or a project below. Expanding a cluster changes the display only, not the recorded coordinates."));
+  if (state.tab !== "map") return;
+  if (!mapAssetsReady) { startMapLoading(); return; }
+  if (!mapView) createMap();
+  updateMapMarkers(projects);
+  document.getElementById("map-status").textContent = projects.length + " project markers. Click a numbered cluster to zoom or expand. The outline provides geographic context, not street detail.";
 }
 
 /** Status meanings are always visible without relying on color alone. */
@@ -594,7 +662,7 @@ function attachFilters() {
   }
 }
 
-/** Start entirely from inline data; no runtime network call is required. */
+/** Start the ledger from inline data; only opening Map requests CDN libraries. */
 function initialize() {
   renderHeader();
   addOptions("filter-province", data.summary.projects.by_province);
@@ -604,7 +672,6 @@ function initialize() {
   addOptions("filter-tag", data.summary.tags);
   addOptions("filter-deal-type", data.summary.deals.by_type);
   addOptions("filter-deal-status", data.summary.deals.by_status);
-  drawOutline();
   renderLegend();
   renderMethod();
   attachTabs();

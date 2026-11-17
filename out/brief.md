@@ -2,9 +2,9 @@
 
 As of 2026-11-16
 
-Coverage: 40 projects across 5 provinces; 17 transactions; 565 evidence rows, 100.00% automatically verified.
+Coverage: 40 projects across 5 provinces; 17 transactions; 567 evidence rows, 100.00% automatically verified.
 
-1. The dataset records 9 acquisitions: 7 are marked closed, 2 announced and 0 terminated.
+1. The dataset records 8 acquisitions: 6 are marked closed, 2 announced and 0 terminated; separately classified recapitalizations total 1.
 2. There are 6 debt/project financings and 1 equity raise; 5 of these 7 transactions disclose both an amount and a currency.
 3. From 2024-11-16 through 2026-11-16, 9 transactions were announced and linked to 6 distinct tracked projects.
 4. The PE/infrastructure/pension rule tags 12 of 40 projects based on a recorded developer or backer classification.

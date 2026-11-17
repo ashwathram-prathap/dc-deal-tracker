@@ -14,6 +14,8 @@ from openpyxl import load_workbook
 from scripts.audit import render_audit
 from scripts.brief import render_brief
 from scripts.build_site import render_site
+from scripts.demo import render_demo
+from scripts.map_assets import MAP_ASSETS
 from scripts.common import write_csv
 from scripts.export_xlsx import write_workbook
 from scripts.method import METHOD
@@ -130,12 +132,17 @@ def test_site_embeds_exact_records_without_script_injection(clean_tables):
     assert embedded["projects"] == tables["projects"]
     assert embedded["deals"] == tables["deals"]
     assert embedded["summary"] == summary
+    assert embedded["map_assets"] == MAP_ASSETS
+    assert "leaflet.markercluster@1.5.3" in MAP_ASSETS["cluster_js"]["url"]
+    assert all(asset["integrity"].startswith("sha384-") for asset in MAP_ASSETS.values())
     assert len(soup.find_all("script")) == 2
     assert not soup.select("script[src], link[href]")
     assert not soup.select("iframe")
     assert soup.find(id="tab-deals")["aria-selected"] == "true"
     assert soup.find(id="filter-backed")["type"] == "checkbox"
     assert soup.find(id="filter-recent")["type"] == "checkbox"
+    assert soup.find(id="canada-map").name == "div"
+    assert "internet access" in soup.find(id="map-status").text
     assert "__DATA__" not in html and "__STYLE__" not in html and "__SCRIPT__" not in html
 
 
@@ -198,22 +205,53 @@ def test_audit_includes_all_sample_evidence_and_linked_deals(clean_tables):
         render_audit(tables, count=0)
 
 
+def test_recapitalizations_are_counted_once(clean_tables):
+    """A stake increase labelled recapitalization must not inflate other deal counts."""
+    tables = varied_tables(clean_tables)
+    recap = deepcopy(tables["deals"][0])
+    recap.update(deal_id="D003", deal_type="recapitalization")
+    tables["deals"].append(recap)
+    summary = build_summary(tables, AS_OF)
+    activity = summary["deal_activity"]
+    assert summary["counts"]["deals"] == 3
+    assert activity["acquisition_ids"] == ["D001"]
+    assert activity["financing_ids"] == ["D002"]
+    assert activity["recapitalization_ids"] == ["D003"]
+    assert activity["recapitalizations"] == 1
+
+
+def test_demo_numbers_follow_summary(clean_tables):
+    """The guide must follow changed data rather than retain hard-coded demo counts."""
+    summary = build_summary(varied_tables(clean_tables), AS_OF)
+    demo = render_demo(summary)
+    assert "| Projects | **3** | `counts.projects` |" in demo
+    assert "| Transactions | **2** | `counts.deals` |" in demo
+    assert "| Acquisitions | **1** | `deal_activity.acquisitions` |" in demo
+    assert "| Debt/project financings and equity raises | **1** |" in demo
+    assert "| Evidence quotations verified | **0.00%** |" in demo
+    assert demo.count(" | `") == 5
+    assert "**N/A**" in render_demo(build_summary({key: [] for key in COLUMNS}, AS_OF))
+
+
 def test_all_output_commands_in_a_clean_directory(clean_tables, save_tables, tmp_path):
     """Build every artifact with no prior output or network/cache dependency."""
     folder = save_tables(clean_tables)
     (folder / "canada_outline.json").write_text(json.dumps(OUTLINE))
     out_dir = tmp_path / "fresh-output"
     site_dir = tmp_path / "fresh-site"
-    modules = ["summary", "build_site", "export_xlsx", "brief"]
+    modules = ["summary", "build_site", "export_xlsx", "brief", "demo"]
     for module in modules:
         command = [sys.executable, "-m", "scripts." + module, "--data-dir", str(folder), "--out-dir", str(out_dir)]
         if module == "summary":
             command.extend(["--as-of", AS_OF.isoformat()])
         if module == "build_site":
             command.extend(["--site-dir", str(site_dir)])
+        if module == "demo":
+            command.extend(["--demo-path", str(tmp_path / "DEMO.md")])
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
     assert (out_dir / "summary.json").exists()
     assert (out_dir / "brief.md").exists()
     assert (out_dir / "Canada_Data_Centre_Tracker.xlsx").exists()
     assert (site_dir / "index.html").exists()
+    assert (tmp_path / "DEMO.md").exists()

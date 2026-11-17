@@ -4,7 +4,7 @@ import pytest
 
 from scripts.schema import COLUMNS
 from scripts.tag import generate_tags
-from scripts.validate import validate_data
+from scripts.validate import check_canonical_names, validate_data
 from tests.conftest import AS_OF, add_fixture_evidence
 
 
@@ -197,3 +197,39 @@ def test_province_marker(clean_tables, save_tables):
     assert validate_data(save_tables(clean_tables), AS_OF) == [
         "projects.csv: row 2, column province: required for province precision"
     ]
+
+
+def test_recapitalization_needs_evidence(clean_tables, save_tables):
+    """The new type is valid only when its own exact value is covered."""
+    clean_tables["deals"][0]["deal_type"] = "recapitalization"
+    add_fixture_evidence(clean_tables)
+    assert validate_data(save_tables(clean_tables), AS_OF) == []
+    clean_tables["evidence"] = [row for row in clean_tables["evidence"]
+                                if not (row["record_id"] == "D001" and row["field"] == "deal_type")]
+    assert validate_data(save_tables(clean_tables), AS_OF) == [
+        "deals.csv: row 2, column deal_type: missing evidence for this exact value"
+    ]
+
+
+@pytest.mark.parametrize("table,field", [
+    ("projects", "developer_operator"), ("deals", "target_counterparty"),
+    ("evidence", "value"),
+])
+def test_known_name_alias_is_rejected(table, field):
+    """Approved aliases cannot silently split entity filters and evidence values."""
+    row = dict.fromkeys(COLUMNS[table], "")
+    row[field] = "eStruxture Data Centers"
+    if table == "evidence":
+        row["field"] = "developer_operator"
+    errors = []
+    check_canonical_names(row, table, 2, errors)
+    assert errors == [f"{table}.csv: row 2, column {field}: use canonical name 'eStruxture'"]
+
+
+def test_canonical_value_preserves_verbatim_source_name(clean_tables, save_tables):
+    """Normalization must never rewrite a quotation containing the original name."""
+    clean_tables["projects"][0]["developer_operator"] = "eStruxture"
+    add_fixture_evidence(clean_tables)
+    item = next(row for row in clean_tables["evidence"] if row["field"] == "developer_operator")
+    item["quote"] = "eStruxture Data Centers (eStruxture)"
+    assert validate_data(save_tables(clean_tables), AS_OF) == []

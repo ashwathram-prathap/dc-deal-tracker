@@ -79,10 +79,11 @@
 
     <section id="panel-map" class="panel" role="tabpanel" aria-labelledby="tab-map" hidden>
       <div class="section-heading"><h2>Project locations</h2><button class="reset" id="reset-map">Show all locations</button></div>
-      <p class="table-note">One marker per project. Shared reference points overlap; select one to see every project at that point. Province points are hollow.</p>
+      <p class="table-note">Numbered clusters group nearby projects. Click to zoom or fan out overlapping markers, then select a project. Province points are hollow; the list also opens each project individually.</p>
+      <p id="map-status" class="table-note" role="status">Map libraries load from a CDN when this tab opens; internet access is needed. Project records remain available offline.</p>
       <div class="legend" id="map-legend" aria-label="Project status legend"></div>
       <div class="map-layout"><div class="map-frame">
-        <svg id="canada-map" viewBox="0 0 1000 580" aria-label="Canadian data centre project map"><title>Canadian data centre project locations</title><g id="map-outline"></g><g id="map-markers"></g></svg>
+        <div id="canada-map" role="region" aria-label="Canadian data centre project map"></div>
         <p class="map-credit">Outline: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth</a> (public domain). Location data: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL) and official project maps. Approximate reference map; no site boundaries.</p>
       </div><aside id="map-selection" class="map-selection" aria-live="polite"><h3>Explore a location</h3><p>Select a marker or use the project list below. Exact site locations are not inferred from city or province points.</p></aside></div>
       <div id="map-project-list" class="map-project-list" aria-label="Projects on the map"></div>

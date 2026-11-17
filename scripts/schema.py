@@ -39,6 +39,13 @@ ID_PATTERNS = {
     "evidence": r"E[0-9]{4,}",
 }
 
+# Fengate's release explicitly equates these names; this is not fuzzy matching.
+NAME_ALIASES = {"eStruxture Data Centers": "eStruxture"}
+CANONICAL_NAME_FIELDS = {
+    "projects": {"developer_operator", "owners_backers"},
+    "deals": {"acquirer_investor", "target_counterparty", "summary"},
+}
+
 EVIDENCE_EXEMPT = {
     "project_id", "deal_id", "lat", "lon", "geo_precision", "auto_tags",
     "analyst_note", "last_verified", "notes",
@@ -73,7 +80,7 @@ ENUMS = {
         "auto_tags": AUTO_TAGS,
     },
     "deals": {
-        "deal_type": {"acquisition", "merger", "joint_venture", "equity_raise", "debt_financing", "project_financing", "partnership", "divestiture", "other"},
+        "deal_type": {"acquisition", "merger", "joint_venture", "equity_raise", "debt_financing", "project_financing", "recapitalization", "partnership", "divestiture", "other"},
         "status": {"announced", "closed", "terminated"},
     },
     "evidence": {

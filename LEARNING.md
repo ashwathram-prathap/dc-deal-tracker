@@ -223,6 +223,8 @@ a probability of correctness or a replacement for reading the sources.
 
 ## M3 — how outputs stay tied to evidence
 
+M4 below supersedes this section’s historical SVG map and offline-map behaviour.
+
 ### A transaction is defined by what was bought
 
 Date and party names are duplicate-check clues, not a transaction's identity.
@@ -296,3 +298,84 @@ sample is not the same as personally reviewing its sources.
 3. **Why embed JSON and reject stale summaries?** Embedded data avoids local-file
    fetch restrictions. Input fingerprints prevent outputs from combining edited
    records with aggregate figures from an older CSV snapshot.
+
+## M4 — review and explain the result
+
+### A source can support a broad label while a later source supports a better one
+
+Fengate's stake increase is real, but an acquisition label loses information about
+the surrounding capital restructuring. The later primary adviser source names
+D005 a recapitalization. A specific enum lets the deal ledger preserve that fact
+and keeps it out of the acquisition and standalone financing counts. One deal
+has one type, so reclassification changes subtotals without adding a transaction.
+The date column means announcement date; a later final closing does not create
+another deal or require inventing a June closing stage.
+
+### Normalize values without rewriting history
+
+A company may use a long name and a short name for itself. Leaving both in entity
+fields can split filters and counts. Here the source explicitly says they are
+the same, so a small approved alias map chooses eStruxture. Evidence values must
+match the record's canonical value. Quotations remain literal; changing the words
+inside a quote would erase the source distinction we are documenting.
+
+This differs from guessing that similar names identify the same company. The
+validator knows one sourced alias; it does not merge arbitrary entities.
+
+### Clustering solves a display problem
+
+Several city-level records share a point. A cluster shows how many project
+markers it contains, then zooms or fans them out so each can be selected. The
+plugin temporarily arranges markers around the shared point; it does not turn
+city coordinates into site addresses. The popup reads the stored coordinates
+and precision from the project row, not the temporary display position.
+
+The project list calls the plugin's `zoomToShowLayer` before opening a popup.
+That is why even a marker hidden inside a cluster has an individual route.
+`fitBounds` includes all marker coordinates on first opening; rebuilding the
+cluster group after filtering keeps its count aligned with visible projects.
+
+### Keep a network failure small
+
+The HTML still embeds its records, UI and geographic outline. Only opening Map
+loads the two browser libraries from the CDN. CSS loads first, Leaflet JS next,
+and markercluster after Leaflet because the plugin needs Leaflet's functions.
+A Promise represents that loading result; `await` waits for dependencies in the
+right order without blocking the rest of the interface. Failure produces a
+visible message and leaves the local project list and evidence usable.
+
+Pinned versions make changes deliberate. Integrity hashes ask the browser to
+reject bytes that differ from the reviewed library files. Neither pinning nor
+hashes proves our map implementation is correct; actual browser acceptance is a
+separate check. The map's CDN requirement is now explicit in README and Method.
+
+### A QA sample checks interpretation, not only string matching
+
+A checker can find a quote while the quote is too weak to establish ownership,
+or while a note contradicts current columns. The fixed sample found both kinds
+of presentation issue: four ownership quote selections were strengthened and
+P013's stale coordinate note was corrected. Capacity scope, coarse location and
+platform financing caveats survived the review. A randomly selected sample
+avoids choosing only rows we already expect to pass, but it cannot certify every
+unsampled claim.
+
+Tests with Leaflet doubles establish that our code calls the intended API with
+all project markers and sensible bounds. They cannot show that real CDN assets
+render, cluster, spiderfy or accept keyboard input in a browser. PROGRESS records
+that outstanding acceptance check rather than treating mocked calls as visual QA.
+
+### M4 quiz answers
+
+1. **Why did D005's classification change without increasing the deal count?**
+   The primary adviser explicitly calls the same transaction a recapitalization.
+   Its June announcement and October final closing are not separate deals.
+   One existing row changes type; acquisition and recapitalization subtotals change.
+2. **Why do literal quotations still contain eStruxture Data Centers?**
+   The source establishes that name as an alias of eStruxture. Record and evidence
+   values use the canonical name so joins and filters agree, while quotations
+   preserve what the source actually said.
+3. **What does a cluster count mean, and what can the map tests not prove?**
+   It counts project markers grouped for display, including co-located city or
+   province reference points. It is not a count of buildings at an exact site.
+   The test doubles check our API calls; browser rendering, real expansion and
+   interaction still need a browser check.

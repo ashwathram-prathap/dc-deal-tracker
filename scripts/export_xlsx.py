@@ -36,7 +36,7 @@ def style_sheet(sheet, widths):
     sheet.sheet_view.showGridLines = False
     for cell in sheet[1]:
         cell.font = Font(bold=True, color="FFFFFF")
-        cell.fill = PatternFill("solid", fgColor="173B35")
+        cell.fill = PatternFill("solid", fgColor="252A32")
         cell.alignment = Alignment(wrap_text=True, vertical="top")
     for index, width in enumerate(widths, 1):
         sheet.column_dimensions[get_column_letter(index)].width = width

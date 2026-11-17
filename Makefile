@@ -21,6 +21,7 @@ build:
 	$(PYTHON) -m scripts.build_site
 	$(PYTHON) -m scripts.export_xlsx
 	$(PYTHON) -m scripts.brief
+	$(PYTHON) -m scripts.demo
 
 audit:
 	$(PYTHON) -m scripts.audit

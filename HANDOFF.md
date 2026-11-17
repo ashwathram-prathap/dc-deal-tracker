@@ -84,7 +84,7 @@ All data is UTF-8 CSV in `data/`. Dates are ISO `YYYY-MM-DD`. If only the month 
 |---|---|---|
 | deal_id | str | `D001`, ... |
 | date | date | announcement date |
-| deal_type | str | acquisition, merger, joint_venture, equity_raise, debt_financing, project_financing, partnership, divestiture, other |
+| deal_type | str | acquisition, merger, joint_venture, equity_raise, debt_financing, project_financing, recapitalization, partnership, divestiture, other; recapitalization added in M4 for a sourced restructuring of capital/ownership counted once |
 | acquirer_investor | str | `;`-separated |
 | target_counterparty | str | |
 | project_ids | str | `;`-separated links to projects.csv (may be blank) |
@@ -148,6 +148,12 @@ Computes into `out/summary.json`: as-of date; projects by province, status, back
 
 ### 5.7 `build_site.py` → `site/index.html`
 One self-contained file. Data is embedded as inline JSON (because `fetch()` doesn't work over `file://`; explain this in LEARNING.md). Leaflet and OpenStreetMap tiles from a CDN are allowed (needs internet during the demo; note it in README).
+
+M4 user amendment: use Leaflet.markercluster from a CDN, with numbered clusters
+that zoom/spiderfy and retain an individually clickable marker for every project.
+Fit the initial view to all markers. Keep the design neutral, without third-party
+firm branding or colours. The implementation uses the embedded Natural Earth
+outline and requests no external tiles; CDN libraries still require internet.
 - **Header:** title, "as of" date, summary strip (projects, provinces, reported MW by type, deals, % evidence verified).
 - **Map tab:** one marker per project, coloured by status, with a legend. Popup shows name, developer, backers, MW + type, status, tags and a link to its table row.
 - **Projects tab:** a table with text search; filters for province, status, backer type, use case and tag; click-to-sort columns; each row expands to show its evidence (quote + source link).
@@ -163,6 +169,10 @@ One page: title; as-of date; coverage line; **5 factual observations**, each a s
 
 ### 5.10 `audit.py`
 Prints 10 random projects with all their evidence, so I can spot-check by hand.
+
+### 5.11 `demo.py` (M4)
+Writes `DEMO.md` with the two-minute click path and five figures read from the
+same checked `summary.json`. Included in `make build` so the guide stays current.
 
 ## 6. Deal tag rules (the only auto tags)
 

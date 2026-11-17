@@ -1,5 +1,67 @@
 # Design decisions
 
+## M4 — source QA, names and clustered map
+
+- **Source-led transaction type.** The [June Fengate release](https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal)
+  describes increased equity ownership and new capital. The [October primary
+  adviser release](https://www.kirkland.com/news/press-release/2024/10/kirkland-advises-fengate-on-largest-data-center-transaction-in-canada)
+  explicitly identifies a recapitalization. D005 now uses `recapitalization`
+  rather than the broader acquisition label. It counts once, separately from
+  acquisition and debt/equity-raise counts. The June announcement date remains;
+  the note and additional evidence distinguish October final closing. Rejected
+  creating a second deal or treating the whole amount as new site investment.
+- **One approved name alias.** Fengate explicitly identifies eStruxture Data
+  Centers as eStruxture. Use `eStruxture` in project/deal entity fields and
+  evidence values, while retaining literal quotes, URLs and publisher labels.
+  `NAME_ALIASES` and `check_canonical_names` prevent the known split recurring.
+  No automatic fuzzy entity resolution: similar names can be different legal
+  entities. Re-checking the six affected evidence values preserved every quote.
+- **Clustered map at the user's request.** Replace the M3 SVG map with
+  [Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html) and
+  [Leaflet.markercluster 1.5.3](https://github.com/Leaflet/Leaflet.markercluster/tree/v1.5.3).
+  Each project gets its own marker, including shared coordinates. Clusters show
+  counts, zoom on click and spiderfy coincident points; `zoomToShowLayer` makes
+  the project list an individual route to every popup. Initial bounds include
+  every marker; filters rebuild the group and refit the visible set. Explicit
+  `maxZoom` supports clustering without a tile layer. Spiderfying is a temporary
+  display layout; CSV coordinates and their precision remain unchanged.
+- **Pinned, optional-to-the-ledger CDN loading.** `scripts/map_assets.py` records
+  four unpkg URLs and SHA-384 hashes computed from fetched bytes. Leaflet CSS,
+  markercluster base CSS, Leaflet JS and then the plugin load only on Map access.
+  Integrity checking rejects changed bytes. The project fetcher could not read
+  jsDelivr's robots policy (HTTP 400); unpkg succeeded under the normal fetch
+  policy, and those bytes were cached. A visible failure message and project
+  list remain usable when CDN loading fails. Rejected blocking all tables on
+  external scripts. Python requirements remain unchanged; these are the
+  explicitly requested browser dependencies, not an npm/build pipeline.
+- **Geography and connectivity tradeoff.** Retain the embedded Natural Earth
+  outline as a Leaflet GeoJSON layer. It is geographic context, not street
+  navigation or site boundaries. No OSM tile service or tile cache is used.
+  The map now needs internet for its CDN libraries; tables/evidence stay inline
+  and usable offline. This deliberately supersedes M3's entirely offline map.
+  README, the map status text and shared Method disclose the requirement.
+- **Neutral presentation.** Use charcoal, slate, grey and white for the page,
+  workbook and custom cluster icons. Muted status colours have text labels.
+  The plugin's colourful default cluster stylesheet is unnecessary with our
+  custom count icon. No third-party firm branding, logo or borrowed palette.
+  Deals remains the default tab and both priority filters remain prominent.
+- **Review different things separately.** The random sample uses a saved seed
+  chosen before review, not ten convenient rows. `out/m4_qa.md` records source
+  context and fixes for ten projects; `out/m4_audit.txt` saves their evidence.
+  Cached-text checks additionally preserve case and punctuation. API-contract
+  tests verify marker counts, bounds, plugin options, individual selection,
+  filtering and CDN failure, using test doubles. They do not prove browser
+  rendering or actual Leaflet animation. The prior Chrome startup failure
+  leaves browser acceptance pending; it is never represented as a passing test.
+- **Keep demo numbers reproducible.** `scripts/demo.py` reads the same validated
+  summary as the other outputs. `make build` regenerates DEMO.md, including its
+  five figures, so a classification change cannot leave old acquisition counts
+  in the demo. Rejected manually duplicating totals. The brief still leaves
+  every My read bullet empty for the owner.
+
+Earlier sections preserve decisions at their original milestone. M4 supersedes
+M3's SVG/no-runtime-network map and the earlier classification of D005.
+
 ## M3 — outputs and transaction review
 
 - **Two distinct acquisitions.** The [2025-09-18 Cologix release](https://cologix.com/news/cologix-expands-investment-in-toronto-with-acquisition-of-cim-groups-interest-in-tor4-and-strategic-facility-acquisition-of-cim-groups-105-clegg-data-center/)

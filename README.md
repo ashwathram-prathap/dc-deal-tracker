@@ -1,41 +1,53 @@
 # Canada Data Centre Deal Tracker
 
 A public-source dataset of Canadian data-centre projects and transactions.
-Each factual cell links to a short source quotation so the figures can be reviewed.
+Each factual cell links to a short quotation so the figure and its scope can be reviewed.
 
-**Stage:** M0–M2 complete; M3 outputs implemented, with browser acceptance pending.
-Stopped at M3; no M4 work. The dataset contains **40 projects**
-across five provinces and **17 linked transactions since 2022**. Sixteen are
-acquisitions or equity/debt financings; one is a separately labelled
-land-development LOI partnership. All **565 evidence rows verify automatically**,
-and `out/manual_check.md` has **0 exceptions**. Owner review is still pending.
+**Stage:** M4 changes and source QA implemented; stopped after M4.
+Actual browser acceptance remains pending, as explained below. The dataset has
+**40 projects**, **17 linked transactions since 2022**, and **567 evidence rows**.
+All quotations verify automatically in dated snapshots (**100.00%**);
+`out/manual_check.md` has **0 exceptions**. These are text checks, not a claim that
+the owner has reviewed every fact.
 
-All 40 projects have coordinates: 38 at city/approximate-reference precision
-and two at province precision. The generated page embeds the data, code and map
-outline. It needs no internet for the tracker; following source links does.
+## Open and demo
 
-## Open the outputs
+Run `make build`, then double-click [site/index.html](site/index.html). No server
+is needed. Deals opens first; both prominent filters select linked projects.
+An older deal can remain visible when that project has another recent transaction.
+Every record expands to its full fields and evidence.
 
-Run `make build`, then double-click [site/index.html](site/index.html). Deals
-opens first. Both priority project filters apply to explicitly linked projects;
-an older deal can remain visible because the same project has a newer transaction.
-Each row opens its full record and evidence. Shared map points open every
-co-located project, with MW type and geographic precision shown.
+**Map needs internet access** to load Leaflet 1.9.4 and Leaflet.markercluster 1.5.3
+from the pinned unpkg CDN. Click a numbered cluster to zoom or fan out coincident
+markers, then select an individual project. The initial map fits all markers;
+filters refit the visible set. The project list also opens each marker. All
+40 projects have coordinates: 38 city/approximate points and two province points.
+MW type and location precision stay visible. No point claims a surveyed site.
 
+The data, UI and Natural Earth outline are embedded. Tables, evidence and the
+project list work offline, even if the CDN fails. Following source links needs
+internet. The map does not request street tiles. Open Map once before a demo to
+check that its libraries load, then return to Deals.
+
+- [DEMO.md](DEMO.md): two-minute click path and five figures generated from the summary.
 - [Excel workbook](out/Canada_Data_Centre_Tracker.xlsx): Summary, Projects, Deals,
-  Evidence and Method sheets, with filters, frozen headers and source hyperlinks.
-- [Deal brief](out/brief.md): five computed factual observations; the three
-  opinion bullets are intentionally empty.
-- [Summary](out/summary.json): computed counts and typed MW sums.
-- `make audit`: print 10 random projects with all evidence and linked deals.
-  For a repeatable sample: `.venv/bin/python -m scripts.audit --seed 42`.
+  Evidence and Method; filters, frozen headers and source hyperlinks.
+- [Deal brief](out/brief.md): five computed observations; My read bullets left empty.
+- [Summary](out/summary.json): counts and reported MW sums separated by type.
+- [M4 QA report](out/m4_qa.md): the fixed 10-project source review and corrections.
+- [PROGRESS.md](PROGRESS.md): review checklist, quiz, exercise and current limitations.
 
-**Verification limit:** Chrome aborted before opening the page in this
-environment. Visual layout, DOM interactions and double-click acceptance are
-unverified. No screenshot is claimed. Complete [the browser checklist](out/m3_checks.md)
-before treating M3's acceptance criterion as passed.
+Screenshot placeholder: add a real screenshot after browser acceptance. No
+rendered screenshot is available from this environment.
 
-## Setup and checks
+**Browser verification limit:** Chrome previously aborted during macOS application
+registration before opening the file. Browser rendering, actual cluster expansion,
+keyboard/DOM interactions and double-click acceptance have not been verified here.
+The passing JavaScript tests check application logic and Leaflet API calls with
+test doubles; they do not render Leaflet. Use the M4 checklist in PROGRESS.md
+before treating browser acceptance as passed.
+
+## Setup and commands
 
 ```sh
 python3 -m venv .venv
@@ -44,87 +56,91 @@ pip install -r requirements.txt
 make check
 ```
 
-`make check` validates the real CSVs and runs offline tests. It requires
-coordinates for every project, evidence for populated factual fields, valid
-links and current tags, plus output-generation tests. The Makefile uses
-`.venv/bin/python`, so activating the environment is optional for make commands.
-An optional JavaScript logic test uses an already installed Node executable;
-it skips if Node is absent. No npm packages or JavaScript build tool are needed.
+The Makefile uses `.venv/bin/python`, so activation is optional for make commands.
+`make check` validates the research CSVs and runs offline tests for evidence
+coverage, types, links, tags, source matching, geocoding and output generation.
+Optional JavaScript checks use an existing Node executable and skip if it is
+absent. No npm installation, framework or JavaScript build tool is required.
 
 ```sh
-make sources   # check quotations against dated cached source pages
-make geocode   # reuse location results; resolve new rows within policy limits
-make tags      # regenerate six rules using today's local date
-make build     # validate inputs, then regenerate all four outputs
-make audit     # print a random evidence-review sample
+make sources   # check quotes against dated cached source snapshots
+make geocode   # reuse location results; new queries stay within policy limits
+make tags      # regenerate the six rules using today's local date
+make build     # summary, site, workbook, brief and DEMO.md
+make audit     # print ten random projects with evidence and linked deals
 ```
 
-`make sources` writes every non-exact match to `out/manual_check.md`; fetched
-dates and errors are in `out/source_checks.json`. First reads fetch public
-pages; later reads reuse `cache/`, including failures. To deliberately request
-fresh snapshots, run `python -m scripts.check_sources --refresh`. This updates
-quote matches, not the business interpretation or status of a project.
+For M4's reproducible sample:
 
-The user-authorized `cryptography` dependency lets pypdf read public AES-encrypted
-PDFs. E0177 now includes the exact full address with postal code `H4S 0B9`.
-Cologix's MTL8 page supplies additional primary city/province evidence. See
-[the quotation audit](out/quote_audit.md) for that correction and E0201's
-capitalization correction. There are seven direct dependencies; no frameworks
-or build tools.
+```sh
+.venv/bin/python -m scripts.audit --seed 20261116
+```
 
-## Geocoding
+Builders need no network or research cache. The summary fingerprints all three
+CSVs; individual exporters reject a stale summary after an edit. Run `make build`
+again, and `make tags` first if date-sensitive tags have become stale. Builders
+overwrite generated outputs, including DEMO.md; edit `scripts/demo.py` to change
+its click path. Source access dates remain separate from the build as-of date.
 
-The user explicitly chose Nominatim under its
-[published usage policy](https://operations.osmfoundation.org/policies/nominatim/).
-Small one-time batches must use one machine and thread, an identifying User-Agent,
-no more than one request per second, caching and attribution. This implementation
-uses two-second spacing, the project User-Agent and at most 40 new queries per
-invocation. M2 made 25 API requests. Run only one network command at a time.
-Ordinary source fetching still respects robots.txt.
+`make sources` writes every non-exact match to `out/manual_check.md`; metadata is
+in `out/source_checks.json`. First reads fetch public pages; later reads reuse
+`cache/`, including failures. An intentional live refresh uses
+`python -m scripts.check_sources --refresh`. This checks text presence and does
+not update business interpretations or infer a closing from elapsed time.
+
+There are seven direct Python dependencies. The user-requested `cryptography`
+package enables pypdf to extract the public AES-encrypted regulator PDF. E0177's
+correct full address ends in `H4S 0B9`; Cologix's MTL8 page also supports city and
+province. See [the earlier quote audit](out/quote_audit.md). Browser map libraries
+are declared separately in `scripts/map_assets.py` with pinned URLs and integrity
+hashes; Python does not install or download them during a build.
+
+## Sources, names and transaction scope
+
+Prefer company/government releases, utility/regulator documents, filings, then
+reputable news. No paid databases, login-only sources or private information.
+Unknown values remain blank. Quotations are at most 40 words and retain literal
+wording; matching is not certification of support, truth or current status.
+The 567 evidence rows reuse 255 distinct URL/quotation pairs across 53 URLs.
+
+The explicit eStruxture alias is standardized in project, deal and evidence
+values; original names remain in quotations. D005 is a `recapitalization`,
+supported by the primary adviser's release, and counted once. Its June date is
+an announcement date; the source reports final closing in October. Separate
+TOR4 and TOR5 purchases D002/D016 remain two transactions linked to one campus.
+
+MW types and currencies are never converted or combined. Even a sum within one
+MW type mixes phases and statuses; it is not capacity in service. Transaction
+values may be ceilings, portfolio amounts or property prices. Platform links do
+not allocate financing to sites. Backers can be parents, equity investors or
+lenders; read the role notes. Counts include campuses and cloud regions and are
+a researched sample, not a complete census. Automatic tags follow written rules;
+they are not forecasts or investment advice.
+
+## Geocoding and attribution
+
+Nominatim is used under its
+[published usage policy](https://operations.osmfoundation.org/policies/nominatim/):
+one machine/thread, an identifying User-Agent, caching and at most one request
+per second for light use. The implementation uses two-second spacing and a
+40-new-query limit per invocation. M2 made 25 API requests; M4 made none. Run
+only one network command at a time. Ordinary source fetching respects robots.txt.
 
 The GeoNames Canada dump is the offline fallback. Its download host disallowed
-automated access in this run, so it was not downloaded. P017, P038 and P039 instead
-use approximate coordinates from their official project maps. These are labelled
-`city`, never `site`. P013 and P014 have province-only markers. There are no
-unmapped projects. See `data/geocode_cache.json` and `out/geocode_review.md` for
-provenance, rejected queries and precision. To disable API calls, select
-`python -m scripts.geocode --provider geonames`.
+access during M2, so the real dump was not downloaded. Three remaining projects
+use their own official maps, labelled `city`/approximate; P013/P014 use province
+points. None is unmapped. See `data/geocode_cache.json` and `out/geocode_review.md`.
+`python -m scripts.geocode --provider geonames` disables public API calls.
 
 Location data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
-(ODbL). The optional [GeoNames dump](https://download.geonames.org/export/dump/readme.txt)
-is CC BY 4.0. Project-source coordinates retain their original government URLs.
+(ODbL), plus the official project maps recorded in the cache. The optional
+[GeoNames dump](https://download.geonames.org/export/dump/readme.txt) is CC BY 4.0.
 The embedded [Natural Earth outline](https://www.naturalearthdata.com/about/terms-of-use/)
-is public domain; its provenance is in `data/canada_outline.json`. The map displays
-attribution and precision and requests no external tiles.
-
-## Sources and limits
-
-Prefer company/government releases, then utility/regulator documents, filings
-and reputable news. No paid databases, login-only sources or private information.
-Unknown values stay blank. Exact text matching cannot establish whether a quote
-supports its interpretation or remains current. The 565 evidence rows reuse
-253 distinct URL/quotation pairs across 52 sources. Official facility pages
-use the `company_page` source type rather than being labelled press releases.
-
-MW types and currencies are never converted or combined. Scope can be a phase,
-tenant allocation, campus total or gross power; onsite generation is not silently
-recorded as data-centre load. Transaction values can be ceilings or portfolio
-amounts. Platform links do not allocate financing to individual sites. Backers
-may be parents, equity investors or lenders; read their role notes.
-
-Counts include campuses and cloud regions, not only individual buildings, and
-are a researched sample rather than a complete census. TOR4/TOR5 share one
-campus row; two transactions link to it. Automatic tags apply written rules,
-including the developer-category additions described in HANDOFF.md and DESIGN.md.
-They are not forecasts or investment advice.
-
-The summary fingerprints its source CSVs. If a CSV changes, rerun `make build`;
-individual exporters reject a stale summary. If calendar-sensitive tags become
-stale, run `make tags` before rebuilding. Source access dates are independent of
-the build's as-of date. Nothing has been pushed, published or deployed.
+is public domain; its provenance is in `data/canada_outline.json`.
 
 ## How this was built
 
 AI-assisted development with Codex, following the owner's supplied specification.
-The owner's code/data review is pending; start with the checklist at the top of
-PROGRESS.md. LEARNING.md explains the concepts and DESIGN.md records tradeoffs.
+The owner's code/data review remains pending. The neutral interface uses no
+third-party firm identity. LEARNING.md explains the concepts; DESIGN.md records
+choices and alternatives. Nothing has been pushed, published or deployed.

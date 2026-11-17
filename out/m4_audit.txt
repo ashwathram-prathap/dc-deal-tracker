@@ -1,0 +1,1038 @@
+Project audit: 10 of 40 projects; seed = 20261116
+
+=== P014 — AWS Canada (Central) Region ===
+project_id: P014
+name: AWS Canada (Central) Region
+developer_operator: Amazon Web Services
+developer_type: hyperscaler
+owners_backers: Amazon.com, Inc.
+backer_types: [blank]
+province: QC
+city: [blank]
+lat: 52.4760892
+lon: -71.8258668
+geo_precision: province
+capacity_mw: [blank]
+capacity_mw_type: [blank]
+capacity_phase_note: [blank]
+power_source: [blank]
+status: operational
+announced_date: [blank]
+expected_online: [blank]
+investment_amount: [blank]
+investment_currency: [blank]
+investment_scope: [blank]
+use_case: hyperscale_cloud
+auto_tags: hyperscaler_linked
+analyst_note: [blank]
+last_verified: 2026-11-16
+notes: One cloud-region record, not a single building. The cited release reports Quebec without a municipality, so city remains blank. The region opened in December 2016 and is explicitly still available in the 2023 release. No allocation of the combined Canadian spending forecast or capacity is made.
+  E0110 | name = AWS Canada (Central) Region | verified
+    Quote: the existing AWS Canada (Central) Region in Quebec.
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0111 | province = QC | verified
+    Quote: the existing AWS Canada (Central) Region in Quebec.
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0112 | developer_operator = Amazon Web Services | verified
+    Quote: Amazon Web Services (AWS), an Amazon.com, Inc. company
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0113 | owners_backers = Amazon.com, Inc. | verified
+    Quote: Amazon Web Services (AWS), an Amazon.com, Inc. company
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0114 | status = operational | verified
+    Quote: Customers can now use the AWS Canada West (Calgary) Region, in addition to the AWS Canada (Central) Region
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0115 | use_case = hyperscale_cloud | verified
+    Quote: cloud services to support computing, storage, networking, analytics, artificial intelligence, mobile, hybrid, media, and security
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0435 | developer_type = hyperscaler | verified
+    Quote: AWS, which is a hyperscaler.
+    Source: https://sencanada.ca/en/content/sen/committee/451/soci/37ev-57676-e
+    Publisher: Senate of Canada | Published: [blank] | Accessed: 2026-11-16
+
+=== P041 — 1452 McGill Road ===
+project_id: P041
+name: 1452 McGill Road
+developer_operator: TrueNorth Sustainable Infrastructure Inc.
+developer_type: [blank]
+owners_backers: [blank]
+backer_types: [blank]
+province: BC
+city: Kamloops
+lat: 50.6758269
+lon: -120.3394150
+geo_precision: city
+capacity_mw: 26
+capacity_mw_type: unspecified
+capacity_phase_note: [blank]
+power_source: [blank]
+status: under_construction
+announced_date: [blank]
+expected_online: late 2027
+investment_amount: [blank]
+investment_currency: [blank]
+investment_scope: [blank]
+use_case: ai_compute
+auto_tags: ai_focused
+analyst_note: [blank]
+last_verified: 2026-11-16
+notes: One campus project; 26 MW is the first TRU-linked facility described by Bell in May 2025, not both planned 26 MW facilities combined. Main developer is TrueNorth per the newer university release. The newer late-2027 completion target supersedes the earlier 2026 opening expectation. No inferred ownership percentages or developer category.
+  E0555 | name = 1452 McGill Road | verified
+    Quote: a new data centre at 1452 McGill Road, which will form part of Bell Canada’s Bell AI Fabric
+    Source: https://inside.tru.ca/2026/04/09/tru-community-trust-advances-data-centre-development/
+    Publisher: Thompson Rivers University | Published: 2026-04-09 | Accessed: 2026-11-16
+  E0556 | developer_operator = TrueNorth Sustainable Infrastructure Inc. | verified
+    Quote: The leading developer of the project is TrueNorth Sustainable Infrastructure Inc.
+    Source: https://inside.tru.ca/2026/04/09/tru-community-trust-advances-data-centre-development/
+    Publisher: Thompson Rivers University | Published: 2026-04-09 | Accessed: 2026-11-16
+  E0557 | status = under_construction | verified
+    Quote: construction is now underway.
+    Source: https://inside.tru.ca/2026/04/09/tru-community-trust-advances-data-centre-development/
+    Publisher: Thompson Rivers University | Published: 2026-04-09 | Accessed: 2026-11-16
+  E0558 | expected_online = late 2027 | verified
+    Quote: The data centre is anticipated to be completed in late 2027.
+    Source: https://inside.tru.ca/2026/04/09/tru-community-trust-advances-data-centre-development/
+    Publisher: Thompson Rivers University | Published: 2026-04-09 | Accessed: 2026-11-16
+  E0559 | city = Kamloops | verified
+    Quote: Two additional 26 MW AI data centres in Kamloops . The first will open in 2026 at Thompson Rivers University (TRU)
+    Source: https://www.newswire.ca/news-releases/bell-canada-increases-sovereign-ai-capacity-with-bell-ai-fabric-875549746.html
+    Publisher: Bell Canada via CNW | Published: 2025-05-28 | Accessed: 2026-11-16
+  E0560 | capacity_mw = 26 | verified
+    Quote: Two additional 26 MW AI data centres in Kamloops . The first will open in 2026 at Thompson Rivers University (TRU)
+    Source: https://www.newswire.ca/news-releases/bell-canada-increases-sovereign-ai-capacity-with-bell-ai-fabric-875549746.html
+    Publisher: Bell Canada via CNW | Published: 2025-05-28 | Accessed: 2026-11-16
+  E0561 | capacity_mw_type = unspecified | verified
+    Quote: Two additional 26 MW AI data centres in Kamloops . The first will open in 2026 at Thompson Rivers University (TRU)
+    Source: https://www.newswire.ca/news-releases/bell-canada-increases-sovereign-ai-capacity-with-bell-ai-fabric-875549746.html
+    Publisher: Bell Canada via CNW | Published: 2025-05-28 | Accessed: 2026-11-16
+  E0562 | use_case = ai_compute | verified
+    Quote: Two additional 26 MW AI data centres in Kamloops . The first will open in 2026 at Thompson Rivers University (TRU)
+    Source: https://www.newswire.ca/news-releases/bell-canada-increases-sovereign-ai-capacity-with-bell-ai-fabric-875549746.html
+    Publisher: Bell Canada via CNW | Published: 2025-05-28 | Accessed: 2026-11-16
+  E0563 | province = BC | verified
+    Quote: positioning Kamloops and British Columbia at the forefront of sustainable AI innovation.
+    Source: https://www.newswire.ca/news-releases/bell-canada-increases-sovereign-ai-capacity-with-bell-ai-fabric-875549746.html
+    Publisher: Bell Canada via CNW | Published: 2025-05-28 | Accessed: 2026-11-16
+
+=== P027 — Mississauga ===
+project_id: P027
+name: Mississauga
+developer_operator: Hut 8
+developer_type: crypto_miner
+owners_backers: Hut 8
+backer_types: [blank]
+province: ON
+city: Mississauga
+lat: 43.5884727
+lon: -79.6436580
+geo_precision: city
+capacity_mw: 0.9
+capacity_mw_type: unspecified
+capacity_phase_note: [blank]
+power_source: Grid (utility tariff)
+status: operational
+announced_date: [blank]
+expected_online: [blank]
+investment_amount: [blank]
+investment_currency: [blank]
+investment_scope: [blank]
+use_case: colocation
+auto_tags: [blank]
+analyst_note: [blank]
+last_verified: 2026-11-16
+notes: 2024 annual-report table reports Total Capacity; MW type unspecified. Ownership means mechanical/electrical infrastructure at a leased HPC site, not freehold title. Municipality uses the detailed 2022 filing rather than the Toronto market label in the 2024 table. Portfolio deal link does not allocate the purchase price. Developer category reflects Hut 8’s disclosed digital-asset-mining business. The acquired HPC sites are not labelled crypto-to-AI conversions. Ownership evidence pairs the Hut 8 Ownership table heading with the named asset’s 100% row.
+  E0340 | name = Mississauga | verified
+    Quote: Mississauga ​ 100% ​ Toronto, ON ​ Grid (utility tariff) ​ HPC ​ 0.9 MW
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+  E0341 | province = ON | verified
+    Quote: Mississauga ​ 100% ​ Toronto, ON ​ Grid (utility tariff) ​ HPC ​ 0.9 MW
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+  E0342 | capacity_mw = 0.9 | verified
+    Quote: Mississauga ​ 100% ​ Toronto, ON ​ Grid (utility tariff) ​ HPC ​ 0.9 MW
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+  E0343 | capacity_mw_type = unspecified | verified
+    Quote: Mississauga ​ 100% ​ Toronto, ON ​ Grid (utility tariff) ​ HPC ​ 0.9 MW
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+  E0344 | power_source = Grid (utility tariff) | verified
+    Quote: Mississauga ​ 100% ​ Toronto, ON ​ Grid (utility tariff) ​ HPC ​ 0.9 MW
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+  E0345 | owners_backers = Hut 8 | verified
+    Quote: Asset ​ Hut 8 Ownership
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+  E0346 | developer_operator = Hut 8 | verified
+    Quote: Hut 8 operates a 10,000 square foot
+    Source: https://www.sec.gov/Archives/edgar/data/1731805/000110465922035369/tm228214d4_ex99-4.htm
+    Publisher: Hut 8 / SEC | Published: 2022-03-17 | Accessed: 2026-11-16
+  E0347 | city = Mississauga | verified
+    Quote: Mississauga, Ontario
+    Source: https://www.sec.gov/Archives/edgar/data/1731805/000110465922035369/tm228214d4_ex99-4.htm
+    Publisher: Hut 8 / SEC | Published: 2022-03-17 | Accessed: 2026-11-16
+  E0348 | use_case = colocation | verified
+    Quote: Our CPU Colocation business spans five locations in Canada (Mississauga, Ontario; Vaughan, Ontario; Kelowna, British Columbia; and two locations in Vancouver, British Columbia)
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+  E0349 | developer_type = colocation | verified
+    Quote: Our CPU Colocation business spans five locations in Canada (Mississauga, Ontario; Vaughan, Ontario; Kelowna, British Columbia; and two locations in Vancouver, British Columbia)
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+  E0350 | status = operational | verified
+    Quote: Our CPU Colocation business spans five locations in Canada (Mississauga, Ontario; Vaughan, Ontario; Kelowna, British Columbia; and two locations in Vancouver, British Columbia)
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+  E0564 | developer_type = crypto_miner | verified
+    Quote: one of North America's largest, innovation-focused digital asset mining pioneers
+    Source: https://www.prnewswire.com/news-releases/hut-8-announces-acquisition-of-teragos-data-center-business-301464778.html
+    Publisher: Hut 8 via PR Newswire | Published: 2022-01-20 | Accessed: 2026-11-16
+  E0569 | owners_backers = Hut 8 | verified
+    Quote: Mississauga ​ 100% ​ Toronto, ON ​ Grid (utility tariff) ​ HPC ​ 0.9 MW
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+  Linked transaction: D015
+    deal_id: D015
+    date: 2022-01-20
+    deal_type: acquisition
+    acquirer_investor: Hut 8 Mining Corp.
+    target_counterparty: TeraGo Inc.
+    project_ids: P027;P028;P029
+    value_amount: 30000000
+    value_currency: CAD
+    status: closed
+    summary: Hut 8 acquired TeraGo’s Canadian cloud and colocation business.
+    notes: One acquisition of five Canadian cloud/colocation sites, not five deals. Only three uniquely identified sites are linked here; two Vancouver sites were omitted to avoid possible overlap with other Harbour Centre assets. The CAD30m value covers the whole business, not these three sites alone.
+  E0373 | date = 2022-01-20 | verified
+    Quote: Jan. 20, 2022
+    Source: https://www.prnewswire.com/news-releases/hut-8-announces-acquisition-of-teragos-data-center-business-301464778.html
+    Publisher: Hut 8 via PR Newswire | Published: 2022-01-20 | Accessed: 2026-11-16
+  E0374 | acquirer_investor = Hut 8 Mining Corp. | verified
+    Quote: to a subsidiary of Hut 8 Mining Corp. (Nasdaq: HUT) (TSX: HUT ) ("Hut 8") for an aggregate consideration of Cdn. $30 million payable in cash upon completion of the transaction.
+    Source: https://www.newswire.ca/news-releases/terago-to-divest-cloud-and-colocation-business-lines-to-hut-8-mining-corp--865670825.html
+    Publisher: TeraGo via CNW | Published: 2022-01-20 | Accessed: 2026-11-16
+  E0375 | value_amount = 30000000 | verified
+    Quote: to a subsidiary of Hut 8 Mining Corp. (Nasdaq: HUT) (TSX: HUT ) ("Hut 8") for an aggregate consideration of Cdn. $30 million payable in cash upon completion of the transaction.
+    Source: https://www.newswire.ca/news-releases/terago-to-divest-cloud-and-colocation-business-lines-to-hut-8-mining-corp--865670825.html
+    Publisher: TeraGo via CNW | Published: 2022-01-20 | Accessed: 2026-11-16
+  E0376 | value_currency = CAD | verified
+    Quote: to a subsidiary of Hut 8 Mining Corp. (Nasdaq: HUT) (TSX: HUT ) ("Hut 8") for an aggregate consideration of Cdn. $30 million payable in cash upon completion of the transaction.
+    Source: https://www.newswire.ca/news-releases/terago-to-divest-cloud-and-colocation-business-lines-to-hut-8-mining-corp--865670825.html
+    Publisher: TeraGo via CNW | Published: 2022-01-20 | Accessed: 2026-11-16
+  E0377 | deal_type = acquisition | verified
+    Quote: purchase the cloud and colocation data center business from TeraGo Inc.
+    Source: https://www.prnewswire.com/news-releases/hut-8-announces-acquisition-of-teragos-data-center-business-301464778.html
+    Publisher: Hut 8 via PR Newswire | Published: 2022-01-20 | Accessed: 2026-11-16
+  E0378 | target_counterparty = TeraGo Inc. | verified
+    Quote: purchase the cloud and colocation data center business from TeraGo Inc.
+    Source: https://www.prnewswire.com/news-releases/hut-8-announces-acquisition-of-teragos-data-center-business-301464778.html
+    Publisher: Hut 8 via PR Newswire | Published: 2022-01-20 | Accessed: 2026-11-16
+  E0379 | summary = Hut 8 acquired TeraGo’s Canadian cloud and colocation business. | verified
+    Quote: purchase the cloud and colocation data center business from TeraGo Inc.
+    Source: https://www.prnewswire.com/news-releases/hut-8-announces-acquisition-of-teragos-data-center-business-301464778.html
+    Publisher: Hut 8 via PR Newswire | Published: 2022-01-20 | Accessed: 2026-11-16
+  E0380 | status = closed | verified
+    Quote: the TeraGo Asset Acquisition, which was completed on January 31, 2022.
+    Source: https://www.sec.gov/Archives/edgar/data/1731805/000110465922035369/tm228214d4_ex99-4.htm
+    Publisher: Hut 8 / SEC | Published: 2022-03-17 | Accessed: 2026-11-16
+  E0381 | project_ids = P027;P028;P029 | verified
+    Quote: Our CPU Colocation business spans five locations in Canada (Mississauga, Ontario; Vaughan, Ontario; Kelowna, British Columbia; and two locations in Vancouver, British Columbia)
+    Source: https://www.sec.gov/Archives/edgar/data/1964789/000155837025001996/hut-20241231x10k.htm
+    Publisher: Hut 8 / SEC | Published: [blank] | Accessed: 2026-11-16
+
+=== P022 — VAN5 ===
+project_id: P022
+name: VAN5
+developer_operator: Cologix
+developer_type: colocation
+owners_backers: Cologix;Stonepeak
+backer_types: infrastructure_fund
+province: BC
+city: Vancouver
+lat: 49.2608724
+lon: -123.1139520
+geo_precision: city
+capacity_mw: 1.2
+capacity_mw_type: unspecified
+capacity_phase_note: [blank]
+power_source: [blank]
+status: [blank]
+announced_date: [blank]
+expected_online: [blank]
+investment_amount: [blank]
+investment_currency: [blank]
+investment_scope: [blank]
+use_case: colocation
+auto_tags: pe_infra_pension_backed
+analyst_note: [blank]
+last_verified: 2026-11-16
+notes: Capacity is the December 2023 release’s reported facility power, not a labelled IT load. Province evidence maps the reported municipality to its province; it does not identify a different project. Current ownership evidence is added separately. Stonepeak is a platform equity backer per the April 2022 recapitalization release, not a disclosed site-specific lender. Composite backer fields are supported jointly by their component quotations; existing site-owner/lender relationships are retained. No complete current cap table is asserted.
+  E0274 | name = VAN5 | verified
+    Quote: VAN5
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0275 | capacity_mw = 1.2 | verified
+    Quote: VAN5: Located in the iconic Harbour Centre, this newly acquired facility offers 11,000 square feet of prime real estate and 1.2MW of power
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0276 | capacity_mw_type = unspecified | verified
+    Quote: VAN5: Located in the iconic Harbour Centre, this newly acquired facility offers 11,000 square feet of prime real estate and 1.2MW of power
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0277 | developer_operator = Cologix | verified
+    Quote: this data center strengthens Cologix’s foothold in Vancouver’s dynamic tech landscape.
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0278 | owners_backers = Cologix | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0279 | city = Vancouver | verified
+    Quote: this data center strengthens Cologix’s foothold in Vancouver’s dynamic tech landscape.
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0280 | province = BC | verified
+    Quote: Vancouver, British Columbia
+    Source: https://www.sec.gov/Archives/edgar/data/1731805/000110465922035369/tm228214d4_ex99-4.htm
+    Publisher: Hut 8 / SEC | Published: 2022-03-17 | Accessed: 2026-11-16
+  E0281 | developer_type = colocation | verified
+    Quote: We are a U.S. & Canadian Data Center Colocation Services and Interconnection Company
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0282 | use_case = colocation | verified
+    Quote: We are a U.S. & Canadian Data Center Colocation Services and Interconnection Company
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0416 | owners_backers = Cologix;Stonepeak | verified
+    Quote: The recapitalization was effectuated as a sale of Cologix by Stonepeak Infrastructure Fund II LP and co-investors (Fund II) to Stonepeak-managed vehicles
+    Source: https://cologix.com/news/stonepeak-successfully-completes-3-0-billion-equity-recapitalization-portfolio-company-cologix/
+    Publisher: Cologix | Published: 2022-04-04 | Accessed: 2026-11-16
+  E0417 | owners_backers = Cologix;Stonepeak | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0418 | backer_types = infrastructure_fund | verified
+    Quote: Stonepeak, a leading alternative investment firm specializing in infrastructure and real assets
+    Source: https://cologix.com/news/stonepeak-successfully-completes-3-0-billion-equity-recapitalization-portfolio-company-cologix/
+    Publisher: Cologix | Published: 2022-04-04 | Accessed: 2026-11-16
+  E0419 | developer_type = colocation | verified
+    Quote: We are a U.S. & Canadian Data Center Colocation Services and Interconnection Company
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  Linked transaction: D013
+    deal_id: D013
+    date: 2023-12-06
+    deal_type: acquisition
+    acquirer_investor: Cologix
+    target_counterparty: Cyxtera
+    project_ids: P022;P023
+    value_amount: [blank]
+    value_currency: [blank]
+    status: closed
+    summary: Cologix completed its acquisition of two Cyxtera facilities in Vancouver and Montréal.
+    notes: One acquisition covering two Cyxtera facilities. Company webpage heading is December 7; body announcement dateline is December 6, 2023. Value undisclosed.
+  E0313 | date = 2023-12-06 | verified
+    Quote: DENVER, December 6, 2023
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0314 | deal_type = acquisition | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0315 | target_counterparty = Cyxtera | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0316 | project_ids = P022;P023 | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0317 | status = closed | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0318 | summary = Cologix completed its acquisition of two Cyxtera facilities in Vancouver and Montréal. | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0319 | acquirer_investor = Cologix | verified
+    Quote: Cologix’s Canadian Data Center Expansions and Acquisitions
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+
+=== P034 — MTL-2 ===
+project_id: P034
+name: MTL-2
+developer_operator: eStruxture
+developer_type: colocation
+owners_backers: Fengate;LiUNA’s Pension Fund of Central and Eastern Canada
+backer_types: infrastructure_fund;pension
+province: QC
+city: Montreal
+lat: 45.5031824
+lon: -73.5698065
+geo_precision: city
+capacity_mw: 30
+capacity_mw_type: unspecified
+capacity_phase_note: planned total capacity
+power_source: [blank]
+status: operational
+announced_date: [blank]
+expected_online: [blank]
+investment_amount: [blank]
+investment_currency: [blank]
+investment_scope: [blank]
+use_case: colocation
+auto_tags: pe_infra_pension_backed
+analyst_note: [blank]
+last_verified: 2026-11-16
+notes: 30MW is the planned total in the 2019 opening release, not a stated operating IT load. Fengate/LiUNA are platform backers, not a project-specific financing allocation. Geography is the release’s Montreal wording; current MTL-2 remains in eStruxture’s facility navigation.
+  E0485 | name = MTL-2 | verified
+    Quote: eStruxture Data Centers , the leading Pan-Canadian provider of network and cloud-neutral data center solutions has officially launched its second Montreal data center (MTL-2).
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: 2019-10-22 | Accessed: 2026-11-16
+  E0486 | developer_operator = eStruxture | verified
+    Quote: eStruxture Data Centers , the leading Pan-Canadian provider of network and cloud-neutral data center solutions has officially launched its second Montreal data center (MTL-2).
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: 2019-10-22 | Accessed: 2026-11-16
+  E0487 | city = Montreal | verified
+    Quote: eStruxture Data Centers , the leading Pan-Canadian provider of network and cloud-neutral data center solutions has officially launched its second Montreal data center (MTL-2).
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: 2019-10-22 | Accessed: 2026-11-16
+  E0488 | status = operational | verified
+    Quote: eStruxture Data Centers , the leading Pan-Canadian provider of network and cloud-neutral data center solutions has officially launched its second Montreal data center (MTL-2).
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: 2019-10-22 | Accessed: 2026-11-16
+  E0489 | province = QC | verified
+    Quote: MONTREAL, QC, October 22, 2019
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: 2019-10-22 | Accessed: 2026-11-16
+  E0490 | capacity_mw = 30 | verified
+    Quote: includes more than 187,000 square feet of colocation space with a planned total capacity of 30MW.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: 2019-10-22 | Accessed: 2026-11-16
+  E0491 | capacity_mw_type = unspecified | verified
+    Quote: includes more than 187,000 square feet of colocation space with a planned total capacity of 30MW.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: 2019-10-22 | Accessed: 2026-11-16
+  E0492 | capacity_phase_note = planned total capacity | verified
+    Quote: includes more than 187,000 square feet of colocation space with a planned total capacity of 30MW.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: 2019-10-22 | Accessed: 2026-11-16
+  E0493 | use_case = colocation | verified
+    Quote: includes more than 187,000 square feet of colocation space with a planned total capacity of 30MW.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: 2019-10-22 | Accessed: 2026-11-16
+  E0494 | developer_type = colocation | verified
+    Quote: includes more than 187,000 square feet of colocation space with a planned total capacity of 30MW.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: 2019-10-22 | Accessed: 2026-11-16
+  E0495 | owners_backers = Fengate;LiUNA’s Pension Fund of Central and Eastern Canada | verified
+    Quote: Fengate is investing on behalf of Fengate Infrastructure Fund III, Fengate Infrastructure Fund IV and their affiliated entities, including an investment by LiUNA’s Pension Fund of Central and Eastern Canada.
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0496 | backer_types = infrastructure_fund;pension | verified
+    Quote: Fengate is investing on behalf of Fengate Infrastructure Fund III, Fengate Infrastructure Fund IV and their affiliated entities, including an investment by LiUNA’s Pension Fund of Central and Eastern Canada.
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+
+=== P021 — CAL-2 ===
+project_id: P021
+name: CAL-2
+developer_operator: eStruxture
+developer_type: colocation
+owners_backers: Fengate;LiUNA’s Pension Fund of Central and Eastern Canada
+backer_types: infrastructure_fund;pension
+province: AB
+city: Calgary
+lat: 51.0456064
+lon: -114.0575410
+geo_precision: city
+capacity_mw: 20
+capacity_mw_type: unspecified
+capacity_phase_note: [blank]
+power_source: [blank]
+status: operational
+announced_date: [blank]
+expected_online: [blank]
+investment_amount: [blank]
+investment_currency: [blank]
+investment_scope: [blank]
+use_case: [blank]
+auto_tags: pe_infra_pension_backed;recent_transaction
+analyst_note: [blank]
+last_verified: 2026-11-16
+notes: Capacity is the 20 MW reported in the March 2023 opening release; type is unspecified. Calgary is the municipality wording in that release. Provincial evidence establishes Calgary, Alberta geographically. Platform financing links do not allocate proceeds or establish collateral at this facility. Backers refer to the eStruxture platform; fund ownership is not a project-specific financing allocation. The listed backers are not an exhaustive capitalization table.
+  E0178 | name = CAL-2 | verified
+    Quote: the official opening of its second data center in Calgary, CAL-2
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+  E0179 | city = Calgary | verified
+    Quote: the official opening of its second data center in Calgary, CAL-2
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+  E0180 | status = operational | verified
+    Quote: the official opening of its second data center in Calgary, CAL-2
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+  E0181 | developer_operator = eStruxture | verified
+    Quote: eStruxture Data Centers, the largest Canadian cloud and carrier-neutral data center provider
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+  E0182 | developer_type = colocation | verified
+    Quote: eStruxture Data Centers, the largest Canadian cloud and carrier-neutral data center provider
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+  E0183 | capacity_mw = 20 | verified
+    Quote: The CAL-2 facility is the largest in the Calgary area, with approximately 93,000 square feet of space and 20 MW of power.
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+  E0184 | capacity_mw_type = unspecified | verified
+    Quote: The CAL-2 facility is the largest in the Calgary area, with approximately 93,000 square feet of space and 20 MW of power.
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+  E0185 | province = AB | verified
+    Quote: CALGARY, Alberta
+    Source: https://www.globenewswire.com/news-release/2025/10/22/3171258/0/en/cologix-enters-new-canadian-market-with-strategic-calgary-carrier-hotel-acquisition.html
+    Publisher: Cologix via GlobeNewswire | Published: 2025-10-22 | Accessed: 2026-11-16
+  E0397 | owners_backers = Fengate;LiUNA’s Pension Fund of Central and Eastern Canada | verified
+    Quote: Fengate is investing on behalf of Fengate Infrastructure Fund III, Fengate Infrastructure Fund IV and their affiliated entities, including an investment by LiUNA’s Pension Fund of Central and Eastern Canada.
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0398 | backer_types = infrastructure_fund;pension | verified
+    Quote: Fengate is investing on behalf of Fengate Infrastructure Fund III, Fengate Infrastructure Fund IV and their affiliated entities, including an investment by LiUNA’s Pension Fund of Central and Eastern Canada.
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0399 | developer_type = colocation | verified
+    Quote: eStruxture offers colocation
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: [blank] | Accessed: 2026-11-16
+  Linked transaction: D005
+    deal_id: D005
+    date: 2024-06-19
+    deal_type: recapitalization
+    acquirer_investor: Fengate Asset Management
+    target_counterparty: eStruxture
+    project_ids: P021
+    value_amount: 1800000000
+    value_currency: CAD
+    status: closed
+    summary: Fengate increased its equity stake in eStruxture through a recapitalization.
+    notes: Platform transaction; CAL-2 is a representative Canadian operator association, not an allocation of proceeds. Fengate’s June 19 release describes increased equity ownership and new capital together and announces completion. Kirkland’s October 16 adviser release explicitly calls the transaction a recapitalization and reports final closing in October 2024. The date field retains the June announcement date, not a claimed final-closing date. Counted once as a recapitalization, not again as an acquisition or equity raise.
+  E0218 | date = 2024-06-19 | verified
+    Quote: June 19, 2024
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0219 | acquirer_investor = Fengate Asset Management | verified
+    Quote: Fengate Asset Management (Fengate) and eStruxture Data Centers (eStruxture) are pleased to announce the completion of a groundbreaking $1.8 billion CAD transaction
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0220 | target_counterparty = eStruxture | verified
+    Quote: Fengate Asset Management (Fengate) and eStruxture Data Centers (eStruxture) are pleased to announce the completion of a groundbreaking $1.8 billion CAD transaction
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0221 | value_amount = 1800000000 | verified
+    Quote: Fengate Asset Management (Fengate) and eStruxture Data Centers (eStruxture) are pleased to announce the completion of a groundbreaking $1.8 billion CAD transaction
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0222 | value_currency = CAD | verified
+    Quote: Fengate Asset Management (Fengate) and eStruxture Data Centers (eStruxture) are pleased to announce the completion of a groundbreaking $1.8 billion CAD transaction
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0223 | status = closed | verified
+    Quote: Fengate Asset Management (Fengate) and eStruxture Data Centers (eStruxture) are pleased to announce the completion of a groundbreaking $1.8 billion CAD transaction
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0224 | deal_type = recapitalization | verified
+    Quote: a C$1.8 billion recapitalization transaction
+    Source: https://www.kirkland.com/news/press-release/2024/10/kirkland-advises-fengate-on-largest-data-center-transaction-in-canada
+    Publisher: Kirkland & Ellis | Published: 2024-10-16 | Accessed: 2026-11-16
+  E0225 | summary = Fengate increased its equity stake in eStruxture through a recapitalization. | verified
+    Quote: significantly increased its equity stake in eStruxture
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0226 | project_ids = P021 | verified
+    Quote: eStruxture’s CAL-2 facility
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+  E0574 | summary = Fengate increased its equity stake in eStruxture through a recapitalization. | verified
+    Quote: a C$1.8 billion recapitalization transaction
+    Source: https://www.kirkland.com/news/press-release/2024/10/kirkland-advises-fengate-on-largest-data-center-transaction-in-canada
+    Publisher: Kirkland & Ellis | Published: 2024-10-16 | Accessed: 2026-11-16
+  E0575 | status = closed | verified
+    Quote: the final closing occurred in October 2024
+    Source: https://www.kirkland.com/news/press-release/2024/10/kirkland-advises-fengate-on-largest-data-center-transaction-in-canada
+    Publisher: Kirkland & Ellis | Published: 2024-10-16 | Accessed: 2026-11-16
+  Linked transaction: D006
+    deal_id: D006
+    date: 2025-07-30
+    deal_type: debt_financing
+    acquirer_investor: [blank]
+    target_counterparty: eStruxture
+    project_ids: P021
+    value_amount: 1350000000
+    value_currency: CAD
+    status: announced
+    summary: eStruxture announced an ABS and development credit financing package for Canadian expansion.
+    notes: Platform transaction. Linked CAL-2 is an eStruxture-operated site (see its evidence); the release does not allocate proceeds or value to that project. Do not treat the link as site-specific financing or capex. C$1.35B is the announced package ceiling: C$750M ABS plus up to C$600M DevCo facility, including a C$300M accordion. It is not all drawn or committed cash. Advisors/bookrunners are not labelled investors; investor field remains blank.
+  E0227 | date = 2025-07-30 | verified
+    Quote: July 30, 2025
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2025-07-30 | Accessed: 2026-11-16
+  E0228 | target_counterparty = eStruxture | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform, announced a transformational C$1.35B financing to accelerate the development of AI-ready data centers across Canada.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2025-07-30 | Accessed: 2026-11-16
+  E0229 | deal_type = debt_financing | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform, announced a transformational C$1.35B financing to accelerate the development of AI-ready data centers across Canada.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2025-07-30 | Accessed: 2026-11-16
+  E0230 | value_amount = 1350000000 | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform, announced a transformational C$1.35B financing to accelerate the development of AI-ready data centers across Canada.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2025-07-30 | Accessed: 2026-11-16
+  E0231 | value_currency = CAD | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform, announced a transformational C$1.35B financing to accelerate the development of AI-ready data centers across Canada.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2025-07-30 | Accessed: 2026-11-16
+  E0232 | status = announced | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform, announced a transformational C$1.35B financing to accelerate the development of AI-ready data centers across Canada.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2025-07-30 | Accessed: 2026-11-16
+  E0233 | summary = eStruxture announced an ABS and development credit financing package for Canadian expansion. | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform, announced a transformational C$1.35B financing to accelerate the development of AI-ready data centers across Canada.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2025-07-30 | Accessed: 2026-11-16
+  E0234 | summary = eStruxture announced an ABS and development credit financing package for Canadian expansion. | verified
+    Quote: eStruxture also announced its DevCo Revolving Credit Facility
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2025-07-30 | Accessed: 2026-11-16
+  E0235 | project_ids = P021 | verified
+    Quote: eStruxture’s CAL-2 facility
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+  Linked transaction: D007
+    deal_id: D007
+    date: 2026-03-25
+    deal_type: debt_financing
+    acquirer_investor: [blank]
+    target_counterparty: eStruxture
+    project_ids: P021
+    value_amount: 150000000
+    value_currency: CAD
+    status: closed
+    summary: eStruxture completed an additional ABS issuance.
+    notes: Platform transaction. Linked CAL-2 is an eStruxture-operated site (see its evidence); the release does not allocate proceeds or value to that project. Do not treat the link as site-specific financing or capex. Incremental ABS issuance, not the cumulative C$1.55B cited in the release. The C$150M increment is counted once. Placement agent is not identified as an investor.
+  E0236 | date = 2026-03-25 | verified
+    Quote: March 25, 2026
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2026-03-25 | Accessed: 2026-11-16
+  E0237 | deal_type = debt_financing | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform , announced today a successful C$150M ABS issuance.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2026-03-25 | Accessed: 2026-11-16
+  E0238 | target_counterparty = eStruxture | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform , announced today a successful C$150M ABS issuance.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2026-03-25 | Accessed: 2026-11-16
+  E0239 | value_amount = 150000000 | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform , announced today a successful C$150M ABS issuance.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2026-03-25 | Accessed: 2026-11-16
+  E0240 | value_currency = CAD | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform , announced today a successful C$150M ABS issuance.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2026-03-25 | Accessed: 2026-11-16
+  E0241 | status = closed | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform , announced today a successful C$150M ABS issuance.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2026-03-25 | Accessed: 2026-11-16
+  E0242 | summary = eStruxture completed an additional ABS issuance. | verified
+    Quote: eStruxture Data Centers, the largest Canadian data center platform , announced today a successful C$150M ABS issuance.
+    Source: https://www.estruxture.com/press-releases/estruxture-secures-150m-additional-financing-to-expand-and-power-canadas-digital-infrastructure
+    Publisher: eStruxture | Published: 2026-03-25 | Accessed: 2026-11-16
+  E0243 | project_ids = P021 | verified
+    Quote: eStruxture’s CAL-2 facility
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+  Linked transaction: D008
+    deal_id: D008
+    date: 2023-01-18
+    deal_type: debt_financing
+    acquirer_investor: Scotiabank;National Bank;BMO Bank of Montreal;Deutsche Bank
+    target_counterparty: eStruxture
+    project_ids: P021
+    value_amount: 170000000
+    value_currency: CAD
+    status: closed
+    summary: eStruxture secured an incremental credit facility from a bank syndicate.
+    notes: Platform transaction. Linked CAL-2 is an eStruxture-operated site (see its evidence); the release does not allocate proceeds or value to that project. Do not treat the link as site-specific financing or capex. Incremental credit facility, not total outstanding debt. CAL-2 opened in March 2023; the January financing release supports the platform, not a specific project allocation.
+  E0244 | date = 2023-01-18 | verified
+    Quote: Jan 18, 2023
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans
+    Publisher: eStruxture | Published: 2023-01-18 | Accessed: 2026-11-16
+  E0245 | deal_type = debt_financing | verified
+    Quote: it has secured an incremental credit facility of $170 Million Cdn with a group of prominent banks counting Scotiabank, National Bank, BMO Bank of Montreal, and Deutsche Bank.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans
+    Publisher: eStruxture | Published: 2023-01-18 | Accessed: 2026-11-16
+  E0246 | acquirer_investor = Scotiabank;National Bank;BMO Bank of Montreal;Deutsche Bank | verified
+    Quote: it has secured an incremental credit facility of $170 Million Cdn with a group of prominent banks counting Scotiabank, National Bank, BMO Bank of Montreal, and Deutsche Bank.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans
+    Publisher: eStruxture | Published: 2023-01-18 | Accessed: 2026-11-16
+  E0247 | value_amount = 170000000 | verified
+    Quote: it has secured an incremental credit facility of $170 Million Cdn with a group of prominent banks counting Scotiabank, National Bank, BMO Bank of Montreal, and Deutsche Bank.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans
+    Publisher: eStruxture | Published: 2023-01-18 | Accessed: 2026-11-16
+  E0248 | value_currency = CAD | verified
+    Quote: it has secured an incremental credit facility of $170 Million Cdn with a group of prominent banks counting Scotiabank, National Bank, BMO Bank of Montreal, and Deutsche Bank.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans
+    Publisher: eStruxture | Published: 2023-01-18 | Accessed: 2026-11-16
+  E0249 | status = closed | verified
+    Quote: it has secured an incremental credit facility of $170 Million Cdn with a group of prominent banks counting Scotiabank, National Bank, BMO Bank of Montreal, and Deutsche Bank.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans
+    Publisher: eStruxture | Published: 2023-01-18 | Accessed: 2026-11-16
+  E0250 | summary = eStruxture secured an incremental credit facility from a bank syndicate. | verified
+    Quote: it has secured an incremental credit facility of $170 Million Cdn with a group of prominent banks counting Scotiabank, National Bank, BMO Bank of Montreal, and Deutsche Bank.
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans
+    Publisher: eStruxture | Published: 2023-01-18 | Accessed: 2026-11-16
+  E0251 | target_counterparty = eStruxture | verified
+    Quote: eStruxture Data Centers
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-secures-additional-170-million-cdn-in-financing-from-leading-financial-institutions-in-order-to-accelerate-its-growth-plans
+    Publisher: eStruxture | Published: 2023-01-18 | Accessed: 2026-11-16
+  E0252 | project_ids = P021 | verified
+    Quote: eStruxture’s CAL-2 facility
+    Source: https://www.estruxture.com/press-releases/estruxture-officially-opens-its-second-data-center-in-calgary-reinforcing-the-companys-commitment-to-growing-its-business-in-canada
+    Publisher: eStruxture | Published: 2023-03-01 | Accessed: 2026-11-16
+
+=== P001 — CAL-3 ===
+project_id: P001
+name: CAL-3
+developer_operator: eStruxture
+developer_type: colocation
+owners_backers: Fengate;LiUNA’s Pension Fund of Central and Eastern Canada
+backer_types: infrastructure_fund;pension
+province: AB
+city: Rocky View County
+lat: 51.3699347
+lon: -114.0141860
+geo_precision: city
+capacity_mw: 70
+capacity_mw_type: it_load
+capacity_phase_note: Computing equipment within a 90 MW facility design rating
+power_source: [blank]
+status: under_construction
+announced_date: 2024-10-29
+expected_online: second half of 2026
+investment_amount: [blank]
+investment_currency: [blank]
+investment_scope: [blank]
+use_case: ai_compute
+auto_tags: ai_focused;pe_infra_pension_backed
+analyst_note: [blank]
+last_verified: 2026-11-16
+notes: Capacity is the computing-equipment allocation within a separate 90 MW facility design rating; no conversion. The first announcement dateline is 2024-10-29 although its webpage is dated 2024-11-15. The 2026 release describes more than C$1 billion invested across Alberta, so project investment is blank. Construction status comes from the government inventory at access; a scheduled opening is not proof of operation. Backers refer to the eStruxture platform; fund ownership is not a project-specific financing allocation. The listed backers are not an exhaustive capitalization table.
+  E0001 | name = CAL-3 | verified
+    Quote: CAL-3 is a 90MW, Tier III-designed facility in Rocky View County
+    Source: https://www.estruxture.com/press-releases/estruxture-announces-coreweave-as-anchor-tenant-for-cal-3-its-landmark-ai-ready-facility-in-alberta
+    Publisher: eStruxture Data Centers | Published: 2026-05-14 | Accessed: 2026-11-16
+  E0002 | city = Rocky View County | verified
+    Quote: CAL-3 is a 90MW, Tier III-designed facility in Rocky View County
+    Source: https://www.estruxture.com/press-releases/estruxture-announces-coreweave-as-anchor-tenant-for-cal-3-its-landmark-ai-ready-facility-in-alberta
+    Publisher: eStruxture Data Centers | Published: 2026-05-14 | Accessed: 2026-11-16
+  E0003 | developer_operator = eStruxture | verified
+    Quote: Developer: eStruxture
+    Source: https://majorprojects.alberta.ca/details/eStruxture-CAL-3-Data-Centre/11416
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0004 | province = AB | verified
+    Quote: CAL-3, Alberta’s largest and most advanced hyperscale facility.
+    Source: https://www.estruxture.com/press-releases/estruxture-announces-albertas-largest-data-center-introducing-the-groundbreaking-cal-3-facility
+    Publisher: eStruxture Data Centers | Published: 2024-11-15 | Accessed: 2026-11-16
+  E0005 | capacity_mw = 70 | verified
+    Quote: The facility has a 90 MW design rating, of which 70MW will be available to computing equipment.
+    Source: https://majorprojects.alberta.ca/details/eStruxture-CAL-3-Data-Centre/11416
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0006 | capacity_mw_type = it_load | verified
+    Quote: The facility has a 90 MW design rating, of which 70MW will be available to computing equipment.
+    Source: https://majorprojects.alberta.ca/details/eStruxture-CAL-3-Data-Centre/11416
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0007 | capacity_phase_note = Computing equipment within a 90 MW facility design rating | verified
+    Quote: The facility has a 90 MW design rating, of which 70MW will be available to computing equipment.
+    Source: https://majorprojects.alberta.ca/details/eStruxture-CAL-3-Data-Centre/11416
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0008 | status = under_construction | verified
+    Quote: Stage: Under Construction
+    Source: https://majorprojects.alberta.ca/details/eStruxture-CAL-3-Data-Centre/11416
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0009 | announced_date = 2024-10-29 | verified
+    Quote: Calgary, AB and Montreal, QC – October 29, 2024
+    Source: https://www.estruxture.com/press-releases/estruxture-announces-albertas-largest-data-center-introducing-the-groundbreaking-cal-3-facility
+    Publisher: eStruxture Data Centers | Published: 2024-11-15 | Accessed: 2026-11-16
+  E0010 | expected_online = second half of 2026 | verified
+    Quote: Scheduled to come online in the second half of 2026, CAL-3
+    Source: https://www.estruxture.com/press-releases/estruxture-announces-coreweave-as-anchor-tenant-for-cal-3-its-landmark-ai-ready-facility-in-alberta
+    Publisher: eStruxture Data Centers | Published: 2026-05-14 | Accessed: 2026-11-16
+  E0011 | use_case = ai_compute | verified
+    Quote: CAL-3 is a 90MW, Tier III-designed facility in Rocky View County, engineered for the high-density power and cooling demands of modern AI workloads.
+    Source: https://www.estruxture.com/press-releases/estruxture-announces-coreweave-as-anchor-tenant-for-cal-3-its-landmark-ai-ready-facility-in-alberta
+    Publisher: eStruxture Data Centers | Published: 2026-05-14 | Accessed: 2026-11-16
+  E0394 | owners_backers = Fengate;LiUNA’s Pension Fund of Central and Eastern Canada | verified
+    Quote: Fengate is investing on behalf of Fengate Infrastructure Fund III, Fengate Infrastructure Fund IV and their affiliated entities, including an investment by LiUNA’s Pension Fund of Central and Eastern Canada.
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0395 | backer_types = infrastructure_fund;pension | verified
+    Quote: Fengate is investing on behalf of Fengate Infrastructure Fund III, Fengate Infrastructure Fund IV and their affiliated entities, including an investment by LiUNA’s Pension Fund of Central and Eastern Canada.
+    Source: https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal
+    Publisher: Fengate | Published: 2024-06-19 | Accessed: 2026-11-16
+  E0396 | developer_type = colocation | verified
+    Quote: eStruxture offers colocation
+    Source: https://www.estruxture.com/press-releases/estruxture-data-centers-celebrates-official-opening-of-mtl-2-facility
+    Publisher: eStruxture | Published: [blank] | Accessed: 2026-11-16
+
+=== P037 — Beacon Indus Data Centre Hub ===
+project_id: P037
+name: Beacon Indus Data Centre Hub
+developer_operator: Beacon Data Centers
+developer_type: [blank]
+owners_backers: Beacon Group
+backer_types: [blank]
+province: AB
+city: Rocky View County
+lat: 51.3699347
+lon: -114.0141860
+geo_precision: city
+capacity_mw: 1200
+capacity_mw_type: unspecified
+capacity_phase_note: total capability of the project
+power_source: [blank]
+status: announced
+announced_date: [blank]
+expected_online: [blank]
+investment_amount: [blank]
+investment_currency: [blank]
+investment_scope: [blank]
+use_case: [blank]
+auto_tags: early_stage;large_scale
+analyst_note: [blank]
+last_verified: 2026-11-16
+notes: Provincial project listing, accessed November 2026. Proposed does not mean approved or financed. Province follows the Alberta registry context. Beacon Group’s controlling interest is in the developer; this is not a complete project financing or ownership table. Map in the source is expressly approximate, so it is not used as a site point. The live primary listing reports 1,200 MW; older search-index extracts report 1,494 MWe for generation. Only the downloaded project wording is recorded; the power-generation rating is not treated as data-centre IT load.
+  E0516 | name = Beacon Indus Data Centre Hub | verified
+    Quote: Beacon Indus Data Centre Hub
+    Source: https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0517 | developer_operator = Beacon Data Centers | verified
+    Quote: Developer: Beacon Data Centers
+    Source: https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0518 | city = Rocky View County | verified
+    Quote: Municipality: Rocky View County
+    Source: https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0519 | province = AB | verified
+    Quote: Alberta Major Projects
+    Source: https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0520 | status = announced | verified
+    Quote: Stage: Proposed
+    Source: https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0521 | owners_backers = Beacon Group | verified
+    Quote: Beacon Group also holds a controlling interest in data-centre developer Beacon Data Centers Inc.
+    Source: https://majorprojects.alberta.ca/details/Beacon-Heartland-Artificial-Intelligence-Hub/11493
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0522 | capacity_mw = 1200 | verified
+    Quote: The total capability of the project will be 1,200 MW.
+    Source: https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0523 | capacity_mw_type = unspecified | verified
+    Quote: The total capability of the project will be 1,200 MW.
+    Source: https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+  E0524 | capacity_phase_note = total capability of the project | verified
+    Quote: The total capability of the project will be 1,200 MW.
+    Source: https://majorprojects.alberta.ca/details/Beacon-Indus-Data-Center-Hub/11492
+    Publisher: Government of Alberta | Published: [blank] | Accessed: 2026-11-16
+
+=== P013 — AWS Canada West (Calgary) Region ===
+project_id: P013
+name: AWS Canada West (Calgary) Region
+developer_operator: Amazon Web Services
+developer_type: hyperscaler
+owners_backers: Amazon.com, Inc.
+backer_types: [blank]
+province: AB
+city: [blank]
+lat: 55.0012510
+lon: -115.0021360
+geo_precision: province
+capacity_mw: [blank]
+capacity_mw_type: [blank]
+capacity_phase_note: [blank]
+power_source: [blank]
+status: operational
+announced_date: [blank]
+expected_online: [blank]
+investment_amount: [blank]
+investment_currency: [blank]
+investment_scope: [blank]
+use_case: hyperscale_cloud
+auto_tags: hyperscaler_linked
+analyst_note: [blank]
+last_verified: 2026-11-16
+notes: One cloud-region record covering multiple Availability Zones, not a single building. Calgary is the regional label; the source locates infrastructure near Calgary without identifying site municipalities, so city remains blank and the marker uses province precision. National and long-term projected expenditure is not a project construction cost. No power allocation or investment is recorded.
+  E0104 | name = AWS Canada West (Calgary) Region | verified
+    Quote: AWS Canada West (Calgary) Region
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0105 | developer_operator = Amazon Web Services | verified
+    Quote: Amazon Web Services (AWS), an Amazon.com, Inc. company
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0106 | owners_backers = Amazon.com, Inc. | verified
+    Quote: Amazon Web Services (AWS), an Amazon.com, Inc. company
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0107 | province = AB | verified
+    Quote: infrastructure being established by Amazon Web Services near Calgary, Alberta
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0108 | status = operational | verified
+    Quote: Customers can now use the AWS Canada West (Calgary) Region
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0109 | use_case = hyperscale_cloud | verified
+    Quote: With the launch of the new AWS Canada West (Calgary) Region, AWS becomes the first major cloud services provider to have an infrastructure region in Western Canada.
+    Source: https://press.aboutamazon.com/2023/12/aws-launches-second-infrastructure-region-in-canada
+    Publisher: Amazon Web Services | Published: 2023-12-20 | Accessed: 2026-11-16
+  E0434 | developer_type = hyperscaler | verified
+    Quote: AWS, which is a hyperscaler.
+    Source: https://sencanada.ca/en/content/sen/committee/451/soci/37ev-57676-e
+    Publisher: Senate of Canada | Published: [blank] | Accessed: 2026-11-16
+
+=== P023 — MTL12 ===
+project_id: P023
+name: MTL12
+developer_operator: Cologix
+developer_type: colocation
+owners_backers: Cologix;Stonepeak
+backer_types: infrastructure_fund
+province: QC
+city: Montréal
+lat: 45.5031824
+lon: -73.5698065
+geo_precision: city
+capacity_mw: 1.6
+capacity_mw_type: unspecified
+capacity_phase_note: [blank]
+power_source: [blank]
+status: [blank]
+announced_date: [blank]
+expected_online: [blank]
+investment_amount: [blank]
+investment_currency: [blank]
+investment_scope: [blank]
+use_case: colocation
+auto_tags: pe_infra_pension_backed
+analyst_note: [blank]
+last_verified: 2026-11-16
+notes: Capacity is the December 2023 release’s reported facility power, not a labelled IT load. Province evidence maps the reported municipality to its province; it does not identify a different project. Current ownership evidence is added separately. Stonepeak is a platform equity backer per the April 2022 recapitalization release, not a disclosed site-specific lender. Composite backer fields are supported jointly by their component quotations; existing site-owner/lender relationships are retained. No complete current cap table is asserted.
+  E0283 | name = MTL12 | verified
+    Quote: MTL12
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0284 | capacity_mw = 1.6 | verified
+    Quote: MTL12: Encompassing 8,500 square feet and offering 1.6MW of power, this acquired Montréal data center
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0285 | capacity_mw_type = unspecified | verified
+    Quote: MTL12: Encompassing 8,500 square feet and offering 1.6MW of power, this acquired Montréal data center
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0286 | city = Montréal | verified
+    Quote: MTL12: Encompassing 8,500 square feet and offering 1.6MW of power, this acquired Montréal data center
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0287 | developer_operator = Cologix | verified
+    Quote: Cologix’s Canadian Data Center Expansions and Acquisitions
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0288 | owners_backers = Cologix | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0289 | province = QC | verified
+    Quote: Montréal QC
+    Source: https://www.rbq.gouv.qc.ca/fileadmin/medias/pdf/equipements-petroliers/titulaires-permis-equipements-petroliers-region-06.pdf
+    Publisher: Régie du bâtiment du Québec | Published: 2026-11-09 | Accessed: 2026-11-16
+  E0290 | developer_type = colocation | verified
+    Quote: We are a U.S. & Canadian Data Center Colocation Services and Interconnection Company
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0291 | use_case = colocation | verified
+    Quote: We are a U.S. & Canadian Data Center Colocation Services and Interconnection Company
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0420 | owners_backers = Cologix;Stonepeak | verified
+    Quote: The recapitalization was effectuated as a sale of Cologix by Stonepeak Infrastructure Fund II LP and co-investors (Fund II) to Stonepeak-managed vehicles
+    Source: https://cologix.com/news/stonepeak-successfully-completes-3-0-billion-equity-recapitalization-portfolio-company-cologix/
+    Publisher: Cologix | Published: 2022-04-04 | Accessed: 2026-11-16
+  E0421 | owners_backers = Cologix;Stonepeak | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0422 | backer_types = infrastructure_fund | verified
+    Quote: Stonepeak, a leading alternative investment firm specializing in infrastructure and real assets
+    Source: https://cologix.com/news/stonepeak-successfully-completes-3-0-billion-equity-recapitalization-portfolio-company-cologix/
+    Publisher: Cologix | Published: 2022-04-04 | Accessed: 2026-11-16
+  E0423 | developer_type = colocation | verified
+    Quote: We are a U.S. & Canadian Data Center Colocation Services and Interconnection Company
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  Linked transaction: D013
+    deal_id: D013
+    date: 2023-12-06
+    deal_type: acquisition
+    acquirer_investor: Cologix
+    target_counterparty: Cyxtera
+    project_ids: P022;P023
+    value_amount: [blank]
+    value_currency: [blank]
+    status: closed
+    summary: Cologix completed its acquisition of two Cyxtera facilities in Vancouver and Montréal.
+    notes: One acquisition covering two Cyxtera facilities. Company webpage heading is December 7; body announcement dateline is December 6, 2023. Value undisclosed.
+  E0313 | date = 2023-12-06 | verified
+    Quote: DENVER, December 6, 2023
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0314 | deal_type = acquisition | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0315 | target_counterparty = Cyxtera | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0316 | project_ids = P022;P023 | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0317 | status = closed | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0318 | summary = Cologix completed its acquisition of two Cyxtera facilities in Vancouver and Montréal. | verified
+    Quote: With the completion of its acquisition of two Cyxtera facilities in Vancouver and Montréal
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+  E0319 | acquirer_investor = Cologix | verified
+    Quote: Cologix’s Canadian Data Center Expansions and Acquisitions
+    Source: https://cologix.com/news/cologix-grows-canadian-presence-with-acquisitions-and-expanded-capacity/
+    Publisher: Cologix | Published: 2023-12-07 | Accessed: 2026-11-16
+

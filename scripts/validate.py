@@ -9,9 +9,9 @@ from urllib.parse import urlsplit
 
 from scripts.common import date_bounds, parse_number, read_csv, split_values
 from scripts.schema import (
-    AMOUNT_CURRENCIES, COLUMNS, DATA_DIR, DATE_FIELDS, ENUMS,
+    AMOUNT_CURRENCIES, CANONICAL_NAME_FIELDS, COLUMNS, DATA_DIR, DATE_FIELDS, ENUMS,
     EVIDENCE_REQUIRED, FULL_DATE_FIELDS, ID_FIELDS, ID_PATTERNS,
-    MULTI_VALUE_FIELDS, POSITIVE_NUMBER_FIELDS, REQUIRED_EVIDENCE_METADATA,
+    MULTI_VALUE_FIELDS, NAME_ALIASES, POSITIVE_NUMBER_FIELDS, REQUIRED_EVIDENCE_METADATA,
 )
 from scripts.tag import generate_tags
 
@@ -64,6 +64,18 @@ def check_types(row, table, number, errors):
             add_error(errors, table, number, currency, f"required when {amount} is present")
         if row[currency] and re.fullmatch(r"[A-Z]{3}", row[currency]) is None:
             add_error(errors, table, number, currency, "must be a three-letter currency code")
+
+
+def check_canonical_names(row, table, number, errors):
+    """Keep approved entity aliases consistent without altering source quotations."""
+    fields = CANONICAL_NAME_FIELDS.get(table, set())
+    if table == "evidence":
+        name_fields = set().union(*CANONICAL_NAME_FIELDS.values())
+        fields = {"value"} if row["field"] in name_fields else set()
+    for field in sorted(fields):
+        for alias, canonical in NAME_ALIASES.items():
+            if alias in row[field]:
+                add_error(errors, table, number, field, f"use canonical name {canonical!r}")
 
 
 def check_coordinates(project, number, errors):
@@ -179,6 +191,7 @@ def validate_data(data_dir=DATA_DIR, as_of=None):
         check_ids(rows, table, errors)
         for number, row in enumerate(rows, start=2):
             check_types(row, table, number, errors)
+            check_canonical_names(row, table, number, errors)
             if table != "evidence":
                 records[row[ID_FIELDS[table]]] = (table, row)
     check_projects(tables["projects"], tables["deals"], as_of, errors)

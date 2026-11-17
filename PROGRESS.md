@@ -1,4 +1,160 @@
-# M3 review — outputs built 2026-11-16; browser acceptance pending
+# M4 review — 2026-11-16; implementation and source QA complete, browser acceptance pending
+
+## Review checklist (read in order)
+
+1. [DEMO.md](DEMO.md), then [out/summary.json](out/summary.json). Trace the five
+   demo figures to their JSON fields and note the separate recapitalization count.
+2. [out/m4_qa.md](out/m4_qa.md), then [out/m4_audit.txt](out/m4_audit.txt).
+   Review the ten randomly selected projects, ownership quotation improvements
+   and P013's corrected coordinate note. This was Codex's review; owner review
+   is still pending.
+3. Open [site/index.html](site/index.html) by double-clicking it, with internet
+   access for Map. Check Deals and both priority filters, then the numbered
+   clusters and individual markers using the hands-on task below. Actual
+   browser acceptance has not passed in this environment.
+4. [data/deals.csv](data/deals.csv), D005; then E0224, E0574 and E0575 in
+   [data/evidence.csv](data/evidence.csv). Read the two primary releases and
+   the distinction between announcement date and final closing. Check the
+   canonical eStruxture values in P021/P034 and D005–D008; quotes remain literal.
+5. [scripts/schema.py](scripts/schema.py), [scripts/validate.py](scripts/validate.py),
+   [scripts/summary.py](scripts/summary.py), then [scripts/templates/site.js](scripts/templates/site.js),
+   [scripts/map_assets.py](scripts/map_assets.py) and [tests/map_logic.cjs](tests/map_logic.cjs).
+   Follow alias validation, separate recap counts, CDN loading, marker grouping,
+   bounds and the route from a project-list button to its popup.
+6. Open [out/Canada_Data_Centre_Tracker.xlsx](out/Canada_Data_Centre_Tracker.xlsx)
+   and [out/brief.md](out/brief.md). The Method sheet/tab share
+   [scripts/method.py](scripts/method.py); My read remains empty.
+7. [README.md](README.md), the M4 section of [DESIGN.md](DESIGN.md), then
+   the M4 section of [LEARNING.md](LEARNING.md). Read
+   [scripts/demo.py](scripts/demo.py) before editing the generated demo guide.
+
+## Quiz (answers in LEARNING.md)
+
+1. Why did D005's classification change without increasing the deal count?
+2. Why do literal quotations still contain eStruxture Data Centers?
+3. What does a cluster count mean, and what can the map tests not prove?
+
+## Hands-on task (15–20 minutes)
+
+Perform and record the pending browser acceptance check. Double-click the site;
+confirm Deals opens first, then try both priority filters and expand a deal's
+evidence. Clear filters, open Map with internet, and confirm all 40 markers are
+included in the starting bounds. Click a Montréal cluster until coincident
+markers fan out; select two different projects and compare their popup IDs.
+Use MTL12 and P013 in the project list to open their individual markers; read MW
+type and city/province precision. Follow a project link to its expanded evidence.
+Apply a province filter, check that the clusters/list/count agree, then select
+Show all locations. Try keyboard navigation. Record actual failures or passes;
+do not assume the tests below establish browser behaviour. Finish by running
+`make check`; do not edit research facts for this exercise.
+
+---
+
+## Done and verified
+
+- **Clustered map implemented:** Leaflet 1.9.4 and Leaflet.markercluster 1.5.3
+  load from pinned CDN URLs with integrity hashes. Numbered clusters zoom or
+  spiderfy; every project has its own marker/popup and list-button route through
+  `zoomToShowLayer`. Initial bounds include all markers; filters rebuild/refit
+  the visible group. Stored coordinates do not move. Province points are hollow
+  and precision remains beside locations and coordinates.
+- CDN loading happens only when Map opens. Tables, evidence and the project
+  list remain usable if it fails. README and Method disclose the internet
+  requirement. The embedded Natural Earth outline remains; no street tiles,
+  new geocoding requests, framework or Python dependency were added.
+- **Canonical name:** project and deal values now consistently use `eStruxture`.
+  P021/P034 and D005–D008 changed, along with evidence values E0181, E0220,
+  E0228, E0238, E0251 and E0486. The [Fengate source](https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal)
+  explicitly equates the long/short names. Quotes, URLs and publisher wording
+  remain verbatim; the validator rejects the known alias in entity/evidence values.
+- **D005 uses `recapitalization`.** Fengate's June release supports a stake
+  increase and new capital, but acquisition was too broad a label for the whole
+  transaction. The [October 16 primary adviser release](https://www.kirkland.com/news/press-release/2024/10/kirkland-advises-fengate-on-largest-data-center-transaction-in-canada)
+  explicitly describes a recapitalization. Added the enum and updated evidence,
+  schema/spec, validator tests and summaries. Counted once, separately from
+  acquisitions and standalone equity/debt financings. June 19 stays the
+  announcement date; the later source reports final closing in October. Both
+  sources and their timing are explained in the deal note. No ID was retired
+  or reused, and the total transaction count is unchanged.
+- **Ten-project QA completed:** seed `20261116`, chosen before source review.
+  Reviewed P014, P041, P027, P022, P034, P021, P001, P037, P013 and P023 against
+  their 108 evidence rows and relevant source context. Corrected P013's stale
+  note claiming blank coordinates. Strengthened ownership excerpts E0278,
+  E0288, E0417 and E0421 using explicit acquisition wording. No numerical
+  substitutions or unsupported classifications were needed. Findings and scope
+  are recorded in `out/m4_qa.md`.
+- Neutral charcoal/slate/grey styling now covers the site, custom clusters and
+  workbook header. No third-party firm branding or borrowed palette.
+- Finished shared Method text, README, DESIGN and M4 LEARNING/quiz answers.
+  Added `scripts/demo.py` and generated DEMO.md with a two-minute click path
+  and five figures from summary.json. `make build` regenerates the guide.
+- Rebuilt site, summary, workbook and brief. The five brief observations still
+  concern deal activity; all My read bullets remain empty.
+- **Checks:** `make check` passed with **134 tests**, including both optional
+  Node suites (filter/value logic and map API contracts). `make build` passed
+  here and in a fresh directory without cache/prior output; summary, HTML and
+  DEMO.md reproduced exactly. Production HTML records and workbook row counts
+  match the CSVs. `make audit` printed ten distinct project blocks; the seeded
+  QA sample is separately saved in `out/m4_audit.txt`.
+- **Quotes:** `make sources` rechecked all rows, including the affected evidence.
+  All 567 verify. A separate whitespace-only comparison preserved case and
+  punctuation and found no word-for-word mismatch among any of the 567 quotes.
+  Existing snapshots were reused; this was not a full live refresh.
+- No Git metadata writes, commits, pushes, publication, deployment, email or posts.
+
+## Numbers (CSV/summary snapshot, 2026-11-16)
+
+| Measure | Result |
+| --- | ---: |
+| Projects | **40** |
+| Linked transactions since 2022 | **17** |
+| Acquisitions | **8** — 6 closed; 2 announced |
+| Debt financings / equity raises | **6 / 1** |
+| Recapitalizations / partnerships | **1 / 1** |
+| Evidence rows | **567** |
+| Verified quotations | **567 / 567 = 100.00%** |
+| Rows in out/manual_check.md | **0** |
+| Source URLs / distinct URL-quotation pairs | **53 / 255** |
+| Random QA projects / their evidence rows | **10 / 108**, across 19 source URLs |
+| Projects with marker coordinates | **40 / 40** |
+| City/approximate / province precision | **38 / 2**; no site-precision claims |
+| Unmapped projects | **0 — none** |
+
+The five figures in DEMO.md are 40 projects, 17 transactions, 8 acquisitions,
+7 debt/project financings and equity raises, and 100.00% quotation verification.
+The financing measure excludes the separately classified recapitalization.
+Verification measures text presence in dated snapshots, not fact certification,
+current status or market coverage. MW types and transaction amounts are not combined.
+
+## Not done, blockers and limitations
+
+- **Browser acceptance remains unverified.** The prior Chrome startup attempt
+  aborted during macOS application registration before loading the local file.
+  No actual rendering, double-click acceptance, cluster/spiderfy interaction,
+  keyboard/DOM acceptance or screenshot is claimed. Map tests use Leaflet test
+  doubles; they establish API calls and data coverage, not real browser results.
+  M4's implementation/source QA is complete; the earlier M3 browser criterion
+  remains outstanding, so this is not a claim that all project acceptance passed.
+- Map libraries require CDN connectivity. The list/table fallback works at the
+  application-logic level; its actual browser interaction is part of the same
+  pending acceptance check. The coarse outline has no street/site detail.
+- The source QA is a ten-project sample plus targeted D005/name checks; it is
+  not a comprehensive current-status or ownership review. Exact quotes still
+  require judgment about scope and support. Owner review remains pending.
+- Next unused IDs: **P042, D018, E0576**. P025 and earlier retired evidence IDs
+  remain unused.
+
+## Stop and next review
+
+Stopped after the requested M4 work. No further milestone or publication work
+has started. The next review is the checklist and browser exercise above.
+
+---
+
+Historical M3/M2/M1/M0 records follow. Their map design, stage descriptions and
+counts are superseded by this M4 record.
+
+# Archived M3 review — outputs built 2026-11-16; browser acceptance pending
 
 ## Review checklist (read in order)
 

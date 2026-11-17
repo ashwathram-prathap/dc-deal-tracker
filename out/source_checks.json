@@ -1,7 +1,7 @@
 {
-  "evidence_rows": 565,
+  "evidence_rows": 567,
   "counts": {
-    "verified": 565
+    "verified": 567
   },
   "verified_percent": 100.0,
   "verified_or_fuzzy_percent": 100.0,
@@ -349,6 +349,21 @@
         "error": "",
         "original_url": "https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal",
         "final_url": "https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal"
+      },
+      "error": ""
+    },
+    "https://www.kirkland.com/news/press-release/2024/10/kirkland-advises-fengate-on-largest-data-center-transaction-in-canada": {
+      "metadata": {
+        "url": "https://www.kirkland.com/news/press-release/2024/10/kirkland-advises-fengate-on-largest-data-center-transaction-in-canada",
+        "accessed_date": "2026-11-16",
+        "fetched_at_utc": "2026-11-17T02:20:14.802596+00:00",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "encoding": "utf-8",
+        "location": "",
+        "error": "",
+        "original_url": "https://www.kirkland.com/news/press-release/2024/10/kirkland-advises-fengate-on-largest-data-center-transaction-in-canada",
+        "final_url": "https://www.kirkland.com/news/press-release/2024/10/kirkland-advises-fengate-on-largest-data-center-transaction-in-canada"
       },
       "error": ""
     },

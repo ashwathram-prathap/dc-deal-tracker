@@ -3,7 +3,7 @@
   "counts": {
     "projects": 40,
     "deals": 17,
-    "evidence_rows": 565,
+    "evidence_rows": 567,
     "provinces": 5,
     "mapped_projects": 40,
     "projects_with_reported_mw": 27,
@@ -70,10 +70,11 @@
       "2026": 3
     },
     "by_type": {
-      "acquisition": 9,
+      "acquisition": 8,
       "debt_financing": 6,
       "equity_raise": 1,
-      "partnership": 1
+      "partnership": 1,
+      "recapitalization": 1
     },
     "by_status": {
       "announced": 7,
@@ -90,25 +91,24 @@
   },
   "evidence": {
     "by_status": {
-      "verified": 565
+      "verified": 567
     },
     "verified_percent": 100.0,
-    "source_urls": 52,
-    "distinct_quotes": 253,
+    "source_urls": 53,
+    "distinct_quotes": 255,
     "accessed_dates": [
       "2026-11-16"
     ]
   },
   "deal_activity": {
-    "acquisitions": 9,
+    "acquisitions": 8,
     "acquisition_statuses": {
       "announced": 2,
-      "closed": 7
+      "closed": 6
     },
     "acquisition_ids": [
       "D002",
       "D003",
-      "D005",
       "D009",
       "D012",
       "D013",
@@ -130,6 +130,10 @@
       "D008",
       "D010",
       "D011"
+    ],
+    "recapitalizations": 1,
+    "recapitalization_ids": [
+      "D005"
     ],
     "recent_deals": 9,
     "recent_deal_ids": [
@@ -310,8 +314,8 @@
   },
   "observations": [
     {
-      "text": "The dataset records 9 acquisitions: 7 are marked closed, 2 announced and 0 terminated.",
-      "basis": "Deals: acquisition rows and their sourced statuses."
+      "text": "The dataset records 8 acquisitions: 6 are marked closed, 2 announced and 0 terminated; separately classified recapitalizations total 1.",
+      "basis": "Deals: acquisition rows and their sourced statuses; recapitalization rows counted separately."
     },
     {
       "text": "There are 6 debt/project financings and 1 equity raise; 5 of these 7 transactions disclose both an amount and a currency.",
@@ -331,8 +335,8 @@
     }
   ],
   "input_sha256": {
-    "projects.csv": "b844226bc5e000c43458d9c13ee6e8f121483e0975bb610d0af21d8dfba748dc",
-    "deals.csv": "d389d0761daf99540968aea5c2be52db966ce427a131619568bdceb67106631e",
-    "evidence.csv": "4487120808380a31534b39caacbf8e7b9421ed9519ca98df157afac73c9a83de"
+    "projects.csv": "25f09b8a14afd7e40d9e848576177d08d4fed54503c27a076a925327d85fdec0",
+    "deals.csv": "0813e235f979e89d8bf59e28b6725d5491c4e7bcaa082d20e3e46c4e57600318",
+    "evidence.csv": "c86d29ee91300f76c5b80126d53009a63760bd99dc0c703112650fc4bd0acc1d"
   }
 }

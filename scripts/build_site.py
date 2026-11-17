@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from scripts.method import METHOD
+from scripts.map_assets import MAP_ASSETS
 from scripts.output_common import add_output_arguments, load_bundle, write_text
 from scripts.schema import COLUMNS, ROOT
 
@@ -19,8 +20,9 @@ def safe_json(value):
 
 
 def render_site(tables, summary, outline):
-    """Inline every runtime asset so the file works offline after being copied."""
-    payload = {**tables, "summary": summary, "columns": COLUMNS, "method": METHOD, "outline": outline}
+    """Embed records and UI; the Map tab loads pinned browser libraries on demand."""
+    payload = {**tables, "summary": summary, "columns": COLUMNS, "method": METHOD,
+               "outline": outline, "map_assets": MAP_ASSETS}
     template = (TEMPLATES / "site.html").read_text(encoding="utf-8")
     template = template.replace("__STYLE__", (TEMPLATES / "site.css").read_text(encoding="utf-8"))
     template = template.replace("__SCRIPT__", (TEMPLATES / "site.js").read_text(encoding="utf-8"))
@@ -37,7 +39,7 @@ def main():
     outline = json.loads((args.data_dir / "canada_outline.json").read_text(encoding="utf-8"))
     path = args.site_dir / "index.html"
     write_text(path, render_site(tables, summary, outline))
-    print(f"Wrote {path}; all data, code and map geometry are embedded.")
+    print(f"Wrote {path}; embedded data and outline; Map requires CDN access.")
 
 
 if __name__ == "__main__":

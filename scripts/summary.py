@@ -58,12 +58,15 @@ def activity_counts(projects, deals, as_of):
     """Keep acquisition, financing and recency measures separate and traceable."""
     acquisitions = []
     financings = []
+    recapitalizations = []
     recent = []
     for deal in deals:
         if deal["deal_type"] == "acquisition":
             acquisitions.append(deal)
         if deal["deal_type"] in FINANCING_TYPES:
             financings.append(deal)
+        if deal["deal_type"] == "recapitalization":
+            recapitalizations.append(deal)
         if is_recent(deal["date"], as_of):
             recent.append(deal)
     recent_projects = set()
@@ -77,6 +80,8 @@ def activity_counts(projects, deals, as_of):
         "financing_types": count_values(financings, "deal_type"),
         "financing_values_disclosed": sum(bool(row["value_amount"] and row["value_currency"]) for row in financings),
         "financing_ids": [row["deal_id"] for row in financings],
+        "recapitalizations": len(recapitalizations),
+        "recapitalization_ids": [row["deal_id"] for row in recapitalizations],
         "recent_deals": len(recent),
         "recent_deal_ids": [row["deal_id"] for row in recent],
         "recent_project_ids": sorted(recent_projects),
@@ -95,7 +100,7 @@ def deal_observations(summary):
     equity = financing_types.get("equity_raise", 0)
     equity_label = "equity raise" if equity == 1 else "equity raises"
     observations = [
-        {"text": f"The dataset records {activity['acquisitions']} acquisitions: {statuses.get('closed', 0)} are marked closed, {statuses.get('announced', 0)} announced and {statuses.get('terminated', 0)} terminated.", "basis": "Deals: acquisition rows and their sourced statuses."},
+        {"text": f"The dataset records {activity['acquisitions']} acquisitions: {statuses.get('closed', 0)} are marked closed, {statuses.get('announced', 0)} announced and {statuses.get('terminated', 0)} terminated; separately classified recapitalizations total {activity['recapitalizations']}.", "basis": "Deals: acquisition rows and their sourced statuses; recapitalization rows counted separately."},
         {"text": f"There are {debt} debt/project financings and {equity} {equity_label}; {activity['financing_values_disclosed']} of these {activity['financings']} transactions disclose both an amount and a currency.", "basis": "Deals: financing types, value_amount and value_currency; amounts are not summed."},
         {"text": f"From {activity['window_start']} through {summary['as_of']}, {activity['recent_deals']} transactions were announced and linked to {activity['recent_projects']} distinct tracked projects.", "basis": "Deals: announcement dates and deduplicated project_ids; complete partial-date ranges only."},
         {"text": f"The PE/infrastructure/pension rule tags {summary['tags']['pe_infra_pension_backed']} of {summary['counts']['projects']} projects based on a recorded developer or backer classification.", "basis": "Projects: developer_type, backer_types and the written tag rule; not an ownership percentage."},
