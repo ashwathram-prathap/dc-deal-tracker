@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A sourced, local tracker of Canadian data centre projects, ownership and transactions.">
+  <title>Canadian Data Centre Deal Tracker</title>
+  <style>__STYLE__</style>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to records</a>
+  <header class="page-header">
+    <div class="eyebrow">CANADA / DIGITAL INFRASTRUCTURE</div>
+    <div class="heading-line"><h1>Data centre deal tracker</h1><p class="as-of" id="as-of"></p></div>
+    <p class="intro">Transactions, recorded backers and the projects behind them. Open any row to inspect its sources.</p>
+    <div class="metrics" id="metrics" aria-label="Full dataset summary"></div>
+    <div class="power-strip"><span>Reported MW sums</span><div id="power-totals"></div><small>Separate types; mixed phases and statuses. Not capacity in service.</small></div>
+  </header>
+
+  <main id="workspace">
+    <nav class="tabs" role="tablist" aria-label="Tracker views">
+      <button id="tab-deals" class="tab active" role="tab" aria-selected="true" aria-controls="panel-deals" data-tab="deals">Deals <span id="deals-total"></span></button>
+      <button id="tab-projects" class="tab" role="tab" aria-selected="false" aria-controls="panel-projects" data-tab="projects">Projects <span id="projects-total"></span></button>
+      <button id="tab-map" class="tab" role="tab" aria-selected="false" aria-controls="panel-map" data-tab="map">Map</button>
+      <button id="tab-method" class="tab" role="tab" aria-selected="false" aria-controls="panel-method" data-tab="method">Method &amp; limits</button>
+    </nav>
+
+    <section id="filter-area" aria-label="Filter records">
+      <div class="priority-filters">
+        <label class="priority"><input id="filter-backed" type="checkbox"><span><strong>PE / infrastructure / pension backed</strong><small>Recorded developer or backer type</small></span></label>
+        <label class="priority"><input id="filter-recent" type="checkbox"><span><strong>Recent-transaction projects</strong><small id="recent-window"></small></span></label>
+        <button class="reset" id="reset-filters">Clear filters</button>
+      </div>
+      <p class="filter-note" id="filter-note">On Deals, project filters use linked projects. Check each deal's date and status.</p>
+      <div class="filter-grid">
+        <label class="search">Search<input id="filter-search" type="search" placeholder="Company, project, city or transaction…"></label>
+        <label>Province<select id="filter-province"><option value="">All provinces</option></select></label>
+        <label id="deal-type-label">Deal type<select id="filter-deal-type"><option value="">All deal types</option></select></label>
+        <label id="deal-status-label">Deal status<select id="filter-deal-status"><option value="">All deal statuses</option></select></label>
+      </div>
+      <details class="more-filters"><summary>More project filters</summary><div class="filter-grid">
+        <label>Project status<select id="filter-project-status"><option value="">All project statuses</option></select></label>
+        <label>Backer type<select id="filter-backer-type"><option value="">All backer types</option></select></label>
+        <label>Use case<select id="filter-use-case"><option value="">All use cases</option></select></label>
+        <label>Project tag<select id="filter-tag"><option value="">All project tags</option></select></label>
+      </div></details>
+      <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="panel-deals" class="panel" role="tabpanel" aria-labelledby="tab-deals">
+      <div class="section-heading"><h2>Transaction ledger</h2><div class="type-counts" id="type-counts"></div></div>
+      <p class="table-note">Amounts keep their reported scope and currency. Blank means undisclosed. Select a row to see the evidence.</p>
+      <div class="table-scroll"><table id="deals-table"><caption class="sr-only">Canadian data centre transactions</caption>
+        <thead><tr>
+          <th scope="col"><button data-sort-table="deals" data-sort="date">Announced ↕</button></th>
+          <th scope="col"><button data-sort-table="deals" data-sort="summary">Transaction ↕</button></th>
+          <th scope="col"><button data-sort-table="deals" data-sort="acquirer_investor">Investor / acquirer ↕</button></th>
+          <th scope="col"><button data-sort-table="deals" data-sort="value_amount">Reported value ↕</button></th>
+          <th scope="col"><button data-sort-table="deals" data-sort="status">Status ↕</button></th>
+          <th scope="col"><button data-sort-table="deals" data-sort="project_ids">Linked projects ↕</button></th>
+        </tr></thead><tbody id="deals-body"></tbody>
+      </table></div>
+    </section>
+
+    <section id="panel-projects" class="panel" role="tabpanel" aria-labelledby="tab-projects" hidden>
+      <div class="section-heading"><h2>Projects &amp; recorded backers</h2></div>
+      <p class="table-note">Backers may be parents, equity investors or lenders. MW type and location precision travel with each value.</p>
+      <div class="table-scroll"><table id="projects-table"><caption class="sr-only">Canadian data centre projects</caption>
+        <thead><tr>
+          <th scope="col"><button data-sort-table="projects" data-sort="name">Project ↕</button></th>
+          <th scope="col"><button data-sort-table="projects" data-sort="owners_backers">Operator / backers ↕</button></th>
+          <th scope="col"><button data-sort-table="projects" data-sort="city">Location &amp; precision ↕</button></th>
+          <th scope="col"><button data-sort-table="projects" data-sort="capacity_mw">Reported MW ↕</button></th>
+          <th scope="col"><button data-sort-table="projects" data-sort="status">Status ↕</button></th>
+          <th scope="col">Project tags</th>
+        </tr></thead><tbody id="projects-body"></tbody>
+      </table></div>
+    </section>
+
+    <section id="panel-map" class="panel" role="tabpanel" aria-labelledby="tab-map" hidden>
+      <div class="section-heading"><h2>Project locations</h2><button class="reset" id="reset-map">Show all locations</button></div>
+      <p class="table-note">One marker per project. Shared reference points overlap; select one to see every project at that point. Province points are hollow.</p>
+      <div class="legend" id="map-legend" aria-label="Project status legend"></div>
+      <div class="map-layout"><div class="map-frame">
+        <svg id="canada-map" viewBox="0 0 1000 580" aria-label="Canadian data centre project map"><title>Canadian data centre project locations</title><g id="map-outline"></g><g id="map-markers"></g></svg>
+        <p class="map-credit">Outline: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth</a> (public domain). Location data: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL) and official project maps. Approximate reference map; no site boundaries.</p>
+      </div><aside id="map-selection" class="map-selection" aria-live="polite"><h3>Explore a location</h3><p>Select a marker or use the project list below. Exact site locations are not inferred from city or province points.</p></aside></div>
+      <div id="map-project-list" class="map-project-list" aria-label="Projects on the map"></div>
+    </section>
+
+    <section id="panel-method" class="panel" role="tabpanel" aria-labelledby="tab-method" hidden>
+      <h2>Method &amp; limits</h2><div id="method-content" class="method-content"></div>
+    </section>
+  </main>
+  <footer><p>Built by Ashwathram Prathap with AI-assisted development (Codex).</p><p id="source-dates"></p></footer>
+  <noscript>This local page needs JavaScript to display its embedded records. The Excel workbook and CSV files provide the same source data.</noscript>
+  <script id="tracker-data" type="application/json">__DATA__</script>
+  <script>__SCRIPT__</script>
+</body>
+</html>

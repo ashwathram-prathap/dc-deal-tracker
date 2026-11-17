@@ -1,0 +1,338 @@
+{
+  "as_of": "2026-11-16",
+  "counts": {
+    "projects": 40,
+    "deals": 17,
+    "evidence_rows": 565,
+    "provinces": 5,
+    "mapped_projects": 40,
+    "projects_with_reported_mw": 27,
+    "projects_with_disclosed_investment": 3,
+    "projects_with_recorded_backers": 35,
+    "deals_with_disclosed_value": 9,
+    "linked_deals": 17,
+    "linked_projects": 16,
+    "manual_check_rows": 0
+  },
+  "projects": {
+    "by_province": {
+      "AB": 11,
+      "BC": 9,
+      "ON": 6,
+      "QC": 13,
+      "SK": 1
+    },
+    "by_status": {
+      "announced": 6,
+      "operational": 18,
+      "under_construction": 5,
+      "unreported": 11
+    },
+    "by_backer_type": {
+      "infrastructure_fund": 11,
+      "pension": 5,
+      "telco": 8,
+      "unreported": 20
+    },
+    "by_use_case": {
+      "ai_compute": 8,
+      "colocation": 14,
+      "enterprise": 1,
+      "hyperscale_cloud": 5,
+      "sovereign_ai": 5,
+      "unreported": 9
+    },
+    "by_geo_precision": {
+      "city": 38,
+      "province": 2
+    }
+  },
+  "capacity_mw": {
+    "it_load": {
+      "total": "264",
+      "projects": 4
+    },
+    "grid_power": {
+      "total": "1270",
+      "projects": 2
+    },
+    "unspecified": {
+      "total": "3189.9",
+      "projects": 21
+    }
+  },
+  "deals": {
+    "by_year": {
+      "2022": 1,
+      "2023": 4,
+      "2024": 5,
+      "2025": 4,
+      "2026": 3
+    },
+    "by_type": {
+      "acquisition": 9,
+      "debt_financing": 6,
+      "equity_raise": 1,
+      "partnership": 1
+    },
+    "by_status": {
+      "announced": 7,
+      "closed": 10
+    }
+  },
+  "tags": {
+    "ai_focused": 13,
+    "early_stage": 6,
+    "hyperscaler_linked": 2,
+    "large_scale": 6,
+    "pe_infra_pension_backed": 12,
+    "recent_transaction": 6
+  },
+  "evidence": {
+    "by_status": {
+      "verified": 565
+    },
+    "verified_percent": 100.0,
+    "source_urls": 52,
+    "distinct_quotes": 253,
+    "accessed_dates": [
+      "2026-11-16"
+    ]
+  },
+  "deal_activity": {
+    "acquisitions": 9,
+    "acquisition_statuses": {
+      "announced": 2,
+      "closed": 7
+    },
+    "acquisition_ids": [
+      "D002",
+      "D003",
+      "D005",
+      "D009",
+      "D012",
+      "D013",
+      "D014",
+      "D015",
+      "D016"
+    ],
+    "financings": 7,
+    "financing_types": {
+      "debt_financing": 6,
+      "equity_raise": 1
+    },
+    "financing_values_disclosed": 5,
+    "financing_ids": [
+      "D001",
+      "D004",
+      "D006",
+      "D007",
+      "D008",
+      "D010",
+      "D011"
+    ],
+    "recent_deals": 9,
+    "recent_deal_ids": [
+      "D001",
+      "D002",
+      "D003",
+      "D006",
+      "D007",
+      "D009",
+      "D010",
+      "D016",
+      "D017"
+    ],
+    "recent_project_ids": [
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P021",
+      "P039"
+    ],
+    "recent_projects": 6,
+    "window_start": "2024-11-16",
+    "backer_associations": [
+      {
+        "name": "Stonepeak",
+        "projects": 7,
+        "project_ids": [
+          "P002",
+          "P003",
+          "P004",
+          "P020",
+          "P022",
+          "P023",
+          "P024"
+        ]
+      },
+      {
+        "name": "Cologix",
+        "projects": 4,
+        "project_ids": [
+          "P003",
+          "P004",
+          "P022",
+          "P023"
+        ]
+      },
+      {
+        "name": "BCE Inc.",
+        "projects": 3,
+        "project_ids": [
+          "P015",
+          "P016",
+          "P017"
+        ]
+      },
+      {
+        "name": "Beacon Group",
+        "projects": 3,
+        "project_ids": [
+          "P036",
+          "P037",
+          "P038"
+        ]
+      },
+      {
+        "name": "Fengate",
+        "projects": 3,
+        "project_ids": [
+          "P001",
+          "P021",
+          "P034"
+        ]
+      },
+      {
+        "name": "Hut 8",
+        "projects": 3,
+        "project_ids": [
+          "P027",
+          "P028",
+          "P029"
+        ]
+      },
+      {
+        "name": "KDDI",
+        "projects": 3,
+        "project_ids": [
+          "P010",
+          "P011",
+          "P012"
+        ]
+      },
+      {
+        "name": "LiUNA’s Pension Fund of Central and Eastern Canada",
+        "projects": 3,
+        "project_ids": [
+          "P001",
+          "P021",
+          "P034"
+        ]
+      },
+      {
+        "name": "WhiteFiber",
+        "projects": 3,
+        "project_ids": [
+          "P026",
+          "P030",
+          "P031"
+        ]
+      },
+      {
+        "name": "Amazon.com, Inc.",
+        "projects": 2,
+        "project_ids": [
+          "P013",
+          "P014"
+        ]
+      },
+      {
+        "name": "TELUS",
+        "projects": 2,
+        "project_ids": [
+          "P006",
+          "P007"
+        ]
+      },
+      {
+        "name": "Vantage Data Centers",
+        "projects": 2,
+        "project_ids": [
+          "P032",
+          "P033"
+        ]
+      },
+      {
+        "name": "CDPQ",
+        "projects": 1,
+        "project_ids": [
+          "P018"
+        ]
+      },
+      {
+        "name": "Cree Ative Datacenter Corp GP",
+        "projects": 1,
+        "project_ids": [
+          "P035"
+        ]
+      },
+      {
+        "name": "Infrastructure at Goldman Sachs Alternatives",
+        "projects": 1,
+        "project_ids": [
+          "P005"
+        ]
+      },
+      {
+        "name": "La Caisse",
+        "projects": 1,
+        "project_ids": [
+          "P002"
+        ]
+      },
+      {
+        "name": "Meta",
+        "projects": 1,
+        "project_ids": [
+          "P019"
+        ]
+      },
+      {
+        "name": "Sovereign Digital Infrastructure",
+        "projects": 1,
+        "project_ids": [
+          "P035"
+        ]
+      }
+    ]
+  },
+  "observations": [
+    {
+      "text": "The dataset records 9 acquisitions: 7 are marked closed, 2 announced and 0 terminated.",
+      "basis": "Deals: acquisition rows and their sourced statuses."
+    },
+    {
+      "text": "There are 6 debt/project financings and 1 equity raise; 5 of these 7 transactions disclose both an amount and a currency.",
+      "basis": "Deals: financing types, value_amount and value_currency; amounts are not summed."
+    },
+    {
+      "text": "From 2024-11-16 through 2026-11-16, 9 transactions were announced and linked to 6 distinct tracked projects.",
+      "basis": "Deals: announcement dates and deduplicated project_ids; complete partial-date ranges only."
+    },
+    {
+      "text": "The PE/infrastructure/pension rule tags 12 of 40 projects based on a recorded developer or backer classification.",
+      "basis": "Projects: developer_type, backer_types and the written tag rule; not an ownership percentage."
+    },
+    {
+      "text": "Recorded owner/backer names include Stonepeak (7 projects), Cologix (4 projects), BCE Inc. (3 projects); these associations can describe parents, equity investors or lenders.",
+      "basis": "Projects: owners_backers, split on semicolons; exact names retained and no legal title inferred."
+    }
+  ],
+  "input_sha256": {
+    "projects.csv": "b844226bc5e000c43458d9c13ee6e8f121483e0975bb610d0af21d8dfba748dc",
+    "deals.csv": "d389d0761daf99540968aea5c2be52db966ce427a131619568bdceb67106631e",
+    "evidence.csv": "4487120808380a31534b39caacbf8e7b9421ed9519ca98df157afac73c9a83de"
+  }
+}

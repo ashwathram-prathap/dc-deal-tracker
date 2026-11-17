@@ -83,3 +83,11 @@ def test_sorted_no_duplicates():
     assert generate_tags(project, [], AS_OF) == (
         "ai_focused;early_stage;hyperscaler_linked;large_scale;pe_infra_pension_backed"
     )
+
+
+def test_developer_and_backer_together():
+    """A hyperscaler developer with a pension backer."""
+    project = {"developer_type": "hyperscaler", "backer_types": "pension"}
+    assert generate_tags(project, [], AS_OF) == "hyperscaler_linked;pe_infra_pension_backed"
+    project["backer_types"] = ""
+    assert generate_tags(project, [], AS_OF) == "hyperscaler_linked"

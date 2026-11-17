@@ -15,7 +15,7 @@ geocode:
 tags:
 	$(PYTHON) -m scripts.tag
 
-# M3 will supply these modules; do not imply that outputs already exist.
+# Summary validation stops the build before exporting inconsistent inputs.
 build:
 	$(PYTHON) -m scripts.summary
 	$(PYTHON) -m scripts.build_site

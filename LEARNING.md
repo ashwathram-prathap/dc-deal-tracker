@@ -220,3 +220,79 @@ a probability of correctness or a replacement for reading the sources.
    province or exact site, so the label prevents false precision. A project map
    describes that particular project. Reusing it for another site would invent
    a shared location; separate project cache keys prevent that mistake.
+
+## M3 — how outputs stay tied to evidence
+
+### A transaction is defined by what was bought
+
+Date and party names are duplicate-check clues, not a transaction's identity.
+D002 buys CIM's TOR4 partnership interests; D016 buys the TOR5 facility. Their
+release expressly distinguishes the purchases. Completed-ownership wording
+supports D002's closing; future-tense wording does not establish D016's closing.
+Elapsed time alone is not evidence that an announced transaction closed.
+
+### Compute aggregates once
+
+`summary.py` computes counts, typed MW sums, tags and the five brief observations.
+The page, workbook and brief reuse that summary. Raw record values still come
+from CSV. This avoids different outputs independently calculating inconsistent
+totals. Input-file fingerprints reject an old summary after a CSV changes;
+run `make build` again to regenerate a consistent set. A fingerprint proves
+the bytes match, not that the underlying claim is true.
+
+`Decimal` adds reported numbers without binary rounding artifacts. MW totals
+stay separate by type, but even one type can mix a planned campus with an
+operating phase. A correct sum is therefore not operational capacity. The brief
+focuses on transaction activity and does not sum incomparable financing amounts.
+
+### Carry the application inside the local file
+
+Browsers restrict local-file requests, so fetching separate CSVs is unreliable
+after double-clicking an HTML file. The builder instead embeds JSON, CSS,
+JavaScript and the map outline. The browser reads its already loaded data;
+there is no server or runtime internet dependency. Source templates stay separate
+for readability while the delivered HTML remains one file.
+
+Escaping HTML tag delimiters protects the inline JSON block. The UI uses
+`textContent` so quotations remain text. Excel source strings are explicitly
+text too, preventing a leading equals sign from becoming a formula. Actual
+capacity, coordinate and amount columns are numeric.
+
+### Filters follow project links
+
+The Deals view joins each deal's `project_ids` to the project records. Both
+priority filters must match the same linked project: the filter cannot borrow
+one condition from one project and another from a different project.
+
+A project can have an old acquisition and a recent financing. It receives the
+recent-transaction tag because of the financing, but both deals remain linked.
+The project filter is therefore not a deal-date filter. Read each date/status.
+
+### Map precision is information
+
+Decimal coordinates can identify only a city reference point. Precision stays
+next to locations and coordinates; MW type stays next to capacity. Projects at
+the same point keep their original coordinates and open a shared list instead
+of being moved to invented positions. The Natural Earth outline provides
+geographic context, not surveyed site boundaries.
+
+### Tests establish different things
+
+Python tests check arithmetic, blanks, source fidelity and workbook structure.
+JavaScript logic tests check filters and formatting. Neither proves that a full
+page renders correctly. Chrome aborted before loading the page here, so browser
+acceptance remains pending; use `out/m3_checks.md`. Likewise, printing an audit
+sample is not the same as personally reviewing its sources.
+
+### M3 quiz answers
+
+1. **Why keep D002 and D016, and why do their statuses differ?** They purchase
+   different interests/assets: TOR4 partnership interests versus the TOR5
+   facility. The release says the former ownership was acquired and describes
+   the latter in future tense as a separate concurrent transaction.
+2. **Why can the recent-transaction filter show an older deal?** It selects
+   projects with at least one qualifying recent linked transaction. A selected
+   project can also have older linked deals, whose dates remain unchanged.
+3. **Why embed JSON and reject stale summaries?** Embedded data avoids local-file
+   fetch restrictions. Input fingerprints prevent outputs from combining edited
+   records with aggregate figures from an older CSV snapshot.

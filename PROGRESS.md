@@ -1,4 +1,139 @@
-# M2 review — completed 2026-11-16; quotation audit completed 2026-11-16
+# M3 review — outputs built 2026-11-16; browser acceptance pending
+
+## Review checklist (read in order)
+
+1. [out/brief.md](out/brief.md), then [out/summary.json](out/summary.json).
+   Trace the five deal observations to their computed counts and scopes.
+2. Open [site/index.html](site/index.html) by double-clicking it. Follow
+   [out/m3_checks.md](out/m3_checks.md), which distinguishes passed checks from
+   the browser acceptance check that could not run here.
+3. Open [out/Canada_Data_Centre_Tracker.xlsx](out/Canada_Data_Centre_Tracker.xlsx).
+   Read Summary, Deals, Projects, Evidence and Method; inspect the MW type and
+   geographic precision beside numeric values.
+4. [data/deals.csv](data/deals.csv), D002 and D016, then their evidence in
+   [data/evidence.csv](data/evidence.csv). Compare the two objects of acquisition
+   and the different status wording in the shared Cologix release.
+5. [scripts/summary.py](scripts/summary.py), [scripts/output_common.py](scripts/output_common.py),
+   then [scripts/build_site.py](scripts/build_site.py) and its
+   [HTML](scripts/templates/site.html), [CSS](scripts/templates/site.css) and
+   [JavaScript](scripts/templates/site.js) templates. Follow one filter to its
+   linked-project matching function and one evidence row into the page.
+6. [scripts/export_xlsx.py](scripts/export_xlsx.py), [scripts/brief.py](scripts/brief.py),
+   [scripts/audit.py](scripts/audit.py), then [tests/test_build.py](tests/test_build.py)
+   and [tests/site_logic.cjs](tests/site_logic.cjs).
+7. [README.md](README.md), [DESIGN.md](DESIGN.md), then the M3 section of
+   [LEARNING.md](LEARNING.md).
+
+## Quiz (answers in LEARNING.md)
+
+1. Why keep D002 and D016, and why do their statuses differ?
+2. Why can the recent-transaction project filter still show an older deal?
+3. Why embed JSON in the HTML and reject a stale summary after a CSV edit?
+
+## Hands-on task (15–20 minutes)
+
+Complete the pending browser check. Open `site/index.html`, select the backed
+filter, then both priority filters. With all other controls clear, expect
+13 then 11 deals (12 then 5 projects in the Projects view). Expand D002/D016
+and compare their evidence. Clear filters, switch to Map, and select P013 from
+the list to inspect province precision. Follow P002 to its evidence and check
+E0177's corrected address. Record any visual or interaction failure without
+editing the research CSVs. This check is not claimed as passed yet.
+
+---
+
+## Implemented and verified
+
+- **D002 and D016 are distinct transactions.** The [Cologix release](https://cologix.com/news/cologix-expands-investment-in-toronto-with-acquisition-of-cim-groups-interest-in-tor4-and-strategic-facility-acquisition-of-cim-groups-105-clegg-data-center/)
+  separately describes buying CIM's partnership interests in TOR4 and buying
+  the TOR5 facility. Its completed-ownership wording supports D002's closed
+  status; its future-tense description of the concurrent TOR5 acquisition
+  supports D016's announced status. Retained both IDs and expanded their notes.
+  No deal was merged or retired. P003 continues to count the shared campus once;
+  the previously retired project ID P025 remains retired.
+- Implemented HANDOFF 5.6–5.10: computed summary, one-file HTML page, five-sheet
+  Excel workbook, deal-focused brief and random evidence audit command.
+- Deals is the default view. The backed/recent project filters are prominent;
+  all selected project conditions must match the same linked project. Every
+  record can expand to its full fields and all evidence. Sorting, text search,
+  province/status/backer/use-case/tag filters and empty states are implemented.
+- The page embeds an offline Natural Earth Canada outline, sourced project
+  coordinates and all code/data. MW type and geographic precision accompany
+  displayed values. Each project is assigned a marker; shared points retain
+  their coordinates and open a list. No runtime map tiles or CDN are needed.
+- Excel preserves numeric cells, blanks, source hyperlinks, filters and frozen
+  headers. Its Method text matches the site's. Source text remains literal in
+  both outputs. Exporters reject mismatched CSV/summary fingerprints.
+- The brief's five observations cover acquisitions, financing disclosures,
+  recent transaction activity, institutional classifications and named recorded
+  backers. All figures come from summary.json. The three opinion bullets remain
+  empty. No transaction amounts or different MW types are added together.
+- `make build` passed in the workspace and in a fresh directory with only data,
+  scripts/templates and Makefile, using installed requirements. The fresh build
+  needed no cache, existing output, network fetch or Git metadata.
+- Final `make check`: validation passed and **125 tests passed**, including
+  **18 JavaScript logic assertions** via the optional existing Node executable.
+  `make audit` printed **10 distinct projects** with all project evidence and
+  linked-deal evidence. This was a command check, not M4's manual source QA.
+- No factual values or quotations changed during M3; only the two deal notes
+  were clarified. The retained source-check report still has 565 verified rows.
+  No Git writes, commits, pushes, publication, deployment or messages.
+
+## Numbers (computed from CSVs and summary.json on 2026-11-16)
+
+| Measure | Result |
+| --- | ---: |
+| Projects | **40** |
+| Provinces | **5** |
+| Linked transactions since 2022 | **17**, linking to 16 distinct projects |
+| Acquisitions | 9 — 7 closed; 2 announced |
+| Financings / equity raises | 6 debt financings; 1 equity raise |
+| Additional partnership | 1 land-development LOI; closing/funding not established |
+| Evidence rows | **565** |
+| Verified quotations | **565 / 565 = 100.00%**, normalized matches in dated snapshots |
+| Rows in out/manual_check.md | **0** |
+| Source URLs / distinct URL-quote pairs | 52 / 253 |
+| Projects with coordinates | **40 / 40**; 38 city/approximate, 2 province |
+| Unmapped projects | **0** |
+| Projects with the backed tag | 12 |
+| Projects with the recent-transaction tag | 6 |
+| Transactions announced in the recent window | 9, linking to 6 distinct projects |
+| Reported MW — it_load | 264, across 4 reporting projects |
+| Reported MW — grid_power | 1270, across 2 reporting projects |
+| Reported MW — unspecified | 3189.9, across 21 reporting projects |
+
+MW sums mix phases and statuses even within a type; they are not operational
+capacity. Exact quotation matches do not certify claims or their interpretation.
+The recent-project filter and the count of recent individual deals answer
+different questions. All source snapshots retain their access dates.
+
+## Not done, blockers and limitations
+
+- **Browser acceptance remains unverified.** Chrome aborted during application
+  registration before it loaded the local file. No screenshot, visual layout
+  check, DOM interaction test or double-click acceptance test completed. Passing
+  Python and JavaScript logic checks do not establish those results. Therefore
+  M3's implementation is built, but its full browser acceptance criterion is
+  outstanding; this is not an unqualified milestone-completion claim.
+- The map is a geographic reference view, without street-level navigation or
+  surveyed site boundaries. Co-located project markers overlap intentionally.
+- No comprehensive new source/current-status review was performed. D016's
+  eventual closing still needs direct evidence before its status can change.
+- **M4 has not started.** No demo script or claimed manual random-row source QA.
+- No runtime dependency was added. The optional JavaScript logic check skips
+  if Node is unavailable; the build itself needs only the listed Python packages.
+- Next unused IDs remain **P042, D018, E0574**; retired IDs remain unused.
+
+## Next step
+
+Complete the browser acceptance checklist and review the M3 outputs. Begin M4
+only on a new instruction. This run stops at M3 as requested.
+
+---
+
+Historical M2/M1/M0 records follow; their stage descriptions are superseded above.
+
+# Archived M2 review — completed 2026-11-16; quotation audit completed 2026-11-16
 
 ## Review checklist (read in order)
 

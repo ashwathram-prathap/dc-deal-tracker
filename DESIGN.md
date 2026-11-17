@@ -1,5 +1,60 @@
 # Design decisions
 
+## M3 — outputs and transaction review
+
+- **Two distinct acquisitions.** The [2025-09-18 Cologix release](https://cologix.com/news/cologix-expands-investment-in-toronto-with-acquisition-of-cim-groups-interest-in-tor4-and-strategic-facility-acquisition-of-cim-groups-105-clegg-data-center/)
+  distinguishes CIM's TOR4 partnership interests from the concurrent TOR5
+  facility purchase. Completed-ownership wording supports D002's closed status;
+  future-tense wording supports D016's announced status. Matching parties, date
+  and campus do not make them duplicates. Both IDs remain; notes explain why.
+- **One aggregate snapshot.** `summary.py` supplies every published aggregate
+  and the five brief observations. Raw records retain their CSV values; live
+  filter counts are computed from those embedded rows. SHA-256 fingerprints
+  prevent exporters from mixing an old summary with edited CSVs. They establish
+  consistency, not truth. Rejected separate calculations in each output.
+- **Exact, qualified totals.** `Decimal` adds reported MW within each type;
+  JSON stores the decimal result as a string. No combined MW total or sum of
+  transaction values is produced. A typed sum still mixes phases and statuses
+  and does not measure operating capacity. Excel uses numeric cells with type
+  and currency formats. Blanks remain blank; page placeholders never mean zero.
+- **Offline map.** Leaflet was allowed, not required. A vanilla SVG map embeds
+  [Natural Earth's Canada geometry](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson),
+  available under its [public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/).
+  `data/canada_outline.json` retains source coordinates, URL, license and access
+  date. A simple equirectangular projection is easy to explain. This trades
+  street-level navigation for a standalone offline file. The [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/)
+  expects a web Referer and prohibits offline tile downloads; no tiles were
+  downloaded or embedded. OpenStreetMap location attribution remains visible.
+- **No invented marker offsets.** Each project gets a circle at its retained
+  coordinates. Shared points overlap and open all matching projects; a project
+  list and keyboard controls make each reachable. Province points are hollow
+  and labelled. Rejected moving points to make shared-city markers look separate.
+- **Deals first; tags remain project rules.** The two priority filters stay
+  visible above the default Deals tab. All selected project constraints must
+  match the same linked project. A recent-transaction project can have older
+  linked deals; their dates remain visible. Rejected silently turning the
+  project tag into a deal-date filter. Amount sorting groups currencies.
+- **Plain templates, one delivered file.** Editable HTML/CSS/JS live under
+  `scripts/templates/`; the builder inlines them with JSON and map geometry.
+  No server, browser fetch, JavaScript build tool or runtime network call is
+  needed. JSON tag delimiters are escaped; source strings enter the DOM through
+  `textContent`. Excel strings are explicitly text to prevent accidental formulas.
+  The Method tab and sheet share `scripts/method.py`.
+- **Brief and audit.** Five computed observations describe acquisition statuses,
+  financing disclosure, recent activity, institutional classifications and named
+  backer associations. They do not infer legal title or fill the author's three
+  opinion bullets. `make audit` samples without replacement and includes every
+  project quote plus linked-deal evidence; `--seed` makes a sample repeatable.
+- **Checks and limits.** Offline pytest covers the output contract and command
+  chain. An optional test runs the vanilla-JS logic with an existing Node binary;
+  it installs no npm packages, skips if Node is absent, and is not a build or
+  runtime dependency. A fresh-directory production build passed without caches
+  or prior outputs. Chrome aborted before opening the page, so visual/DOM and
+  double-click acceptance remain unverified. See `out/m3_checks.md`.
+
+The entries below retain earlier milestone decisions. M3 supersedes their
+statements that output builders are not yet implemented.
+
 ## M2 — current amendments
 
 The user's M2 instructions supersede the historical M0/M1 dependency and

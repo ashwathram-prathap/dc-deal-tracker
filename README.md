@@ -3,15 +3,37 @@
 A public-source dataset of Canadian data-centre projects and transactions.
 Each factual cell links to a short source quotation so the figures can be reviewed.
 
-**Stage:** M0–M2 complete; stopped after M2. The dataset contains **40 projects**
+**Stage:** M0–M2 complete; M3 outputs implemented, with browser acceptance pending.
+Stopped at M3; no M4 work. The dataset contains **40 projects**
 across five provinces and **17 linked transactions since 2022**. Sixteen are
 acquisitions or equity/debt financings; one is a separately labelled
 land-development LOI partnership. All **565 evidence rows verify automatically**,
 and `out/manual_check.md` has **0 exceptions**. Owner review is still pending.
 
 All 40 projects have coordinates: 38 at city/approximate-reference precision
-and two at province precision. The site, workbook, brief and audit command are
-M3 work and do not exist yet. Screenshot: to be added when the site exists.
+and two at province precision. The generated page embeds the data, code and map
+outline. It needs no internet for the tracker; following source links does.
+
+## Open the outputs
+
+Run `make build`, then double-click [site/index.html](site/index.html). Deals
+opens first. Both priority project filters apply to explicitly linked projects;
+an older deal can remain visible because the same project has a newer transaction.
+Each row opens its full record and evidence. Shared map points open every
+co-located project, with MW type and geographic precision shown.
+
+- [Excel workbook](out/Canada_Data_Centre_Tracker.xlsx): Summary, Projects, Deals,
+  Evidence and Method sheets, with filters, frozen headers and source hyperlinks.
+- [Deal brief](out/brief.md): five computed factual observations; the three
+  opinion bullets are intentionally empty.
+- [Summary](out/summary.json): computed counts and typed MW sums.
+- `make audit`: print 10 random projects with all evidence and linked deals.
+  For a repeatable sample: `.venv/bin/python -m scripts.audit --seed 42`.
+
+**Verification limit:** Chrome aborted before opening the page in this
+environment. Visual layout, DOM interactions and double-click acceptance are
+unverified. No screenshot is claimed. Complete [the browser checklist](out/m3_checks.md)
+before treating M3's acceptance criterion as passed.
 
 ## Setup and checks
 
@@ -24,13 +46,17 @@ make check
 
 `make check` validates the real CSVs and runs offline tests. It requires
 coordinates for every project, evidence for populated factual fields, valid
-links and current tags. The latest run passed **114 tests**. The Makefile uses
+links and current tags, plus output-generation tests. The Makefile uses
 `.venv/bin/python`, so activating the environment is optional for make commands.
+An optional JavaScript logic test uses an already installed Node executable;
+it skips if Node is absent. No npm packages or JavaScript build tool are needed.
 
 ```sh
 make sources   # check quotations against dated cached source pages
 make geocode   # reuse location results; resolve new rows within policy limits
 make tags      # regenerate six rules using today's local date
+make build     # validate inputs, then regenerate all four outputs
+make audit     # print a random evidence-review sample
 ```
 
 `make sources` writes every non-exact match to `out/manual_check.md`; fetched
@@ -67,7 +93,9 @@ provenance, rejected queries and precision. To disable API calls, select
 Location data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 (ODbL). The optional [GeoNames dump](https://download.geonames.org/export/dump/readme.txt)
 is CC BY 4.0. Project-source coordinates retain their original government URLs.
-The eventual map must display attribution and precision.
+The embedded [Natural Earth outline](https://www.naturalearthdata.com/about/terms-of-use/)
+is public domain; its provenance is in `data/canada_outline.json`. The map displays
+attribution and precision and requests no external tiles.
 
 ## Sources and limits
 
@@ -90,9 +118,10 @@ campus row; two transactions link to it. Automatic tags apply written rules,
 including the developer-category additions described in HANDOFF.md and DESIGN.md.
 They are not forecasts or investment advice.
 
-`make build` and `make audit` are reserved for M3; their modules are absent.
-The eventual Leaflet map will need internet for its library/tiles while the page
-itself opens locally. Nothing has been pushed, published or deployed.
+The summary fingerprints its source CSVs. If a CSV changes, rerun `make build`;
+individual exporters reject a stale summary. If calendar-sensitive tags become
+stale, run `make tags` before rebuilding. Source access dates are independent of
+the build's as-of date. Nothing has been pushed, published or deployed.
 
 ## How this was built
 
