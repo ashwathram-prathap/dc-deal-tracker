@@ -154,6 +154,10 @@ that zoom/spiderfy and retain an individually clickable marker for every project
 Fit the initial view to all markers. Keep the design neutral, without third-party
 firm branding or colours. The implementation uses the embedded Natural Earth
 outline and requests no external tiles; CDN libraries still require internet.
+Map-polish follow-up (2026-11-18): the embedded light basemap now uses Natural
+Earth admin-1 province/territory polygons, with thin outlines and a selected
+province highlight. Neutral cluster circles grow by count; individual status
+colours remain. No research data changes or external tiles are included.
 - **Header:** title, "as of" date, summary strip (projects, provinces, reported MW by type, deals, % evidence verified).
 - **Map tab:** one marker per project, coloured by status, with a legend. Popup shows name, developer, backers, MW + type, status, tags and a link to its table row.
 - **Projects tab:** a table with text search; filters for province, status, backer type, use case and tag; click-to-sort columns; each row expands to show its evidence (quote + source link).

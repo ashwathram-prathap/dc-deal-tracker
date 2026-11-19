@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16",
+  "as_of": "2026-11-18",
   "counts": {
     "projects": 40,
     "deals": 17,
@@ -156,7 +156,7 @@
       "P039"
     ],
     "recent_projects": 6,
-    "window_start": "2024-11-16",
+    "window_start": "2024-11-18",
     "backer_associations": [
       {
         "name": "Stonepeak",
@@ -322,7 +322,7 @@
       "basis": "Deals: financing types, value_amount and value_currency; amounts are not summed."
     },
     {
-      "text": "From 2024-11-16 through 2026-11-16, 9 transactions were announced and linked to 6 distinct tracked projects.",
+      "text": "From 2024-11-18 through 2026-11-18, 9 transactions were announced and linked to 6 distinct tracked projects.",
       "basis": "Deals: announcement dates and deduplicated project_ids; complete partial-date ranges only."
     },
     {

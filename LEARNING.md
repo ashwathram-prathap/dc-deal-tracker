@@ -1,5 +1,66 @@
 # Learning notes
 
+## Map polish: why the display stays separate from the evidence
+
+A cluster is a temporary group of nearby project markers. Its count describes
+the current filtered display, so changing its size or colour must not change
+CSV coordinates or project statuses. Every individual marker still uses its
+existing status colour. We use three basic circle sizes and allow extra space
+for unusually long counts, preserving the full number.
+
+CSS rules can compete. Leaflet loads after the page's own stylesheet, and its
+`.leaflet-marker-icon` rule uses `display: block`. Our former single-class rule
+could lose that competition, breaking centring. Giving the cluster rule two
+classes makes it more specific. Grid centring positions the count horizontally
+and vertically, while `border-box` includes the white border in the intended
+circle size. The 13px bold text has its own line height, so it does not inherit
+an unsuitable one from the surrounding page.
+
+GeoJSON stores shapes as longitude/latitude coordinates. A Feature combines one
+shape with properties such as `province: "QC"`; a FeatureCollection contains all
+13 province/territory features. A MultiPolygon lets an area include separate
+islands, and inner rings preserve holes. The source already simplifies the map
+at 1:50m scale. Our preparation keeps Canada, removes unused properties, rounds
+display coordinates to three decimals and removes repeated neighbours. That
+reduces file size without adding a GIS package. It is not a survey. Research
+coordinates remain exact copies of the original CSV strings.
+
+The builder embeds this GeoJSON alongside the records. A local `file://` page
+therefore does not need to fetch a separate boundary file. A Leaflet pane is a
+stacking layer: boundaries sit at 350, below markers at 600. Disabling pointer
+events prevents a background province from intercepting a marker click. The
+province code from the filter chooses a light fill; clearing the filter restores
+the default fill, even after a filter combination that had no results.
+
+A licence for map data is different from permission to use a hosted tile service.
+Natural Earth's public-domain terms allow us to simplify and embed its shapes.
+OSM data remains attributed, but its standard tile service also has usage rules,
+including an HTTP Referer for web pages. Double-clicked local pages cannot supply
+that. CARTO now requires a key. The muted Natural Earth basemap fits the existing
+local-file format without either tile service. Leaflet's CDN still needs internet.
+
+Tests check the generated data, icon sizes/counts and map API calls. They cannot
+prove that the live browser paints or animates correctly. A browser check is
+still needed for actual centring, unclipped text, clicks and highlights; the
+current environment did not grant access to Chrome.
+
+### Map-polish quiz answers
+
+1. **Why can a later-loaded stylesheet break count centring, and how is this
+   prevented?** A later rule wins when specificity ties. Our two-class cluster
+   selector outranks Leaflet's one-class marker selector, preserving grid
+   centring. An explicit text line height and border-box sizing keep the count
+   and circle dimensions predictable.
+2. **Why can the map geometry be simplified while project coordinates stay
+   untouched?** The geometry is a separate, approximate visual reference asset
+   with its own licence and provenance. Project coordinates are research
+   values. Reducing the reference asset's precision does not alter those values
+   or improve their stated city/province precision.
+3. **Why use an embedded Natural Earth basemap instead of assuming a free tile
+   URL is permitted?** Public-domain shape data permits embedding and changes.
+   Hosted tile access has separate conditions: CARTO requires a key and OSM
+   requires a web Referer for web pages, which the local-file demo cannot send.
+
 M0 and M1 sections describe their historical snapshots. The M2 section below
 explains the current developer tags, geocoding and PDF extraction changes.
 

@@ -12,7 +12,7 @@ class Node {
     this.children = [];
     this.attributes = {};
     this.events = {};
-    this.style = {setProperty: function () {}};
+    this.style = {setProperty: function (key, value) { this[key] = value; }};
     this.value = "";
     this.checked = false;
   }
@@ -35,13 +35,17 @@ function project(id, lat, lon, precision) {
 function environment(failNetwork) {
   const nodes = new Map();
   const assets = [];
-  const log = {bounds: [], selections: [], cssAndScripts: assets};
+  const log = {bounds: [], selections: [], cssAndScripts: assets, panes: {}, geoLayers: []};
   const projects = [project("P001", "45", "-73", "city"), project("P002", "45", "-73", "city"), project("P003", "56", "-116", "province")];
   const mapAssets = {};
   for (const name of ["leaflet_css", "cluster_css", "leaflet_js", "cluster_js"]) {
     mapAssets[name] = {url: "https://example.com/" + name, integrity: "sha384-fixture"};
   }
-  const payload = {projects: projects, evidence: [], deals: [], outline: {geometry: {}}, map_assets: mapAssets};
+  const boundaries = {type: "FeatureCollection", features: [
+    {type: "Feature", properties: {province: "QC"}, geometry: {}},
+    {type: "Feature", properties: {province: "AB"}, geometry: {}}
+  ]};
+  const payload = {projects: projects, evidence: [], deals: [], boundaries: boundaries, map_assets: mapAssets};
   const document = {
     getElementById: function (id) {
       if (!nodes.has(id)) nodes.set(id, new Node("div"));
@@ -57,6 +61,7 @@ function environment(failNetwork) {
   document.getElementById("tracker-data").textContent = JSON.stringify(payload);
   const map = {
     setView: function () {}, addLayer: function () {}, invalidateSize: function () {},
+    createPane: function (name) { log.panes[name] = {style: {}}; return log.panes[name]; },
     fitBounds: function (bounds, options) { log.bounds.push({points: bounds.points, options: options}); }
   };
   const group = {
@@ -71,7 +76,14 @@ function environment(failNetwork) {
   };
   const L = {
     map: function () { return map; },
-    geoJSON: function () { return {addTo: function () {}}; },
+    geoJSON: function (data, options) {
+      const layer = {data: data, options: options,
+        addTo: function () { return this; },
+        setStyle: function (style) { this.styles = data.features.map(style); }
+      };
+      log.geoLayers.push(layer);
+      return layer;
+    },
     markerClusterGroup: function (options) { group.options = options; return group; },
     divIcon: function (options) { return options; },
     marker: function (point, options) {
@@ -103,10 +115,32 @@ async function main() {
   assert.equal(env.group.layers.length, 3, "Coincident projects must remain distinct markers");
   assert.equal(env.group.options.spiderfyOnMaxZoom, true);
   assert.equal(env.group.options.zoomToBoundsOnClick, true);
+  assert.equal(env.log.geoLayers.length, 1, "One embedded boundary layer sits below all markers");
+  const provinces = env.log.geoLayers[0];
+  assert.equal(provinces.data.type, "FeatureCollection");
+  assert.equal(provinces.options.interactive, false);
+  assert.equal(provinces.options.pane, "province-boundaries");
+  assert.ok(Number(env.log.panes["province-boundaries"].style.zIndex) < 600, "Below Leaflet's marker pane");
+  assert.equal(env.log.panes["province-boundaries"].style.pointerEvents, "none");
+  const normalFill = provinces.styles[0].fillColor;
+  assert.ok(provinces.styles[0].weight <= 1, "Outlines must stay thin");
   assert.equal(env.log.bounds[0].points.length, 3, "Initial fit includes every marker, including province points");
   assert.ok(env.log.bounds[0].points.some(function (point) { return point[0] === 56 && point[1] === -116; }));
-  const cluster = env.group.options.iconCreateFunction({getChildCount: function () { return 3; }});
-  assert.equal(cluster.html.textContent, "3", "Cluster displays its project count");
+  for (const [count, size] of [[2, 34], [9, 34], [10, 40], [99, 40], [100, 48], [1000, 52], [1000000, 76]]) {
+    const cluster = env.group.options.iconCreateFunction({getChildCount: function () { return count; }});
+    assert.equal(cluster.html.textContent, String(count), "Never abbreviate or clip the count");
+    assert.equal(cluster.html.attributes["aria-label"], count + " projects; click to zoom or expand");
+    assert.equal(cluster.html.className, "project-cluster-count");
+    assert.equal(cluster.className, "project-cluster", "No default markercluster colour classes");
+    assert.equal(cluster.iconSize[0], size);
+    assert.equal(cluster.iconSize[1], size, "Cluster stays circular");
+    assert.equal(cluster.iconAnchor[0], size / 2);
+    assert.equal(cluster.iconAnchor[1], size / 2);
+  }
+  for (const status of ["operational", "under_construction", "announced", "permitting", "paused", "cancelled", ""]) {
+    const color = run(env, "mapMarker({...data.projects[0], status: " + JSON.stringify(status) + "}).options.icon.html.style['--marker-color']");
+    assert.equal(color, run(env, "statusColors[" + JSON.stringify(status || "unreported") + "]"));
+  }
   for (let i = 0; i < env.projects.length; i += 1) {
     run(env, "selectMapProject(data.projects[" + i + "])");
     assert.equal(env.log.selections[i], env.group.layers[i]);
@@ -121,6 +155,19 @@ async function main() {
   run(env, "updateMapMarkers([])");
   assert.equal(env.group.layers.length, 0);
   assert.equal(env.log.bounds.length, 2, "Empty filters must not fit invalid bounds");
+
+  env.document.getElementById("filter-province").value = "QC";
+  run(env, "renderMap(data.projects)");
+  assert.notEqual(provinces.styles[0].fillColor, normalFill, "Province filter highlights its polygon");
+  assert.equal(provinces.styles[1].fillColor, normalFill, "Other provinces stay neutral");
+  env.document.getElementById("filter-province").value = "AB";
+  run(env, "renderMap([])");
+  assert.equal(provinces.styles[0].fillColor, normalFill, "Switching province clears the old highlight");
+  assert.notEqual(provinces.styles[1].fillColor, normalFill, "Highlight remains when other filters hide every project");
+  env.document.getElementById("filter-province").value = "";
+  run(env, "renderMap(data.projects)");
+  assert.ok(provinces.styles.every(function (style) { return style.fillColor === normalFill; }), "Clearing filters resets highlights");
+  assert.equal(env.log.geoLayers.length, 1, "Filter changes reuse embedded geometry");
 
   const failed = environment(true);
   run(failed, "state.tab = 'map'; renderMap(data.projects)");

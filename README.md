@@ -3,7 +3,7 @@
 A public-source dataset of Canadian data-centre projects and transactions.
 Each factual cell links to a short quotation so the figure and its scope can be reviewed.
 
-**Stage:** M4 changes and source QA implemented; stopped after M4.
+**Stage:** M4 changes, source QA and the 2026-11-18 map-polish follow-up implemented.
 Actual browser acceptance remains pending, as explained below. The dataset has
 **40 projects**, **17 linked transactions since 2022**, and **567 evidence rows**.
 All quotations verify automatically in dated snapshots (**100.00%**);
@@ -24,9 +24,13 @@ filters refit the visible set. The project list also opens each marker. All
 40 projects have coordinates: 38 city/approximate points and two province points.
 MW type and location precision stay visible. No point claims a surveyed site.
 
-The data, UI and Natural Earth outline are embedded. Tables, evidence and the
+The data, UI and all 13 Natural Earth province/territory boundaries are embedded.
+Neutral cluster circles grow by count; single markers retain status colours.
+The province filter lightly highlights its boundary. Tables, evidence and the
 project list work offline, even if the CDN fails. Following source links needs
-internet. The map does not request street tiles. Open Map once before a demo to
+internet. The light, public-domain Natural Earth basemap does not request street
+tiles. CARTO requires an API key, and OSM's tile policy requires an HTTP Referer
+that a double-clicked local file cannot supply. Open Map once before a demo to
 check that its libraries load, then return to Deals.
 
 - [DEMO.md](DEMO.md): two-minute click path and five figures generated from the summary.
@@ -40,11 +44,11 @@ check that its libraries load, then return to Deals.
 Screenshot placeholder: add a real screenshot after browser acceptance. No
 rendered screenshot is available from this environment.
 
-**Browser verification limit:** Chrome previously aborted during macOS application
-registration before opening the file. Browser rendering, actual cluster expansion,
+**Browser verification limit:** The latest preview attempt found no browser
+access host, and native Chrome access was not approved. Browser rendering, actual cluster expansion,
 keyboard/DOM interactions and double-click acceptance have not been verified here.
 The passing JavaScript tests check application logic and Leaflet API calls with
-test doubles; they do not render Leaflet. Use the M4 checklist in PROGRESS.md
+test doubles; they do not render Leaflet. Use the map review block in PROGRESS.md
 before treating browser acceptance as passed.
 
 ## Setup and commands
@@ -135,8 +139,12 @@ points. None is unmapped. See `data/geocode_cache.json` and `out/geocode_review.
 Location data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 (ODbL), plus the official project maps recorded in the cache. The optional
 [GeoNames dump](https://download.geonames.org/export/dump/readme.txt) is CC BY 4.0.
-The embedded [Natural Earth outline](https://www.naturalearthdata.com/about/terms-of-use/)
-is public domain; its provenance is in `data/canada_outline.json`.
+The embedded [Natural Earth 1:50m admin-1 geometry](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_1_states_provinces.geojson)
+is [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Its
+provenance and all 13 divisions are in `data/canada_provinces.geojson` (244 KB).
+The one-time preparation script is `python -m scripts.prepare_boundaries`;
+it uses the polite fetch cache. `make build` reads the prepared file without
+network access. Geometry is approximate display context, not legal/site boundaries.
 
 ## How this was built
 

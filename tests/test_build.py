@@ -26,9 +26,14 @@ from scripts.tag import generate_tags
 from tests.conftest import AS_OF, add_fixture_evidence, blank_row
 
 
-OUTLINE = {
-    "geometry": {"type": "Polygon", "coordinates": [[[-140, 50], [-60, 50], [-100, 80], [-140, 50]]]},
-    "source_url": "https://example.com/synthetic-outline",
+BOUNDARIES = {
+    "type": "FeatureCollection",
+    "features": [{
+        "type": "Feature",
+        "properties": {"province": "QC", "name": "Synthetic province"},
+        "geometry": {"type": "Polygon", "coordinates": [[[-70, 45], [-60, 45], [-65, 50], [-70, 45]]]},
+    }],
+    "source_url": "https://example.com/synthetic-boundaries",
 }
 
 
@@ -125,13 +130,14 @@ def test_site_embeds_exact_records_without_script_injection(clean_tables):
     tables = varied_tables(clean_tables)
     tables["evidence"][0]["quote"] = '</script><script>window.injected=true</script> Montréal'
     summary = build_summary(tables, AS_OF)
-    html = render_site(tables, summary, OUTLINE)
+    html = render_site(tables, summary, BOUNDARIES)
     soup = BeautifulSoup(html, "html.parser")
     embedded = json.loads(soup.find("script", id="tracker-data").string)
     assert embedded["evidence"] == tables["evidence"]
     assert embedded["projects"] == tables["projects"]
     assert embedded["deals"] == tables["deals"]
     assert embedded["summary"] == summary
+    assert embedded["boundaries"] == BOUNDARIES
     assert embedded["map_assets"] == MAP_ASSETS
     assert "leaflet.markercluster@1.5.3" in MAP_ASSETS["cluster_js"]["url"]
     assert all(asset["integrity"].startswith("sha384-") for asset in MAP_ASSETS.values())
@@ -144,6 +150,27 @@ def test_site_embeds_exact_records_without_script_injection(clean_tables):
     assert soup.find(id="canada-map").name == "div"
     assert "internet access" in soup.find(id="map-status").text
     assert "__DATA__" not in html and "__STYLE__" not in html and "__SCRIPT__" not in html
+
+
+def test_real_boundaries_are_embedded_and_credited(clean_tables):
+    """The local file must carry every division without fetching geometry or tiles."""
+    boundaries = json.loads((ROOT / "data" / "canada_provinces.geojson").read_text())
+    html = render_site(clean_tables, build_summary(clean_tables, AS_OF), boundaries)
+    soup = BeautifulSoup(html, "html.parser")
+    embedded = json.loads(soup.find("script", id="tracker-data").string)
+    assert embedded["boundaries"] == boundaries
+    assert len(embedded["boundaries"]["features"]) == 13
+    method = dict(embedded["method"])
+    assert boundaries["source_url"] in method["Map boundaries"]
+    assert boundaries["license_url"] in method["Map boundaries"]
+    assert "public domain" in method["Map boundaries"]
+    script = soup.find_all("script")[-1].string
+    assert "fetch(" not in script and "XMLHttpRequest" not in script
+    assert "tileLayer(" not in script
+    credit = soup.select_one(".map-credit")
+    assert "Natural Earth admin-1" in credit.text
+    assert credit.find("a", href=boundaries["license_url"])
+    assert "MarkerCluster.Default.css" not in html
 
 
 def test_workbook_preserves_numbers_blanks_quotes_and_methods(clean_tables, tmp_path):
@@ -236,7 +263,7 @@ def test_demo_numbers_follow_summary(clean_tables):
 def test_all_output_commands_in_a_clean_directory(clean_tables, save_tables, tmp_path):
     """Build every artifact with no prior output or network/cache dependency."""
     folder = save_tables(clean_tables)
-    (folder / "canada_outline.json").write_text(json.dumps(OUTLINE))
+    (folder / "canada_provinces.geojson").write_text(json.dumps(BOUNDARIES))
     out_dir = tmp_path / "fresh-output"
     site_dir = tmp_path / "fresh-site"
     modules = ["summary", "build_site", "export_xlsx", "brief", "demo"]

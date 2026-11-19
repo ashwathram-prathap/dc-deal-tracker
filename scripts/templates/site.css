@@ -96,13 +96,15 @@ dd { margin:0; font-size:12px; }
 .legend span { display:flex; align-items:center; gap:6px; }
 .legend i { width:9px; height:9px; border-radius:50%; }
 .map-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:20px; align-items:start; }
-.map-frame { background:#e9edf2; border:1px solid #cbd2dc; border-radius:7px; overflow:hidden; }
-#canada-map { display:block; width:100%; height:520px; background:#e9edf2; }
+.map-frame { background:#eef0f2; border:1px solid #cbd2dc; border-radius:7px; overflow:hidden; }
+#canada-map { display:block; width:100%; height:520px; background:#eef0f2; }
 .project-marker-icon { background:none; border:0; }
 .project-dot { display:block; width:16px; height:16px; border:2px solid white; border-radius:50%; background:var(--marker-color); box-shadow:0 0 0 1px #505b6b; }
 .project-dot.province { background:white; border:3px dashed var(--marker-color); width:20px; height:20px; }
 .project-marker-icon:focus-visible,.project-cluster:focus-visible { outline:3px solid #b77816; }
-.project-cluster { display:grid; place-items:center; border-radius:50%; border:3px solid #f7f8fa; background:#37475a; color:white; box-shadow:0 0 0 1px #58677b; font-weight:750; font-size:13px; }
+/* The extra selector keeps Leaflet's later-loaded display:block from undoing centring. */
+.leaflet-marker-icon.project-cluster { display:grid; place-items:center; box-sizing:border-box; padding:0; border-radius:50%; border:2px solid white; background:#56616e; color:white; box-shadow:0 0 0 1px #56616e; overflow:visible; }
+.project-cluster-count { display:block; margin:0; padding:0; font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing:normal; white-space:nowrap; }
 .map-popup { min-width:205px; font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 .map-popup p { margin:7px 0; }
 .leaflet-container a { color:var(--accent); }

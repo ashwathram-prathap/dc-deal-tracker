@@ -1,5 +1,67 @@
 # Design decisions
 
+## Map polish — 2026-11-18
+
+- **Neutral circles with readable counts.** Custom cluster icons use one muted
+  slate colour (`#56616e`) and white, bold 13px counts. Diameters are 34px for
+  2–9 projects, 40px for 10–99 and 48px for 100+, with extra room if more digits
+  require it. Counts are never abbreviated. An explicit centre anchor and
+  `border-box` keep the visual circle aligned with its map position. The
+  `.leaflet-marker-icon.project-cluster` selector has enough specificity to
+  preserve grid centring after Leaflet's CSS loads. The count has a one-line
+  height and no inherited margin. Rejected the plugin's default colour classes
+  and equal-size bubbles. Individual markers keep all existing status colours.
+- **Embedded admin-1 geometry.** Use [Natural Earth 1:50m states and provinces,
+  version 5.1.2](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_1_states_provinces.geojson)
+  under its [public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/),
+  which allow personal, educational and commercial use and modification.
+  `scripts/prepare_boundaries.py` uses the existing robots-aware, rate-limited
+  fetcher and cache. The pinned source was downloaded once; the script also
+  reuses that snapshot on subsequent runs. `data/canada_provinces.geojson`
+  retains the source URL, access date, source SHA-256 and licence URL. Normal
+  builds only read this local asset and embed its complete GeoJSON in the HTML.
+  The old country-outline file is retained unchanged but no longer embedded.
+- **Simple cartographic reduction.** The source already generalizes geography
+  at 1:50m scale. Keep only Canada's 10 provinces and 3 territories and their
+  name/postal-code properties, reduce coordinates to three decimal places,
+  and remove consecutive duplicate vertices. Both sides of a shared border
+  use the same grid; polygon parts and holes are preserved. Retain original
+  coordinates for any tiny ring that would collapse. The result is **244,202
+  bytes**, below the 300,000-byte budget. This is coordinate-precision
+  reduction, not surveyed accuracy or a distance-bounded simplification.
+  Rejected adding a GIS dependency or separately simplifying neighbouring
+  curved borders, which can introduce mismatched edges. Research coordinates
+  and all CSV numbers are untouched.
+- **Quiet geography beneath markers.** The light land fill is `#fafbfc`, water
+  `#eef0f2`, and province/territory outlines `#c5c9ce` at 0.8px. A dedicated pane
+  at z-index 350 sits below Leaflet's markers (600). Both the layer and pane
+  reject pointer interaction. Selecting a province changes only its fill to
+  `#dfe5eb`; changing or clearing the filter updates the same layer. Highlight
+  follows the selected filter even if another filter leaves zero projects.
+  It never infers geography from marker counts or changes research values.
+- **Public-domain light basemap for the double-click file.** The embedded
+  Natural Earth geometry supplies the muted basemap with no street tiles.
+  [CARTO's current offer](https://carto.com/basemaps/) and
+  [machine-readable plan](https://dashboard.basemaps.carto.com/v1/plans)
+  require an API key; no key was requested or account created.
+  [OpenStreetMap's tile policy](https://operations.osmfoundation.org/policies/tiles/)
+  requires a valid HTTP Referer from web pages. A `file://` page cannot supply
+  that, so OSM's tile service is unsuitable for this delivery format. Rejected
+  unkeyed CARTO URLs and OSM tile calls from the local file. Existing OSM
+  geocoding attribution remains. The map credit and shared Method tab/sheet
+  cite Natural Earth and its licence. CDN access for Leaflet remains required.
+- **Verification and scope.** Offline tests cover all 13 divisions, size budget,
+  closed rings, precision reduction, boundary embedding and attribution, exact
+  cluster icon output at size thresholds and large counts, status colours,
+  pane ordering and highlight reset/switch/empty-result behaviour. Research
+  CSVs and geocoding cache were checked against pre-edit SHA-256 hashes.
+  Browser preview could not run: the browser host was unavailable and native
+  Chrome access was not approved. API-contract tests do not prove rendering
+  or real cluster interaction. No dependency, research change, publication or
+  subsequent milestone work is included.
+
+This follow-up supersedes M4's country-outline layer and fixed cluster size.
+
 ## M4 — source QA, names and clustered map
 
 - **Source-led transaction type.** The [June Fengate release](https://fengate.com/news/fengate-closes-record-1-8-billion-estruxture-data-center-deal)

@@ -1,4 +1,115 @@
-# M4 review — 2026-11-16; implementation and source QA complete, browser acceptance pending
+# Map-polish review — 2026-11-18; build/check passed, browser acceptance pending
+
+## Review checklist (read in order)
+
+1. Open [site/index.html](site/index.html), select Map, and use the hands-on task
+   below. Check neutral circles, readable counts, thin boundaries and the
+   selected province highlight. Read the map credit and Method tab.
+2. [scripts/templates/site.css](scripts/templates/site.css), then
+   [scripts/templates/site.js](scripts/templates/site.js): follow `clusterIcon`,
+   `provinceStyle`, `createMap` and `renderMap`. Explain circle size, CSS
+   specificity, the non-interactive boundary pane and highlight reset.
+3. [scripts/prepare_boundaries.py](scripts/prepare_boundaries.py), then
+   [data/canada_provinces.geojson](data/canada_provinces.geojson). Inspect its
+   source/licence URLs, source hash, access date and 13 province/territory codes.
+4. [scripts/build_site.py](scripts/build_site.py), then
+   [scripts/method.py](scripts/method.py). Trace boundary embedding and the
+   shared source/licence text in the site and workbook Method sheet.
+5. [tests/test_boundaries.py](tests/test_boundaries.py),
+   [tests/test_build.py](tests/test_build.py), then
+   [tests/map_logic.cjs](tests/map_logic.cjs). Distinguish checks on output and
+   API calls from the browser acceptance that still needs to be performed.
+6. The map-polish sections of [DESIGN.md](DESIGN.md) and
+   [LEARNING.md](LEARNING.md), then [README.md](README.md). Read why the light
+   public-domain basemap fits a double-clicked local file without tile services.
+
+## Quiz (answers in LEARNING.md)
+
+1. Why can a later-loaded stylesheet break count centring, and how is this prevented?
+2. Why can the map geometry be simplified while project coordinates stay untouched?
+3. Why use an embedded Natural Earth basemap instead of assuming a free tile URL is permitted?
+
+## Hands-on task (15–20 minutes)
+
+Double-click `site/index.html` with internet available and open Map. Check that
+the initial clusters have centred, bold, unclipped counts at normal browser
+zoom and at 125%. Click a cluster to zoom, then expand Montréal's coincident
+points and open two different projects. Compare single-marker colours to the
+status legend. Select QC, then AB: confirm only the chosen area gets the pale
+fill, and that the outlines never steal marker clicks. Add a search that matches
+nothing, then clear it; confirm the province highlight follows the filter even
+when there are no results. Use Show all locations to clear the highlight and
+restore all 40 projects. Read the Natural Earth source/licence in Method and
+record actual passes or failures. Finish with `make check`; do not edit research
+data for this exercise.
+
+---
+
+## Done and verified
+
+- Custom cluster circles now use a single muted slate fill, white bold 13px
+  counts and 34/40/48px size steps, with additional width for unusually long
+  numbers. Explicit centre anchors, line height and a more specific CSS rule
+  prevent the later Leaflet stylesheet from replacing grid centring. Default
+  markercluster colour styling is not loaded. Single-project status colours
+  and stored coordinates are unchanged.
+- Downloaded Natural Earth v5.1.2 1:50m admin-1 once through the existing polite
+  cached fetcher. Kept all **10 provinces and 3 territories**, reduced display
+  coordinate precision, and stored **244,202 bytes** in
+  `data/canada_provinces.geojson`. Source URL, SHA-256, access date and
+  public-domain licence are included. `make build` embeds it without fetching.
+- Thin light-grey outlines and neutral land/water fills form the light basemap.
+  The layer sits below markers and cannot intercept clicks. A province filter
+  lightly highlights that area; switching, clearing and zero-result combinations
+  are covered by the JavaScript API-contract tests.
+- The map credit, shared Method tab/workbook sheet, README and DESIGN cite the
+  source/licence. Used the embedded Natural Earth basemap because CARTO now
+  requires a key and OSM tiles require an HTTP Referer that a double-clicked
+  file cannot supply. No tile requests or new browser/Python dependencies.
+- **`make build` passed. `make check` passed: 138 tests**, including both Node
+  suites. Added offline boundary/geometry checks and embedding/attribution
+  assertions, and expanded cluster output and filter-highlight assertions.
+  The existing clean-directory output test also passed with the local asset.
+- SHA-256 comparisons confirm that `projects.csv`, `deals.csv`, `evidence.csv`,
+  `geocode_cache.json` and the old `canada_outline.json` are **byte-for-byte
+  unchanged**. Only the new display-boundary asset was added to `data/`.
+  The build regenerated the usual outputs, with the current build date and
+  updated Method text. No research or quotation re-check was performed.
+- Updated learning notes, design decisions and this review block. No Git
+  metadata writes, commits, pushes, publication, deployment or messages.
+
+## Numbers (unchanged research snapshot)
+
+| Measure | Result |
+| --- | ---: |
+| Projects / deals / evidence rows | **40 / 17 / 567** |
+| Quotations marked verified | **567 / 567 = 100.00%** |
+| Projects with coordinates | **40 / 40** |
+| City/approximate / province precision | **38 / 2** |
+| Boundary divisions / stored bytes | **13 / 244,202** |
+| Passing tests | **138** |
+
+Quotation status is inherited from the prior dated source checks; this session
+did not refresh research sources or certify their current accuracy.
+
+## Not done, blockers and limitations
+
+- **Actual browser acceptance remains pending.** Browser inventory reported
+  that the browser access host was unavailable; native Chrome access was not
+  approved. No visual centring, live cluster/spiderfy interaction or screenshot
+  is claimed. The automated checks use Leaflet test doubles.
+- The light basemap is a simplified geographic reference with no street tiles
+  or legal/site-boundary accuracy. Leaflet and markercluster still need CDN
+  connectivity. Owner review and earlier outstanding browser checks remain.
+
+## Stop and next review
+
+Stopped after the requested map polish. Next step: the review checklist and
+browser exercise above. No further research or milestone work has started.
+
+---
+
+# Archived M4 review — 2026-11-16; implementation and source QA complete, browser acceptance pending
 
 ## Review checklist (read in order)
 

@@ -25,6 +25,7 @@ const tagLabels = {
 };
 let mapView = null;
 let markerGroup = null;
+let provinceLayer = null;
 let mapLoadPromise = null;
 let mapAssetsReady = false;
 const projectMarkers = new Map();
@@ -445,18 +446,35 @@ async function loadMapAssets() {
 /** Cluster count is a display total, not a new project or a surveyed location. */
 function clusterIcon(cluster) {
   const count = cluster.getChildCount();
-  const labelNode = element("span", String(count));
+  const text = String(count);
+  let size = 34;
+  if (count >= 10) size = 40;
+  if (count >= 100) size = 48;
+  // Extra digits must never outgrow the circle if the dataset expands.
+  size = Math.max(size, text.length * 8 + 20);
+  const labelNode = element("span", text, "project-cluster-count");
   labelNode.setAttribute("aria-label", count + " projects; click to zoom or expand");
-  return L.divIcon({html: labelNode, className: "project-cluster", iconSize: [42, 42]});
+  return L.divIcon({html: labelNode, className: "project-cluster", iconSize: [size, size], iconAnchor: [size / 2, size / 2]});
 }
 
-/** Keep a geographic outline without sending street-tile requests from local files. */
+/** Highlight the explicit province filter, even when other filters leave no markers. */
+function provinceStyle(feature) {
+  const selected = document.getElementById("filter-province").value === feature.properties.province;
+  return {color: "#c5c9ce", weight: 0.8, opacity: 1,
+    fillColor: selected ? "#dfe5eb" : "#fafbfc", fillOpacity: 1};
+}
+
+/** Embedded public-domain geometry supplies a light basemap for local-file use. */
 function createMap() {
   mapView = L.map("canada-map", {minZoom: 2, maxZoom: 18, scrollWheelZoom: false});
   mapView.setView([56, -96], 3);
-  L.geoJSON(data.outline.geometry, {
+  const boundaryPane = mapView.createPane("province-boundaries");
+  boundaryPane.style.zIndex = "350";
+  boundaryPane.style.pointerEvents = "none";
+  provinceLayer = L.geoJSON(data.boundaries, {
+    pane: "province-boundaries",
     interactive: false,
-    style: {color: "#b7c0cd", weight: 1, fillColor: "#fafbfc", fillOpacity: 1}
+    style: provinceStyle
   }).addTo(mapView);
   markerGroup = L.markerClusterGroup({
     zoomToBoundsOnClick: true,
@@ -554,8 +572,9 @@ function renderMap(projects) {
   if (state.tab !== "map") return;
   if (!mapAssetsReady) { startMapLoading(); return; }
   if (!mapView) createMap();
+  provinceLayer.setStyle(provinceStyle);
   updateMapMarkers(projects);
-  document.getElementById("map-status").textContent = projects.length + " project markers. Click a numbered cluster to zoom or expand. The outline provides geographic context, not street detail.";
+  document.getElementById("map-status").textContent = projects.length + " project markers. Click a numbered cluster to zoom or expand. Light outlines show provinces and territories; a province filter highlights the selected area. Boundaries are approximate, not site detail.";
 }
 
 /** Status meanings are always visible without relying on color alone. */

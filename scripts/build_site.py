@@ -19,10 +19,10 @@ def safe_json(value):
     return text.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
 
 
-def render_site(tables, summary, outline):
+def render_site(tables, summary, boundaries):
     """Embed records and UI; the Map tab loads pinned browser libraries on demand."""
     payload = {**tables, "summary": summary, "columns": COLUMNS, "method": METHOD,
-               "outline": outline, "map_assets": MAP_ASSETS}
+               "boundaries": boundaries, "map_assets": MAP_ASSETS}
     template = (TEMPLATES / "site.html").read_text(encoding="utf-8")
     template = template.replace("__STYLE__", (TEMPLATES / "site.css").read_text(encoding="utf-8"))
     template = template.replace("__SCRIPT__", (TEMPLATES / "site.js").read_text(encoding="utf-8"))
@@ -36,10 +36,10 @@ def main():
     parser.add_argument("--site-dir", type=Path, default=ROOT / "site")
     args = parser.parse_args()
     tables, summary = load_bundle(args.data_dir, args.out_dir / "summary.json")
-    outline = json.loads((args.data_dir / "canada_outline.json").read_text(encoding="utf-8"))
+    boundaries = json.loads((args.data_dir / "canada_provinces.geojson").read_text(encoding="utf-8"))
     path = args.site_dir / "index.html"
-    write_text(path, render_site(tables, summary, outline))
-    print(f"Wrote {path}; embedded data and outline; Map requires CDN access.")
+    write_text(path, render_site(tables, summary, boundaries))
+    print(f"Wrote {path}; embedded data and province boundaries; Map requires CDN access.")
 
 
 if __name__ == "__main__":
