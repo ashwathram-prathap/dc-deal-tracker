@@ -12,20 +12,31 @@
   <header class="page-header">
     <div class="eyebrow">CANADA / DIGITAL INFRASTRUCTURE</div>
     <div class="heading-line"><h1>Data centre deal tracker</h1><p class="as-of" id="as-of"></p></div>
-    <p class="intro">Transactions, recorded backers and the projects behind them. Open any row to inspect its sources.</p>
+    <p class="intro">When I’m about to meet or evaluate a Canadian data centre company, I want a sourced snapshot of what it runs, who funds it and what deals it has done, so I can spend my prep time on judgment instead of searching.</p>
     <div class="metrics" id="metrics" aria-label="Full dataset summary"></div>
     <div class="power-strip"><span>Reported MW sums</span><div id="power-totals"></div><small>Separate types; mixed phases and statuses. Not capacity in service.</small></div>
   </header>
 
   <main id="workspace">
     <nav class="tabs" role="tablist" aria-label="Tracker views">
-      <button id="tab-deals" class="tab active" role="tab" aria-selected="true" aria-controls="panel-deals" data-tab="deals">Deals <span id="deals-total"></span></button>
+      <button id="tab-company" class="tab active" role="tab" aria-selected="true" aria-controls="panel-company" data-tab="company">Company brief</button>
+      <button id="tab-deals" class="tab" role="tab" aria-selected="false" aria-controls="panel-deals" data-tab="deals">Deals <span id="deals-total"></span></button>
       <button id="tab-projects" class="tab" role="tab" aria-selected="false" aria-controls="panel-projects" data-tab="projects">Projects <span id="projects-total"></span></button>
       <button id="tab-map" class="tab" role="tab" aria-selected="false" aria-controls="panel-map" data-tab="map">Map</button>
       <button id="tab-method" class="tab" role="tab" aria-selected="false" aria-controls="panel-method" data-tab="method">Method &amp; limits</button>
     </nav>
 
-    <section id="filter-area" aria-label="Filter records">
+    <section id="panel-company" class="panel" role="tabpanel" aria-labelledby="tab-company">
+      <div class="company-controls">
+        <label>Search companies<input id="company-search" type="search" placeholder="Company name or recorded alias…" aria-controls="company-picker"></label>
+        <label>Choose company<select id="company-picker" aria-controls="company-briefs"></select></label>
+        <button id="print-company" class="reset">Print company brief</button>
+      </div>
+      <p id="company-empty" class="brief-muted" role="status" hidden>No companies match. Clear the search to return to the full list.</p>
+      <div id="company-briefs">__COMPANY_BRIEFS__</div>
+    </section>
+
+    <section id="filter-area" aria-label="Filter records" hidden>
       <div class="priority-filters">
         <label class="priority"><input id="filter-backed" type="checkbox"><span><strong>PE / infrastructure / pension backed</strong><small>Recorded developer or backer type</small></span></label>
         <label class="priority"><input id="filter-recent" type="checkbox"><span><strong>Recent-transaction projects</strong><small id="recent-window"></small></span></label>
@@ -47,7 +58,7 @@
       <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
     </section>
 
-    <section id="panel-deals" class="panel" role="tabpanel" aria-labelledby="tab-deals">
+    <section id="panel-deals" class="panel" role="tabpanel" aria-labelledby="tab-deals" hidden>
       <div class="section-heading"><h2>Transaction ledger</h2><div class="type-counts" id="type-counts"></div></div>
       <p class="table-note">Amounts keep their reported scope and currency. Blank means undisclosed. Select a row to see the evidence.</p>
       <div class="table-scroll"><table id="deals-table"><caption class="sr-only">Canadian data centre transactions</caption>

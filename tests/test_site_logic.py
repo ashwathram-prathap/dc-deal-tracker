@@ -8,7 +8,7 @@ import pytest
 from scripts.schema import ROOT
 
 
-@pytest.mark.parametrize("script", ["site_logic.cjs", "map_logic.cjs"])
+@pytest.mark.parametrize("script", ["site_logic.cjs", "map_logic.cjs", "company_logic.cjs"])
 def test_vanilla_javascript_filters_and_values(script):
     """Exercise linked-project AND semantics, blanks, exact digits and unit labels."""
     node = shutil.which("node")

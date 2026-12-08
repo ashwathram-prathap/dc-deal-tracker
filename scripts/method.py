@@ -2,6 +2,7 @@
 
 
 METHOD = [
+    ("Company briefs", "Company brief opens first. Exact names in companies.csv route existing developer/operator and deal-party strings without new research. Projects match the recorded operator only; deals match a named party or an explicit project link (labelled separately). This is not a complete portfolio or ownership history. Backer types describe the recorded project-level set, not a name-by-name pairing. Gaps list blank key fields and retain the original notes for human judgment. Sources checked on uses recorded evidence access dates with saved verified/fuzzy status; a build does not refresh sources. Recent deals use the inclusive 24-calendar-month window; uncertain boundary dates stay separate from older deals."),
     ("Scope", "Publicly sourced Canadian data-centre projects and transactions. A row can represent a site, campus or cloud region. This is a researched sample, not a market census."),
     ("Sources", "Prefer company/government releases, then utility/regulator documents, securities filings and reputable news. Official facility pages can establish locations. No paywalled, login-only or confidential sources."),
     ("Evidence", "Each populated factual field links to a source URL, a verbatim quotation and an access date. Verified means the normalized quotation appears in a dated fetched snapshot. It does not certify the claim or its interpretation. Fuzzy and unreadable quotes require manual review."),

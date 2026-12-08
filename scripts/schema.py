@@ -25,18 +25,23 @@ EVIDENCE_COLUMNS = [
     "source_type", "published_date", "quote", "accessed_date", "check_status",
 ]
 
+COMPANY_COLUMNS = ["company_id", "canonical_name", "aliases"]
+
 COLUMNS = {
     "projects": PROJECT_COLUMNS,
     "deals": DEAL_COLUMNS,
     "evidence": EVIDENCE_COLUMNS,
+    "companies": COMPANY_COLUMNS,
 }
 ID_FIELDS = {
     "projects": "project_id", "deals": "deal_id", "evidence": "evidence_id",
+    "companies": "company_id",
 }
 ID_PATTERNS = {
     "projects": r"P[0-9]{3,}",
     "deals": r"D[0-9]{3,}",
     "evidence": r"E[0-9]{4,}",
+    "companies": r"C[0-9]{3,}",
 }
 
 # Fengate's release explicitly equates these names; this is not fuzzy matching.
@@ -69,6 +74,7 @@ AUTO_TAGS = {
     "early_stage", "ai_focused", "hyperscaler_linked",
 }
 ENUMS = {
+    "companies": {},
     "projects": {
         "province": PROVINCES,
         "backer_types": BACKER_TYPES,
@@ -90,17 +96,20 @@ ENUMS = {
 }
 MULTI_VALUE_FIELDS = {"backer_types", "use_case", "auto_tags"}
 DATE_FIELDS = {
+    "companies": set(),
     "projects": {"announced_date", "last_verified"},
     "deals": {"date"},
     "evidence": {"published_date", "accessed_date"},
 }
 FULL_DATE_FIELDS = {"last_verified", "accessed_date"}
 POSITIVE_NUMBER_FIELDS = {
+    "companies": set(),
     "projects": {"capacity_mw", "investment_amount"},
     "deals": {"value_amount"},
     "evidence": set(),
 }
 AMOUNT_CURRENCIES = {
+    "companies": {},
     "projects": {"investment_amount": "investment_currency"},
     "deals": {"value_amount": "value_currency"},
     "evidence": {},

@@ -98,7 +98,7 @@ def write_workbook(tables, summary, path):
             kind = values[0].split(" / ")[1]
             sheet.cell(sheet.max_row, 2).number_format = '#,##0.############ "MW · ' + kind + '"'
     style_sheet(sheet, [48, 52, 90])
-    for table in COLUMNS:
+    for table in ("projects", "deals", "evidence"):
         write_record_sheet(workbook, table, tables[table])
     method = workbook.create_sheet("Method")
     method.append(["Topic", "Method"])

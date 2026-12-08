@@ -3,7 +3,10 @@
 import argparse
 import json
 from pathlib import Path
+from datetime import date
 
+from scripts.company_briefs import build_company_briefs
+from scripts.company_html import render_company_html
 from scripts.method import METHOD
 from scripts.map_assets import MAP_ASSETS
 from scripts.output_common import add_output_arguments, load_bundle, write_text
@@ -26,6 +29,12 @@ def render_site(tables, summary, boundaries):
     template = (TEMPLATES / "site.html").read_text(encoding="utf-8")
     template = template.replace("__STYLE__", (TEMPLATES / "site.css").read_text(encoding="utf-8"))
     template = template.replace("__SCRIPT__", (TEMPLATES / "site.js").read_text(encoding="utf-8"))
+    briefs = build_company_briefs(tables, date.fromisoformat(summary["as_of"]))
+    default = next((item for item in briefs if item["company"]["canonical_name"] == "eStruxture"), None)
+    if default is None and briefs:
+        default = briefs[0]
+    company_html = "".join(render_company_html(item, item is default) for item in briefs)
+    template = template.replace("__COMPANY_BRIEFS__", company_html)
     return template.replace("__DATA__", safe_json(payload))
 
 

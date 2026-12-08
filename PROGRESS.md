@@ -1,4 +1,139 @@
-# Map-polish review — 2026-11-18; build/check passed, browser acceptance pending
+# M5 Company brief review — 2026-11-30; build/check passed, browser acceptance pending
+
+## Review checklist (read in order)
+
+1. [DEMO.md](DEMO.md), then open [site/index.html](site/index.html). Company brief
+   is the first/default tab, with eStruxture selected. Follow its projects,
+   backing evidence, recent deals, older history, gaps and dated sources.
+2. [out/briefs/C001.md](out/briefs/C001.md): compare the eStruxture Markdown
+   snapshot with the page. Expand D006's amount scope in the page and find the
+   same complete note here. Review the source evidence appendix.
+3. [data/companies.csv](data/companies.csv), then
+   [scripts/companies.py](scripts/companies.py), [scripts/schema.py](scripts/schema.py)
+   and [scripts/validate.py](scripts/validate.py). Trace the Hut 8 alias and the
+   explicit routing exceptions; explain why unknown new parties fail.
+4. [scripts/company_briefs.py](scripts/company_briefs.py), then
+   [scripts/company_html.py](scripts/company_html.py). Follow one exact company
+   match, a project-only deal association, a blank-field gap and a date group.
+   Check that no company capacity/transaction-value totals are inferred.
+5. [scripts/build_site.py](scripts/build_site.py), the
+   [HTML](scripts/templates/site.html), [CSS](scripts/templates/site.css) and
+   [JavaScript](scripts/templates/site.js) templates, then [Makefile](Makefile).
+   Follow the searchable picker, print lifecycle and `make briefs` command.
+6. [tests/test_company_briefs.py](tests/test_company_briefs.py),
+   [tests/company_logic.cjs](tests/company_logic.cjs), then
+   [tests/test_build.py](tests/test_build.py). Separate tested date/mapping/output
+   behavior from unverified browser layout and print pagination.
+7. [README.md](README.md), then the M5 sections of [DESIGN.md](DESIGN.md) and
+   [LEARNING.md](LEARNING.md). Check P005's corrected note in
+   [data/projects.csv](data/projects.csv) against its existing backer_types field.
+
+## Quiz (answers in LEARNING.md)
+
+1. Why can a deal appear in a brief without its linked facility appearing as
+   the company's own project?
+2. As of 2026-11-30, how should 2024-11-30, 2024-11 and a blank deal date be grouped?
+3. Why can a new build still say Sources checked on 2026-11-16, and what does
+   an investment gap mean?
+
+## Hands-on task (15–20 minutes)
+
+Double-click the site and confirm Company brief/eStruxture opens first. Read
+CAL-3's MW type and scope, then compare its location precision with CAL-2.
+Expand D006's amount note and Older deals; find D005. Expand the judgment caveats
+and one source's field quotations. Search `Mining Corp.` and confirm Hut 8 is
+selected; try an unmatched name and clear it. Return to eStruxture, open Print
+company brief, and inspect the preview without printing: only eStruxture should
+appear, including older deals and all scope notes. Cancel and confirm the prior
+open/closed sections return. Compare [C001.md](out/briefs/C001.md), run
+`make briefs` and `make check`, and record actual visual/keyboard/print outcomes.
+Do not edit research facts for this exercise.
+
+---
+
+## Done and verified
+
+- Added **23 companies / 24 exact aliases** from existing operator and party
+  strings. Every populated developer_operator must map. Every deal party must
+  map unless explicitly exempted as an existing financing/property/authority
+  counterparty or asset string. Historical operating-side parties are included;
+  unknown names, duplicate aliases and unsafe IDs fail validation.
+- Company brief is the first/default tab, preselecting eStruxture. The header
+  states the requested preparation job. A searchable native picker selects one
+  snapshot independently of the ledger filters; empty searches have a visible
+  no-match state and disable printing.
+- Briefs include recorded projects with status, exact MW/type/phase, municipality
+  and geographic precision; project-context backer/type sets with citations;
+  recent deals with counterparties, exact amount/currency, scope notes and status;
+  expandable older deals; actual blank key fields and complete notes labelled
+  as gaps for human judgment; source URLs, evidence quotes and recorded dates.
+- A shared Python snapshot drives HTML and Markdown. Exact operator membership
+  is separate from deal-party/project-link association. The recent window uses
+  each deal's announcement date, not the linked project's recent_transaction tag.
+  Partial dates spanning the cutoff, future dates and blank dates stay separate
+  from definitely older deals. Leap-day and both inclusive endpoints are tested.
+- `make briefs` validates and writes **out/briefs/C001.md through C023.md**;
+  `make build` includes these alongside the site, existing five-sheet workbook,
+  dataset brief, summary and generated DEMO.md. Company CSV changes invalidate
+  a stale summary just like changes to the research CSVs.
+- Print styles and browser event handling show only the selected company and
+  expand all its scope notes, older deals and evidence, then restore the prior
+  expansion state. Long histories/evidence appendices can span multiple pages.
+- Corrected only P005/Q01's stale note about its backer classification being
+  blank. Its actual backer_types value and evidence are unchanged. Compared all
+  original research cells: that notes cell is the sole difference. Deals and
+  evidence retain their original SHA-256 hashes byte for byte. No research,
+  source refresh, geocoding, new claims or dependencies were added.
+- Updated README, DESIGN, LEARNING, this review block and the HANDOFF M5
+  amendment. The generated two-minute demo now starts with eStruxture and covers
+  backing, amount scope, the 24-month window, judgment gaps and dated sources.
+- **`make build`, `make briefs` and `make check` passed. 166 tests passed**,
+  including all three Node suites. Coverage includes mapping failures, gaps,
+  direct versus linked deals, evidence/scopes, empty/alias company searches,
+  print expansion/restoration, date boundaries and fresh-directory exports.
+  Static HTML inspection found 23 briefs, only C001 initially visible, and all
+  23 older-deal groups initially collapsed. Whitespace checks pass with the
+  existing CSV CRLF line-ending convention recognized.
+- No Git metadata writes, commits, pushes, publication, deployment or messages.
+
+## Numbers (unchanged research snapshot)
+
+| Measure | Result |
+| --- | ---: |
+| Companies / literal aliases | **23 / 24** |
+| Generated company Markdown briefs | **23** |
+| Projects / deals / evidence rows | **40 / 17 / 567** |
+| Quotations marked verified | **567 / 567 = 100.00%** |
+| Recorded source access/check snapshot date | **2026-11-16** |
+| Build date / recent-window start | **2026-11-30 / 2024-11-30** |
+| eStruxture projects / recent deals / older deals | **3 / 2 / 2** |
+| Passing tests | **166** |
+
+The recorded quotation statuses are inherited. This session did not fetch or
+recheck research sources, certify their current accuracy or change factual cells.
+Company routing does not claim a complete portfolio or capitalization table.
+
+## Not done, blockers and limitations
+
+- **Actual browser and print acceptance remain pending.** Browser inventory
+  returned “The browser access host is unavailable.” Native Chrome access
+  returned “Computer Use was not approved to use Google Chrome.” No browser
+  rendering, screenshot, keyboard acceptance, viewport fit or print pagination
+  is claimed. The new Node tests use DOM test doubles; earlier map acceptance
+  also remains outstanding. There is no blocker to generating/validating M5.
+- Company grouping uses only recorded names and existing links. It cannot
+  establish undisclosed owners, current control or a comprehensive portfolio.
+  Backer types are set-level values, not per-name assignments. Source dates
+  reflect saved evidence, not new live checks. Owner review remains pending.
+
+## Stop and next review
+
+Stopped after M5 as requested. Next step is the review checklist and browser/
+print exercise above. No subsequent milestone or research work has started.
+
+---
+
+# Archived map-polish review — 2026-11-18; build/check passed, browser acceptance pending
 
 ## Review checklist (read in order)
 

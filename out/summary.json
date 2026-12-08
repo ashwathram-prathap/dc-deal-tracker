@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-18",
+  "as_of": "2026-11-30",
   "counts": {
     "projects": 40,
     "deals": 17,
@@ -135,7 +135,7 @@
     "recapitalization_ids": [
       "D005"
     ],
-    "recent_deals": 9,
+    "recent_deals": 8,
     "recent_deal_ids": [
       "D001",
       "D002",
@@ -143,7 +143,6 @@
       "D006",
       "D007",
       "D009",
-      "D010",
       "D016",
       "D017"
     ],
@@ -156,7 +155,7 @@
       "P039"
     ],
     "recent_projects": 6,
-    "window_start": "2024-11-18",
+    "window_start": "2024-11-30",
     "backer_associations": [
       {
         "name": "Stonepeak",
@@ -322,7 +321,7 @@
       "basis": "Deals: financing types, value_amount and value_currency; amounts are not summed."
     },
     {
-      "text": "From 2024-11-18 through 2026-11-18, 9 transactions were announced and linked to 6 distinct tracked projects.",
+      "text": "From 2024-11-30 through 2026-11-30, 8 transactions were announced and linked to 6 distinct tracked projects.",
       "basis": "Deals: announcement dates and deduplicated project_ids; complete partial-date ranges only."
     },
     {
@@ -335,8 +334,9 @@
     }
   ],
   "input_sha256": {
-    "projects.csv": "25f09b8a14afd7e40d9e848576177d08d4fed54503c27a076a925327d85fdec0",
+    "projects.csv": "a4b8ceaea07c9128a50dd0bba450ff0584f4b1c2006b64e560c923c772ef0b48",
     "deals.csv": "0813e235f979e89d8bf59e28b6725d5491c4e7bcaa082d20e3e46c4e57600318",
-    "evidence.csv": "c86d29ee91300f76c5b80126d53009a63760bd99dc0c703112650fc4bd0acc1d"
+    "evidence.csv": "c86d29ee91300f76c5b80126d53009a63760bd99dc0c703112650fc4bd0acc1d",
+    "companies.csv": "a614eac9cdd5b41cd4c3292864c983cd0395bf3e92fec41bbedb86ba007ab2fc"
   }
 }

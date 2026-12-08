@@ -1,5 +1,67 @@
 # Learning notes
 
+## M5 — turning rows into a company prep snapshot
+
+A stable company ID is a lookup key, not a researched business fact. Names from
+existing rows become aliases for that key. Exact matching prevents two similarly
+named companies being accidentally combined. Validation makes omissions visible:
+a misspelled/new operator cannot silently produce an empty brief. Deal-party
+exceptions are explicit and narrow, so a newly introduced party must be reviewed.
+The registry does not add a current-ownership claim or a parent/subsidiary rollup.
+
+A join connects records through a shared key. Here an operator alias connects a
+project to a company. A transaction may connect through a named party or through
+its existing project IDs. Those relationships mean different things. Cyxtera's
+sale can appear in its history without making Cologix's current projects its own.
+A platform financing linked to CAL-2 does not establish a CAL-2 allocation. The
+brief keeps the original note and labels project-only associations.
+
+There is a second subtle limit in the schema: owners_backers and backer_types
+are two lists, not a list of name/type pairs. Pairing their first entries would
+invent a relationship. We display the recorded sets with their supporting field
+citations and project context instead. Likewise, a 70 MW IT-load figure and a
+20 MW unspecified figure remain separate observations, without conversion.
+
+One Python snapshot feeds both the page and Markdown files. This prevents the
+browser and export from disagreeing about which deals belong in the last 24
+months. The date is the build date, not the computer's changing clock while the
+page is open. Calendar months preserve the month/day cutoff; a leap-day cutoff
+clamps to February 28 when necessary. A date such as 2024-11 represents a whole
+month. If the cutoff is 2024-11-30, that date cannot honestly be called recent or
+older, because its possible range crosses the boundary.
+
+A gap is a question to investigate. An empty investment_amount cell does not
+mean zero investment, nor does an empty expected_online mean no opening plan.
+The script lists actual blank key fields and copies existing notes. It does not
+write a judgment about investment quality. “Sources checked on” refers to saved
+source access dates and check results, whereas “build as of” is when outputs were
+assembled. Rebuilding must not make old research look freshly verified.
+
+HTML escaping makes source punctuation text rather than executable markup. The
+page already contains every brief, so changing the native company picker only
+hides and reveals articles; it makes no network request. A beforeprint event
+opens details for the selected article, and afterprint restores the previous
+open/closed state. Automated tests check this logic, but a real browser is still
+needed to assess layout and printed page breaks.
+
+### M5 quiz answers
+
+1. **Why can a deal appear in a brief without its linked facility appearing as
+   the company's own project?** A deal can name a historical seller/investor,
+   while the project's developer_operator names another company. The deal-party
+   join establishes involvement in a transaction, not current operation. An
+   explicit project link is likewise only an association, labelled in the view.
+2. **As of 2026-11-30, how should 2024-11-30, 2024-11 and a blank deal date be
+   grouped?** The full date is recent because the cutoff is inclusive. The
+   partial month crosses the cutoff and remains undetermined; blank is also
+   undetermined. Neither should be silently filed as an older transaction.
+3. **Why can a new build still say Sources checked on 2026-11-16, and what does
+   an investment gap mean?** Build time is separate from the saved dated source
+   checks. The build performs no source refresh. A blank investment field means
+   the dataset does not establish a usable amount; it does not mean zero or
+   prove no disclosure exists elsewhere.
+
+
 ## Map polish: why the display stays separate from the evidence
 
 A cluster is a temporary group of nearby project markers. Its count describes

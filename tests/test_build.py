@@ -144,7 +144,9 @@ def test_site_embeds_exact_records_without_script_injection(clean_tables):
     assert len(soup.find_all("script")) == 2
     assert not soup.select("script[src], link[href]")
     assert not soup.select("iframe")
-    assert soup.find(id="tab-deals")["aria-selected"] == "true"
+    assert soup.find(id="tab-company")["aria-selected"] == "true"
+    assert soup.select("[role=tab]")[0]["id"] == "tab-company"
+    assert soup.find(id="tab-deals")["aria-selected"] == "false"
     assert soup.find(id="filter-backed")["type"] == "checkbox"
     assert soup.find(id="filter-recent")["type"] == "checkbox"
     assert soup.find(id="canada-map").name == "div"
@@ -266,7 +268,7 @@ def test_all_output_commands_in_a_clean_directory(clean_tables, save_tables, tmp
     (folder / "canada_provinces.geojson").write_text(json.dumps(BOUNDARIES))
     out_dir = tmp_path / "fresh-output"
     site_dir = tmp_path / "fresh-site"
-    modules = ["summary", "build_site", "export_xlsx", "brief", "demo"]
+    modules = ["summary", "build_site", "export_xlsx", "brief", "company_briefs", "demo"]
     for module in modules:
         command = [sys.executable, "-m", "scripts." + module, "--data-dir", str(folder), "--out-dir", str(out_dir)]
         if module == "summary":

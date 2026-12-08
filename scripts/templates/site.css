@@ -125,3 +125,51 @@ footer p { margin:2px 0 8px; }
 @media(max-width:1000px) { .page-header,main,footer { padding-left:22px; padding-right:22px; } .metrics { grid-template-columns:repeat(5,1fr); } .metric { padding:14px; } .priority { min-width:0; flex:1; } .map-layout { grid-template-columns:1fr; } .map-project-list { grid-template-columns:repeat(3,1fr); } .record-fields { grid-template-columns:repeat(2,1fr); } }
 @media(max-width:650px) { .heading-line { display:block; } .as-of { margin:3px 0; } .metrics { grid-template-columns:repeat(3,1fr); } .metric strong { font-size:24px; } .priority-filters { flex-wrap:wrap; } .priority { flex-basis:100%; } .priority-filters .reset { margin:0; } .filter-grid,.more-filters .filter-grid { grid-template-columns:1fr 1fr; } .search { grid-column:1/-1; } .tabs { gap:18px; } .tab { font-size:12px; } .method-content { grid-template-columns:1fr; } .map-project-list { grid-template-columns:repeat(2,1fr); } .evidence-list { grid-template-columns:1fr; } }
 @media print { .tabs,#filter-area,.row-toggle { display:none; } .page-header,main,footer { padding:12px; } table { min-width:0; } .table-scroll { overflow:visible; } }
+
+/* Company snapshots keep the ledger's global filters out of the prep workflow. */
+.company-view .metrics,.company-view .power-strip { display:none; }
+.company-view .page-header { padding-top:22px; padding-bottom:12px; }
+.company-view h1 { font-size:30px; }
+.company-view .intro { max-width:1100px; font-size:13px; margin-bottom:0; }
+.company-controls { display:grid; grid-template-columns:1fr 1fr auto; align-items:end; gap:16px; margin-bottom:18px; max-width:900px; }
+.company-controls .reset { min-height:42px; }
+.brief-heading { display:flex; align-items:baseline; justify-content:space-between; gap:20px; }
+.brief-heading h2 { font-size:27px; }
+.brief-heading p,.brief-muted { color:var(--muted); font-size:11px; }
+.brief-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:14px; align-items:start; }
+.brief-card { border:1px solid var(--line); border-radius:7px; background:white; padding:17px; font-size:12px; overflow-wrap:anywhere; }
+.brief-card h3 { margin:0 0 10px; font-size:16px; }
+.brief-card p { margin:6px 0 10px; }
+.brief-card ul { margin:8px 0; padding-left:18px; }
+.brief-card li { margin:7px 0; }
+.brief-projects { min-width:0; font-size:11px; table-layout:fixed; }
+.brief-projects th,.brief-projects td { padding:7px 6px; background:transparent; vertical-align:top; }
+.brief-projects th:first-child { width:20%; }
+.brief-projects small { display:block; color:var(--muted); margin-top:3px; font-weight:400; }
+.brief-citations { display:block; font-size:10px; margin-top:6px; line-height:1.7; }
+.brief-deal { border-bottom:1px solid var(--line); padding:8px 0; break-inside:avoid; }
+.brief-deal h4 { margin:0 0 5px; font-size:12px; }
+.brief-deal:last-child { border:0; }
+.company-brief summary { cursor:pointer; color:var(--accent); font-size:12px; padding:4px 0; }
+.brief-older { margin-top:10px; }
+.brief-sources { margin:16px 0; padding:12px 17px; border:1px solid var(--line); border-radius:7px; background:white; font-size:12px; overflow-wrap:anywhere; }
+.brief-sources li { margin:10px 0; }
+.brief-sources blockquote { margin:7px 0; border-left:2px solid var(--line); padding-left:12px; }
+.brief-scope[open],.brief-caveats[open] { background:#f5f6f8; padding:7px; }
+@media(max-width:850px) { .brief-grid { grid-template-columns:1fr; } .brief-heading { display:block; } .tabs { gap:16px; flex-wrap:wrap; } }
+@media(max-width:550px) { .company-controls { grid-template-columns:1fr; } .brief-projects { table-layout:auto; } .brief-card { padding:12px; } }
+@media print {
+  @page { margin:14mm; }
+  body { background:white; color:black; }
+  .company-controls,.company-view footer,.skip-link { display:none; }
+  .company-view .page-header { padding:0 0 12px; }
+  .company-view main { padding:0; }
+  .brief-heading { display:block; }
+  .brief-grid { display:block; }
+  .brief-card { margin-bottom:12px; border-radius:0; padding:10px; }
+  .brief-card h3,.company-brief summary { break-after:avoid; }
+  .brief-projects tr,.brief-sources li { break-inside:avoid; }
+  .brief-sources a::after { content:" (" attr(href) ")"; font-size:9px; }
+  .brief-scope[open],.brief-caveats[open] { background:white; }
+  .company-brief details > summary { list-style:none; font-weight:700; }
+}

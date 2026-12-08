@@ -1,5 +1,80 @@
 # Design decisions
 
+## M5 — company briefs from existing records
+
+- **Exact registry, no new research.** `companies.csv` adds 23 stable IDs and
+  24 literal aliases from current developer/operator and deal-party strings.
+  The canonical name is also in its alias list. Hut 8 / Hut 8 Mining Corp.
+  uses the identity already explicit in D015's summary. No other names are
+  merged; KDDI / Telehouse and O’Leary Ventures / O’Leary Digital stay separate.
+  Rejected fuzzy matching and inferred corporate-family rollups. Aliases are
+  routing metadata, so no evidence rows were added or rewritten.
+- **Fail closed on missing mappings.** Every populated developer/operator must
+  map; every deal party must map unless in a small explicit routing-exception
+  set in `scripts/companies.py`. Exceptions are existing lender/investor,
+  property/authority or asset strings: La Caisse (D001), CIM Group (D002/D016),
+  DataHiveOne (D003's identified facility), CDPQ (D004), Fengate Asset Management
+  (D005), the D008 bank syndicate, Infrastructure at Goldman Sachs Alternatives
+  (D009), the D010 lenders, Allied Properties REIT (D012), and Greenview Industrial
+  Gateway (D017). Scotiabank appears in two deals. These exceptions do not add a
+  researched entity classification. Historical/other operating-side parties
+  such as Aligned, Cyxtera and TeraGo map even without current operator projects.
+  Unknown new names fail rather than silently disappear. The validator also
+  rejects duplicate aliases, unknown aliases, blank/unrecorded canonical names
+  and malformed IDs. Rejected checking only names that already happen to map,
+  which could never catch an omitted operator.
+- **Association is not ownership.** A company gets only projects whose operator
+  alias maps to its ID. Its deals match either a named party or an explicit
+  project link. A link-only deal says so, and displays all its named parties;
+  a direct match excludes only the selected company's aliases when listing
+  other parties. The same deal is emitted once. Acquired historical operators
+  do not inherit the buyer's projects. No project links or ownership facts change.
+- **One model for two formats.** `company_briefs.py` builds the company snapshot;
+  `company_html.py` renders escaped HTML and the Markdown renderer writes the
+  same rows, caveats and evidence. Python performs date grouping once. The
+  page's JavaScript only searches/selects briefs and handles printing. Rejected
+  separate JavaScript aggregation, which could drift from the Markdown exports.
+  The generated page embeds all briefs, with the company registry in its JSON;
+  it opens locally without fetching files. All four CSVs are fingerprinted.
+  `make briefs` validates and rebuilds the summary before writing company files.
+  No dependencies were added. The workbook keeps its existing five sheets.
+- **Scope travels with numbers.** Projects retain raw MW digits, MW type, phase
+  notes, status and city/province precision. Backers group only identical name
+  and type sets, with project IDs and citations; types are not zipped to names.
+  Amounts keep raw digits and currency. Each deal has an expandable full scope
+  note, and all notes also appear under the judgment gaps. No amounts or company
+  capacities are totalled. Missing values are displayed as unreported, not zero.
+- **Calendar window, not project tags.** Reuse `tag.is_recent` and its inclusive
+  24-calendar-month cutoff, including February 29 clamping. A partial date is
+  recent only when its full range is within the window. It is older only when
+  its latest possible day precedes the cutoff. Boundary-straddling, future and
+  missing dates stay separate. Rejected fixed 730-day windows and treating every
+  non-recent date as older. The build as-of date fixes the view until rebuilt.
+- **Gaps and source dates.** Check capacity, status, owners/backers, backer types,
+  investment and expected_online per project; also expose missing deal dates,
+  status, amount and parties. Copy every notes value, including older-deal notes.
+  These are dataset gaps for human judgment, not claims that sources everywhere
+  are silent. The source section preserves all field evidence and conflicting
+  claims. “Sources checked on” uses saved verified/fuzzy rows' access dates and
+  explicitly labels that provenance; it never substitutes today's build date.
+  M5 neither fetched research nor refreshed quotation checks.
+- **Local prep workflow.** Company brief is the first/default tab, with eStruxture
+  selected. A labelled search narrows a native select using name/alias text;
+  zero matches hide the previous brief and disable printing. The brief is a
+  single view with a compact two-column layout and expandable long notes/history.
+  Existing ledger filters are hidden and do not narrow the company snapshot.
+  Print opens all details for the selected company and restores their previous
+  state afterwards. Long evidence appendices can span pages; no arbitrary
+  truncation is used to promise a one-page report.
+- **Verification.** Offline Python checks cover registry failures, company/deal
+  membership, gaps, scopes, exact strings, dated sources, clean-directory builds,
+  stale company inputs and date edges. Node checks cover picker/search/empty
+  state and print expansion/restoration alongside the existing suites. They do
+  not prove visual layout. Browser inventory reported an unavailable host;
+  native Chrome access returned “Computer Use was not approved to use Google
+  Chrome.” Actual browser/print acceptance remains pending.
+
+
 ## Map polish — 2026-11-18
 
 - **Neutral circles with readable counts.** Custom cluster icons use one muted

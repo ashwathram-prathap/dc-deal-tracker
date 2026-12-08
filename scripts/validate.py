@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from scripts.common import date_bounds, parse_number, read_csv, split_values
+from scripts.companies import mapping_problems
 from scripts.schema import (
     AMOUNT_CURRENCIES, CANONICAL_NAME_FIELDS, COLUMNS, DATA_DIR, DATE_FIELDS, ENUMS,
     EVIDENCE_REQUIRED, FULL_DATE_FIELDS, ID_FIELDS, ID_PATTERNS,
@@ -192,8 +193,10 @@ def validate_data(data_dir=DATA_DIR, as_of=None):
         for number, row in enumerate(rows, start=2):
             check_types(row, table, number, errors)
             check_canonical_names(row, table, number, errors)
-            if table != "evidence":
+            if table in ("projects", "deals"):
                 records[row[ID_FIELDS[table]]] = (table, row)
+    for problem in mapping_problems(tables):
+        add_error(errors, *problem)
     check_projects(tables["projects"], tables["deals"], as_of, errors)
     project_ids = {project["project_id"] for project in tables["projects"]}
     check_deal_links(tables["deals"], project_ids, errors)

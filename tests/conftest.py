@@ -61,7 +61,7 @@ def clean_tables():
         "value_amount": "100", "value_currency": "USD",
     })
     project["auto_tags"] = generate_tags(project, [deal], AS_OF)
-    tables = {"projects": [project], "deals": [deal], "evidence": []}
+    tables = {"projects": [project], "deals": [deal], "evidence": [], "companies": []}
     add_fixture_evidence(tables)
     return tables
 

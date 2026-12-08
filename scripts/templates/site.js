@@ -10,7 +10,7 @@ for (const item of data.evidence) {
   evidenceByRecord.get(item.record_id).push(item);
 }
 const state = {
-  tab: "deals",
+  tab: "company",
   sort: {deals: {field: "date", direction: -1}, projects: {field: "name", direction: 1}},
   expanded: new Set()
 };
@@ -619,13 +619,72 @@ function setTab(tab) {
     button.tabIndex = active ? 0 : -1;
     document.getElementById("panel-" + button.dataset.tab).hidden = !active;
   }
-  document.getElementById("filter-area").hidden = tab === "method";
+  document.getElementById("filter-area").hidden = tab === "method" || tab === "company";
+  document.body.classList.toggle("company-view", tab === "company");
   document.getElementById("deal-type-label").hidden = tab !== "deals";
   document.getElementById("deal-status-label").hidden = tab !== "deals";
   document.getElementById("filter-note").textContent = tab === "deals" ?
     "On Deals, project filters use linked projects. Check each deal's date and status." :
     "Project filters apply together. A recent transaction is determined by the written date rule.";
   renderViews();
+}
+
+/** Search only literal registry names; search folding never changes the mapping. */
+function matchingCompanies(query) {
+  return data.companies.filter(function (company) {
+    return searchText(company.canonical_name + " " + company.aliases).includes(searchText(query));
+  }).sort(function (a, b) { return a.canonical_name.localeCompare(b.canonical_name); });
+}
+
+/** Hide every other company so browser printing includes only the chosen snapshot. */
+function showCompany() {
+  const selected = document.getElementById("company-picker").value;
+  for (const brief of document.querySelectorAll("[data-company]")) {
+    brief.hidden = brief.dataset.company !== selected;
+  }
+  document.getElementById("print-company").disabled = !selected;
+}
+
+/** Keep the choice when possible and show an explicit empty state on no matches. */
+function populateCompanies() {
+  const picker = document.getElementById("company-picker");
+  const previous = picker.value;
+  const matches = matchingCompanies(document.getElementById("company-search").value);
+  picker.replaceChildren();
+  for (const company of matches) {
+    const option = element("option", company.canonical_name);
+    option.value = company.company_id;
+    picker.append(option);
+  }
+  if (matches.some(function (company) { return company.company_id === previous; })) picker.value = previous;
+  else if (matches.length) picker.value = matches[0].company_id;
+  else picker.value = "";
+  picker.disabled = !matches.length;
+  document.getElementById("company-empty").hidden = matches.length > 0;
+  showCompany();
+}
+
+/** Open scope, older deals and sources for print, then restore the reading state. */
+function attachCompanyControls() {
+  populateCompanies();
+  const initial = data.companies.find(function (company) { return company.canonical_name === "eStruxture"; });
+  if (initial) document.getElementById("company-picker").value = initial.company_id;
+  showCompany();
+  document.getElementById("company-search").addEventListener("input", populateCompanies);
+  document.getElementById("company-picker").addEventListener("change", showCompany);
+  document.getElementById("print-company").addEventListener("click", function () { window.print(); });
+  let openedForPrint = [];
+  window.addEventListener("beforeprint", function () {
+    openedForPrint = [];
+    if (state.tab !== "company") return;
+    for (const detail of document.querySelectorAll(".company-brief:not([hidden]) details")) {
+      if (!detail.open) { detail.open = true; openedForPrint.push(detail); }
+    }
+  });
+  window.addEventListener("afterprint", function () {
+    for (const detail of openedForPrint) detail.open = false;
+    openedForPrint = [];
+  });
 }
 
 /** A reset returns the user to the complete dataset, without changing the CSVs. */
@@ -695,7 +754,8 @@ function initialize() {
   renderMethod();
   attachTabs();
   attachFilters();
-  setTab("deals");
+  attachCompanyControls();
+  setTab("company");
 }
 
 initialize();

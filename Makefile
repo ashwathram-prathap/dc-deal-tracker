@@ -1,6 +1,6 @@
 PYTHON := .venv/bin/python
 
-.PHONY: check sources geocode tags build audit
+.PHONY: check sources geocode tags build briefs audit
 
 check:
 	$(PYTHON) -m scripts.validate
@@ -21,7 +21,12 @@ build:
 	$(PYTHON) -m scripts.build_site
 	$(PYTHON) -m scripts.export_xlsx
 	$(PYTHON) -m scripts.brief
+	$(PYTHON) -m scripts.company_briefs
 	$(PYTHON) -m scripts.demo
+
+briefs:
+	$(PYTHON) -m scripts.summary
+	$(PYTHON) -m scripts.company_briefs
 
 audit:
 	$(PYTHON) -m scripts.audit

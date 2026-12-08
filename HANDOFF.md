@@ -228,6 +228,16 @@ What it is (2 lines), screenshot placeholder, how to run, sources policy, limits
 
 **M4: Polish + demo prep.** Do a QA pass of 10 random rows yourself and fix them. Finish Method text, README and DESIGN. Write `DEMO.md`: a 2-minute click path through the site (what to click, in what order), plus the 5 numbers from summary.json I should know by heart. Don't put any words in my mouth about the person I'm presenting to.
 
+**M5: Company brief (user amendment, 2026-11-30).** Add an exact-name company
+registry, validate operator/party mapping, and make Company brief the first/default
+tab with eStruxture selected. Show recorded projects, backer sets and citations,
+recent deals plus expandable older history, blank key fields and original caveats,
+and dated sources. Use one shared snapshot model for the site and one Markdown
+brief per company via `make briefs` (also included in `make build`). Provide print
+styles and an eStruxture-first two-minute demo. No new research; only correct the
+stale Q01 backer-classification note. Test mappings, gaps, brief exports and the
+inclusive 24-calendar-month date window. Run `make build` and `make check`.
+
 Each milestone ends with the PROGRESS.md review block (AGENTS.md "How we work").
 
 ## 11. Explicitly not wanted

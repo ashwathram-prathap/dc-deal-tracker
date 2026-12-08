@@ -229,6 +229,7 @@ def test_known_name_alias_is_rejected(table, field):
 def test_canonical_value_preserves_verbatim_source_name(clean_tables, save_tables):
     """Normalization must never rewrite a quotation containing the original name."""
     clean_tables["projects"][0]["developer_operator"] = "eStruxture"
+    clean_tables["companies"] = [{"company_id": "C001", "canonical_name": "eStruxture", "aliases": "eStruxture"}]
     add_fixture_evidence(clean_tables)
     item = next(row for row in clean_tables["evidence"] if row["field"] == "developer_operator")
     item["quote"] = "eStruxture Data Centers (eStruxture)"
